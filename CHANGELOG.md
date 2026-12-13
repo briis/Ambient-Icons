@@ -4,8 +4,14 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-13
+
+### Fixed
+- When the file is loaded twice, for example as a dashboard resource and through `frontend: extra_module_url`, the newest version now takes over, even when the other copy is an older one from the browser cache. Older or equal copies step aside, and cards and icons already drawn by an older copy are redrawn with the new artwork.
+
 ### Documentation
 - README explains how to load the icons on every page with `frontend: extra_module_url`, so they appear in the icon picker on settings pages.
+- The `extra_module_url` line no longer needs a `?v=` version, so it does not have to be edited or Home Assistant restarted after an update.
 
 ## [2.1.0] - 2026-12-13
 
@@ -28,4 +34,5 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.1.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.1
 [2.1.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.0

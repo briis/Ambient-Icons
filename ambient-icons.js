@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.1.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.1.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -922,7 +922,20 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
+// Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
+// and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
+const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
+const AMB_PREV = window.__ambientIcons;
+const AMB_LEAD = !AMB_PREV || cmpVer(VERSION, AMB_PREV.version) > 0;
+// Define a custom element, or move an older copy's element onto this version's code.
+const adopt = (tag, Cls) => {
+  const Old = customElements.get(tag);
+  if (!Old) { customElements.define(tag, Cls); return; }
+  if (Old === Cls || !AMB_LEAD) return;
+  for (const k of Object.getOwnPropertyNames(Cls.prototype)) if (k !== 'constructor') Object.defineProperty(Old.prototype, k, Object.getOwnPropertyDescriptor(Cls.prototype, k));
+  for (const k of Object.getOwnPropertyNames(Cls)) if (!['length', 'name', 'prototype'].includes(k)) Object.defineProperty(Old, k, Object.getOwnPropertyDescriptor(Cls, k));
+};
 // Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
 const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "candle-off": ["candle", "off"]};
 const STATIC = {
@@ -967,13 +980,17 @@ const STATIC = {
   'tamper': 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
 };
+// The icon set. Older copies (2.1.0 and earlier) assign it without checking, so the property ignores plain assignments.
+const pin = (obj, key, value) => Object.defineProperty(obj, key, { get: () => value, set: () => {}, configurable: true, enumerable: true });
 window.customIconsets = window.customIconsets || {};
-window.customIconsets.ambient = async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' });
 window.customIcons = window.customIcons || {};
-window.customIcons.ambient = {
-  getIcon: async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' }),
-  getIconList: async () => Object.keys(STATIC).map((name) => ({ name, keywords: KEYWORDS[name] || [] })),
-};
+if (AMB_LEAD) {
+  pin(window.customIconsets, 'ambient', async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' }));
+  pin(window.customIcons, 'ambient', {
+    getIcon: async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' }),
+    getIconList: async () => Object.keys(STATIC).map((name) => ({ name, keywords: KEYWORDS[name] || [] })),
+  });
+}
 
 const CSS = `:host{display:block;height:100%}
 ha-card{position:relative;overflow:hidden;height:100%;box-sizing:border-box;cursor:pointer;color:var(--primary-text-color);-webkit-tap-highlight-color:transparent;outline:none}
@@ -1047,6 +1064,7 @@ class AmbientIconCard extends HTMLElement {
   }
   _render() {
     if (!this._config || !this._hass) return;
+    if (this._ver !== VERSION) { this._built = false; this._ver = VERSION; }   // rebuild cards made by an older copy
     if (!this._built) this._build();
     const c = this._config;
     const st = this._hass.states[c.entity];
@@ -1094,9 +1112,9 @@ class AmbientAutoIcon extends HTMLElement {
     this.attachShadow({ mode: 'open' });
   }
   bind(id, kind) {
-    if (this._id === id && this._kind === kind) return;
+    if (this._id === id && this._kind === kind && this._ver === VERSION) return;
     if (this._id) AmbHub.remove(this._id, this);
-    this._id = id; this._kind = kind;
+    this._id = id; this._kind = kind; this._ver = VERSION;
     const icon = ICONS[kind], uidp = 'ha' + (++ambAuto);
     this.shadowRoot.innerHTML = `<style>:host{position:absolute;left:50%;top:50%;width:var(--ambient-hero-size,calc(var(--mdc-icon-size,24px)*var(--ambient-icon-scale,1.5)));height:var(--ambient-hero-size,calc(var(--mdc-icon-size,24px)*var(--ambient-icon-scale,1.5)));transform:translate(-50%,-50%);pointer-events:none;display:block}svg{display:block;width:100%;height:100%;overflow:visible}${icon.css}</style><svg viewBox="${icon.viewBox}" aria-hidden="true">${icon.body.replaceAll('ID-', uidp + '-')}</svg>`;
     this._svg = this.shadowRoot.querySelector('svg');
@@ -1107,7 +1125,7 @@ class AmbientAutoIcon extends HTMLElement {
   disconnectedCallback() { if (this._id) AmbHub.remove(this._id, this); }
   setState(st) { if (this._svg) setArt(this._svg, ICONS[this._kind], st); }
 }
-if (!customElements.get('ambient-auto-icon')) customElements.define('ambient-auto-icon', AmbientAutoIcon);
+adopt('ambient-auto-icon', AmbientAutoIcon);
 
 (() => {
   const parse = (icon) => {
@@ -1180,20 +1198,24 @@ if (!customElements.get('ambient-auto-icon')) customElements.define('ambient-aut
   }
   function walk(node) {
     for (const el of node.querySelectorAll('*')) {
-      try { if (el.localName === 'ha-state-icon' || el.localName === 'ha-icon') sync(el); } catch (e) { /* never break the host card */ }
+      try { if (el.localName === 'ha-state-icon' || el.localName === 'ha-icon') ((window.__ambientIcons && window.__ambientIcons.sync) || sync)(el); } catch (e) { /* never break the host card */ }
       if (el.shadowRoot) walk(el.shadowRoot);
     }
   }
+  // The hook looks up the newest copy's sync on every update, so it is installed once.
+  // A hook from 2.1.0 or earlier keeps running underneath; it ends up in this version's code anyway.
   function patch(tag) {
     const C = customElements.get(tag);
-    if (!C || C.prototype.__ambPatched) return;
+    if (!C || C.prototype.__ambDyn) return;
     const orig = C.prototype.updated;
     C.prototype.updated = function (changed) {
       if (orig) orig.call(this, changed);
-      try { sync(this); } catch (e) { console.warn('Ambient Icons:', e); }
+      try { const A = window.__ambientIcons; if (A && A.sync) A.sync(this); } catch (e) { console.warn('Ambient Icons:', e); }
     };
-    C.prototype.__ambPatched = true;
+    C.prototype.__ambPatched = C.prototype.__ambDyn = true;
   }
+  if (!AMB_LEAD) return;
+  window.__ambientIcons = { version: VERSION, sync };
   Promise.all([customElements.whenDefined('ha-state-icon'), customElements.whenDefined('ha-icon')]).then(() => {
     patch('ha-state-icon'); patch('ha-icon');
     const kick = () => { AmbHub.connect(); walk(document); };
@@ -1201,8 +1223,10 @@ if (!customElements.get('ambient-auto-icon')) customElements.define('ambient-aut
   });
 })();
 
-if (!customElements.get('ambient-icon-card')) customElements.define('ambient-icon-card', AmbientIconCard);
+adopt('ambient-icon-card', AmbientIconCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((x) => x.type === 'ambient-icon-card'))
+if (AMB_LEAD) window.customCards = window.customCards.filter((x) => x.type !== 'ambient-icon-card');
+if (AMB_LEAD)
   window.customCards.push({ type: 'ambient-icon-card', name: 'Ambient Icons', preview: true, description: 'Animated, state-aware icons: ' + Object.values(ICONS).map((i) => i.name).join(', ') });
-console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS).length + ' icons ', 'background:#c98a2b;color:#fff;border-radius:3px 0 0 3px;padding:1px 4px', 'background:#f3ead9;color:#14171b;border-radius:0 3px 3px 0;padding:1px 4px');
+if (!AMB_LEAD) console.info('Ambient Icons v' + VERSION + ': v' + AMB_PREV.version + ' is already loaded, so this copy steps aside.');
+else console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS).length + ' icons ', 'background:#c98a2b;color:#fff;border-radius:3px 0 0 3px;padding:1px 4px', 'background:#f3ead9;color:#14171b;border-radius:0 3px 3px 0;padding:1px 4px');

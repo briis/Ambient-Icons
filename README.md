@@ -21,7 +21,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.1.0`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.1.1`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -34,10 +34,12 @@ Home Assistant loads dashboard resources only when a dashboard is open. On the s
 ```yaml
 frontend:
   extra_module_url:
-    - /local/community/Ambient-Icons/ambient-icons.js?v=2.1.0
+    - /local/community/Ambient-Icons/ambient-icons.js
 ```
 
-Use `/local/ambient-icons/ambient-icons.js?v=2.1.0` for a manual install, and bump `?v=` after each update. Keep the dashboard resource as well; the file guards against being loaded twice. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
+Use `/local/ambient-icons/ambient-icons.js` for a manual install. Leave out `?v=` here, so you never have to edit this line or restart after an update.
+
+Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
 ## Usage
 
