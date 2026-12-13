@@ -6,6 +6,14 @@ Version 2.2.0 ships 41 icons in one JavaScript file with no dependencies. See th
 
 ![All Ambient Icons](images/overview.png)
 
+## Made to go with Animara
+
+I use the animated icons from [Animara](https://animara.io/) in my own Home Assistant, and I bought their icon pack because I like it a lot. Credit for the look goes to them: the soft, semi-realistic style, the way the icons come alive with the state of a device, and the idea of letting the artwork replace the round icon background in tile cards.
+
+Animara does not cover everything in my home, so I drew the icons I was missing to match their style, so the two packs look like one set on the same dashboard. All artwork here is my own, and nothing is copied from Animara. I add new icons whenever I need one that Animara doesn't have, so the collection follows my own setup and keeps growing.
+
+Ambient Icons works fine without Animara, but if you like the look, take a look at their pack. This project is not affiliated with or endorsed by Animara.
+
 ## Installation
 
 ### Marketplace (recommended)
