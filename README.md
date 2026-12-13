@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.1.1 ships 39 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.2.0 ships 41 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
@@ -21,7 +21,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.1.1`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.2.0`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -89,6 +89,7 @@ thresholds: [1.5, 2.5, 3.5]
 | Measurements | `power`, `voltage`, `load`, `current`, `frequency`, `energy` |
 | Consumption | `consumption`, `consumption-energy`, `money-in`, `money-out` |
 | Battery | `battery-power`, `battery-charge`, `battery-discharge`, `battery-cycles`, `battery-capacity` |
+| Christmas | `christmas-wreath`, `string-lights` |
 
 ## How states are read
 

@@ -4,6 +4,13 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-13
+
+### Added
+- `christmas-wreath`: a fir wreath with a red bow and coloured bulbs.
+- `string-lights`: coloured bulbs draped along the roof of a house.
+- Both show unlit bulbs when off, and glowing bulbs that twinkle out of step when on. Use them on a light, switch or plug.
+
 ## [2.1.1] - 2026-12-13
 
 ### Fixed
@@ -34,5 +41,6 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.2.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.2.0
 [2.1.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.1
 [2.1.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.0
