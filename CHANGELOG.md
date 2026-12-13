@@ -2,6 +2,11 @@
 
 All notable changes to Ambient Icons are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Documentation
+- README explains how to load the icons on every page with `frontend: extra_module_url`, so they appear in the icon picker on settings pages.
+
 ## [2.1.0] - 2026-12-13
 
 ### Changed

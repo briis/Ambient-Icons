@@ -27,6 +27,18 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 Bump the `?v=` number whenever you replace the file, so browsers fetch the new version.
 
+### Load the icons on every page (needed for the icon picker)
+
+Home Assistant loads dashboard resources only when a dashboard is open. On the settings pages, for example the entity settings dialog, the `ambient:` icons are then missing from the icon picker and show as blank. To load them everywhere, add the file as an extra frontend module in `configuration.yaml` and restart Home Assistant:
+
+```yaml
+frontend:
+  extra_module_url:
+    - /local/community/Ambient-Icons/ambient-icons.js?v=2.1.0
+```
+
+Use `/local/ambient-icons/ambient-icons.js?v=2.1.0` for a manual install, and bump `?v=` after each update. Keep the dashboard resource as well; the file guards against being loaded twice. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
+
 ## Usage
 
 ### As an entity or card icon
