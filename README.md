@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.1.0 ships 39 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.1.1 ships 39 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
