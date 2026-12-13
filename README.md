@@ -1,2 +1,93 @@
-# Ambient-Icons
-Animated, state-aware icons for Home Assistant.
+# Ambient Icons
+
+Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
+
+Version 2.1.0 ships 39 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+
+![All Ambient Icons](images/overview.png)
+
+## Installation
+
+### Marketplace (recommended)
+
+1. In Home Assistant, open **Settings → Marketplace**, open the menu (⋮) and choose **Add from link** (custom repository).
+2. Paste `https://github.com/briis/Ambient-Icons` and choose the type **Dashboard**.
+3. Find **Ambient Icons** and select **Download**.
+4. Reload the browser with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+
+The Marketplace registers the dashboard resource for you and offers updates when a new version is released.
+
+### Manual
+
+1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
+2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.1.0`
+   - Type: **JavaScript module**
+3. Reload the browser with Ctrl+Shift+R.
+
+Bump the `?v=` number whenever you replace the file, so browsers fetch the new version.
+
+## Usage
+
+### As an entity or card icon
+
+Use `ambient:<name>` as the icon, either on the entity (Settings → Entities → Icon) or on a card:
+
+```yaml
+type: tile
+entity: light.living_room_candles
+icon: ambient:candle
+```
+
+On dashboards the icon is animated in tile cards, Mushroom cards, entity rows and badges, without the round icon background. Dialogs, editors and the icon picker show a static silhouette.
+
+To drive an icon from another entity's state, add `@entity_id`, for example `ambient:candle@light.dining_candles`.
+
+### As a card
+
+```yaml
+type: custom:ambient-icon-card
+entity: light.living_room_candles
+icon: candle
+layout: tile   # tile, big or bare
+```
+
+The glow colour follows the light's colour. Set it yourself with the card's `color` option or the CSS variable `--mh-color`.
+
+For `power-price` you can use fixed price limits instead of the relative colours. Give three limits for amber, red and purple:
+
+```yaml
+type: custom:ambient-icon-card
+entity: sensor.electricity_price
+icon: power-price
+thresholds: [1.5, 2.5, 3.5]
+```
+
+## Icons
+
+| Group | Icons |
+|---|---|
+| Lights and mornings | `candle`, `alarm-clock`, `sunrise`, `morning-coffee` |
+| Sensors | `lux-sensor`, `signal` |
+| Electricity price | `power-price`, `power-price-min`, `power-price-max` |
+| Security | `security`, `attention`, `doorbell`, `co-alarm`, `alarm-light`, `gateway`, `restart`, `tamper` |
+| Solar and grid | `solar-power`, `solar-energy`, `cloud-cover`, `grid`, `grid-import`, `grid-export`, `inverter` |
+| Measurements | `power`, `voltage`, `load`, `current`, `frequency`, `energy` |
+| Consumption | `consumption`, `consumption-energy`, `money-in`, `money-out` |
+| Battery | `battery-power`, `battery-charge`, `battery-discharge`, `battery-cycles`, `battery-capacity` |
+
+## How states are read
+
+- Switches, lights, scripts and binary sensors: `on` animates, `off` rests.
+- Power, voltage, current, lux and similar sensors: the numeric state and its unit.
+- `security`: alarm panel states (disarmed, armed home, armed away, pending, triggered).
+- `attention`: a count; it wiggles when the count is above zero.
+- `battery-power`: positive means charging. `grid`: positive means importing from the grid.
+- `power-price`: the colour shows where the current price sits within today's prices, so it works in any country and currency:
+  green = cheapest third, amber = middle third, red = most expensive third, purple = the day's top 10 %.
+  The icon reads the day's prices from the sensor's attributes: a list named `prices`, `today`, `raw_today`, `today_prices`, `prices_today` or `forecast` (numbers, or objects with `price`/`value` and optionally `start`, as Nordpool, Energi Data Service and Strømligning provide), or `min_price`/`max_price` (as Tibber provides). A sensor without these shows a neutral grey tag.
+- `power-price-min` and `power-price-max` are always green and red.
+
+## License
+
+MIT, see [LICENSE](LICENSE). All artwork is original.

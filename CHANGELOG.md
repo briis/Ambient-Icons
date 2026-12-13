@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to Ambient Icons are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [2.1.0] - 2026-12-13
+
+### Changed
+- `power-price` now colours the tag by where the current price sits within today's prices, so it works in any country and currency: green for the cheapest third, amber for the middle third, red for the most expensive third and purple for the day's top 10 %.
+- Today's prices are read from the sensor's attributes: a list named `prices`, `today`, `raw_today`, `today_prices`, `prices_today` or `forecast`, or `min_price`/`max_price`. Lists with timestamps are limited to today.
+- A price sensor without any of these attributes shows a neutral grey tag, where earlier versions used fixed Danish thresholds.
+
+### Added
+- `thresholds` option on `ambient-icon-card` for fixed price limits, for example `thresholds: [1.5, 2.5, 3.5]`.
+
+## 2.0.0 - 2026-12-13
+
+Renamed and prepared for public release (not published separately).
+
+### Added
+- 39 animated, state-aware icons: candle, lux sensor, alarm clock, sunrise, morning coffee, electricity price (now, min, max), security, attention, solar power and energy, power, voltage, load, current, frequency, grid (import, export), consumption, battery (power, charge, discharge, cycles, capacity), money in and out, inverter, cloud cover, energy meter, doorbell, CO alarm, alarm light, gateway, signal, restart and tamper.
+- `ambient:<name>` icon set. On dashboards the icons are animated in tile cards, Mushroom cards, entity rows and badges, without the round icon background. `ambient:<name>@entity_id` drives an icon from another entity.
+- `custom:ambient-icon-card` with `tile`, `big` and `bare` layouts, a tap action and a glow colour option.
+- `hacs.json` for installation through the Home Assistant Marketplace.
+- MIT license.
+
+[2.1.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.0

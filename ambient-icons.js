@@ -1,0 +1,1208 @@
+/*! Ambient Icons v2.1.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
+// Candle artwork. Original design.
+// ID is replaced by a unique prefix per rendered icon so gradients never collide.
+const CANDLE = {
+  name: 'Candle',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  offAnim: 'cd-out',
+  body: `<defs>
+<linearGradient id="ID-wax" x1="0" x2="1"><stop offset="0" stop-color="#e4ddd0"/><stop offset=".28" stop-color="#fffdf8"/><stop offset=".62" stop-color="#f6f1e7"/><stop offset="1" stop-color="#d3cabb"/></linearGradient>
+<linearGradient id="ID-waxlit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".55"/><stop offset=".45" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></linearGradient>
+<radialGradient id="ID-pool" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff7e2"/><stop offset=".7" stop-color="#f1e8d6"/><stop offset="1" stop-color="#ddd3c1"/></radialGradient>
+<radialGradient id="ID-poollit" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff6d6"/><stop offset=".55" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".25"/></radialGradient>
+<linearGradient id="ID-dish" x1="0" x2="1"><stop offset="0" stop-color="#a77b3e"/><stop offset=".42" stop-color="#f3d79b"/><stop offset=".7" stop-color="#d1aa66"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<linearGradient id="ID-dishtop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2b0"/><stop offset="1" stop-color="#c69a52"/></linearGradient>
+<linearGradient id="ID-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1e"/><stop offset=".35" style="stop-color:var(--mh-color,#ffb13b)"/><stop offset=".75" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffb13b" stop-opacity=".85"/></linearGradient>
+<radialGradient id="ID-core" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff8d8"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+<radialGradient id="ID-blue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4f8dff" stop-opacity=".85"/><stop offset="1" stop-color="#4f8dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ID-halo"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".75"/><stop offset=".45" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></radialGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="ID-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="ID-blur1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".9"/></filter>
+</defs>
+<ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-shadow)"/>
+<g class="cd-light"><ellipse class="cd-halo" cx="64" cy="44" rx="50" ry="40" fill="url(#ID-halo)"/></g>
+<!-- brass dish -->
+<path d="M26 109A38 8 0 0 0 102 109L98 115A34 6.5 0 0 1 30 115Z" fill="url(#ID-dish)" stroke="#8a632f" stroke-width=".7"/>
+<ellipse cx="64" cy="109" rx="38" ry="8" fill="url(#ID-dishtop)" stroke="#8a632f" stroke-width=".7"/>
+<ellipse cx="64" cy="109" rx="30" ry="5.6" fill="#b88c48" opacity=".45"/>
+<path d="M34 111.5q8 3.2 20 3.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+<!-- pillar candle -->
+<path d="M44 52V106A20 4.6 0 0 0 84 106V52Z" fill="url(#ID-wax)" stroke="#c9bfae" stroke-width="1"/>
+<path class="cd-waxlit" d="M44 52V106A20 4.6 0 0 0 84 106V52Z" fill="url(#ID-waxlit)"/>
+<!-- wax drips over the rim -->
+<path d="M47.5 53.5c0 5 .2 9 1.6 11.4c1.2 2 3.4 1.6 3.6-.8c.3-3.4-.2-7.2.4-10.2Z" fill="#fbf7ee" stroke="#d8cfbf" stroke-width=".7"/>
+<path d="M73 54.6c0 3.2.2 5.8 1.3 7.2c1 1.2 2.6.8 2.7-.8c.2-2.2-.2-4.4.4-6.4Z" fill="#fbf7ee" stroke="#d8cfbf" stroke-width=".7"/>
+<!-- highlight on the wax -->
+<path d="M50 66v34" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+<path d="M79.5 60v40" stroke="#b9ae9b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<!-- top: rim and melted pool -->
+<ellipse cx="64" cy="52" rx="20" ry="4.6" fill="#f3ede2" stroke="#c9bfae" stroke-width="1"/>
+<ellipse cx="64" cy="52.6" rx="16.5" ry="3.4" fill="url(#ID-pool)"/>
+<ellipse class="cd-pool" cx="64" cy="52.6" rx="16.5" ry="3.4" fill="url(#ID-poollit)"/>
+<!-- wick -->
+<path class="cd-wick" d="M64 53.2V45.5q0-1.2 1.2-2.4" fill="none" stroke="#2b2622" stroke-width="1.8" stroke-linecap="round"/>
+<circle class="cd-ember" cx="65.2" cy="43.1" r="1.3" fill="#ff7a1a"/>
+<!-- flame -->
+<g class="cd-flame">
+  <ellipse class="cd-fglow" cx="64" cy="34" rx="11" ry="17" fill="url(#ID-halo)" filter="url(#ID-soft)"/>
+  <g class="cd-fbody">
+    <path d="M64 11C66.5 19 74 26 74 35.5C74 42 69.6 46.5 64 46.5S54 42 54 35.5C54 26.5 61 21 64 11Z" fill="url(#ID-flame)"/>
+    <path d="M64 22C65.6 27.5 69.4 31 69.4 36.6C69.4 41 67 44 64 44S58.6 41 58.6 36.6C58.6 31 62.4 27.5 64 22Z" fill="url(#ID-core)"/>
+    <ellipse cx="64" cy="44" rx="3.6" ry="2.8" fill="url(#ID-blue)" filter="url(#ID-blur1)"/>
+  </g>
+</g>
+<!-- smoke wisp when just put out -->
+<path class="cd-smoke" d="M65.4 42c-2.4-3.4 2.6-5.8.4-9.6s2.6-6 .6-10" fill="none" stroke="#9aa3ad" stroke-width="1.6" stroke-linecap="round"/>`,
+  css: `
+svg .cd-flame,svg .cd-light,svg .cd-pool,svg .cd-waxlit{opacity:0;transition:opacity .5s ease}
+svg.is-on .cd-flame,svg.is-on .cd-light,svg.is-on .cd-pool,svg.is-on .cd-waxlit{opacity:1}
+svg .cd-ember{opacity:0}
+svg.is-on .cd-wick{stroke:#3a2a1e}
+svg .cd-fbody{transform-box:fill-box;transform-origin:50% 92%}
+svg.is-on .cd-fbody{animation:cd-flicker 2.6s ease-in-out infinite}
+svg.is-on .cd-fglow,svg.is-on .cd-halo{animation:cd-glow 2.6s ease-in-out infinite}
+svg .cd-halo{transform-box:fill-box;transform-origin:50% 60%}
+svg .cd-smoke{opacity:0;stroke-dasharray:40;stroke-dashoffset:40}
+svg.cd-out .cd-smoke{animation:cd-smoke 3.2s ease-out 1 forwards}
+svg.cd-out .cd-ember{animation:cd-ember 2.4s ease-out 1 forwards}
+@keyframes cd-flicker{0%,100%{transform:scale(1,1) skewX(0)}12%{transform:scale(.97,1.04) skewX(-2deg)}24%{transform:scale(1.02,.96) skewX(1.5deg)}37%{transform:scale(.98,1.06) skewX(-1deg)}48%{transform:scale(1.03,.97) skewX(2.5deg)}60%{transform:scale(.99,1.02) skewX(-.5deg)}71%{transform:scale(1.01,.95) skewX(1deg)}84%{transform:scale(.97,1.05) skewX(-2deg)}}
+@keyframes cd-glow{0%,100%{opacity:1;transform:scale(1)}24%{opacity:.82;transform:scale(.97)}48%{opacity:.95;transform:scale(1.03)}71%{opacity:.78;transform:scale(.98)}}
+@keyframes cd-smoke{0%{opacity:0;stroke-dashoffset:40}15%{opacity:.7}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-6px)}}
+@keyframes cd-ember{0%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// Lux sensor (illuminance) artwork. Original design.
+// Levels from the sensor value: dark < 10 lx, dim < 200 lx, light < 2000 lx, bright >= 2000 lx; five meter dots on a log scale.
+const LUX = {
+  name: 'Lux sensor',
+  viewBox: '0 0 128 128',
+  classes(st) {
+    const v = st ? parseFloat(st.state) : NaN;
+    if (!isFinite(v)) return [];
+    const lvl = v < 10 ? 'lx-dark' : v < 200 ? 'lx-dim' : v < 2000 ? 'lx-light' : 'lx-bright';
+    const dots = Math.max(0, Math.min(5, Math.round(Math.log10(Math.max(v, 0) + 1) * 1.25)));
+    return [lvl, 'lv' + dots];
+  },
+  body: `<defs>
+<linearGradient id="ID-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1f3f6"/><stop offset="1" stop-color="#d5dae0"/></linearGradient>
+<linearGradient id="ID-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset="1" stop-color="#a9b1ba"/></linearGradient>
+<radialGradient id="ID-bezel" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#e3e7ec"/><stop offset="1" stop-color="#c3cad2"/></radialGradient>
+<radialGradient id="ID-lens" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e8f0f8"/><stop offset=".8" stop-color="#b9c8d8"/><stop offset="1" stop-color="#8fa2b6"/></radialGradient>
+<radialGradient id="ID-lenslit" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff8dc"/><stop offset=".6" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></radialGradient>
+<radialGradient id="ID-lensdark" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#5b6f9a" stop-opacity=".55"/><stop offset="1" stop-color="#2c3a5a" stop-opacity=".75"/></radialGradient>
+<radialGradient id="ID-sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)"/></radialGradient>
+<radialGradient id="ID-halo"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".6"/><stop offset=".5" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></linearGradient>
+<linearGradient id="ID-moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2fb"/><stop offset="1" stop-color="#a9b6d3"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="ID-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs>
+<ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-shadow)"/>
+<!-- sky: sun with rays, or moon and stars -->
+<g class="lx-sky">
+  <ellipse class="lx-halo" cx="64" cy="26" rx="34" ry="26" fill="url(#ID-halo)"/>
+  <path class="lx-beams" d="M52 36L36 86H52L60 38ZM68 38L76 86H92L76 36Z" fill="url(#ID-beam)" filter="url(#ID-soft)"/>
+  <g class="lx-sun">
+    <g class="lx-rays" stroke="#ffc23d" stroke-width="3.2" stroke-linecap="round">
+      <path d="M64 6v5M64 41v5M44 26h5M79 26h5M49.9 11.9l3.5 3.5M74.6 36.6l3.5 3.5M49.9 40.1l3.5-3.5M74.6 15.4l3.5-3.5"/>
+    </g>
+    <circle cx="64" cy="26" r="10.5" fill="url(#ID-sun)" stroke="#f0a92c" stroke-width=".8"/>
+    <path d="M58.5 21.5q2.4-2.6 5.8-2.8" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="lx-night">
+    <path d="M70.5 14.5A13 13 0 1 0 74.5 37A10.5 10.5 0 1 1 70.5 14.5Z" fill="url(#ID-moon)" stroke="#8a98b8" stroke-width=".8"/>
+    <path class="lx-star s1" d="M84 13l1.2 2.8 2.8 1.2-2.8 1.2L84 21l-1.2-2.8L80 17l2.8-1.2Z" fill="#dfe6f7"/>
+    <path class="lx-star s2" d="M46 30l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="#dfe6f7"/>
+  </g>
+</g>
+<!-- sensor housing -->
+<rect x="29" y="56" width="70" height="62" rx="17" fill="url(#ID-side)"/>
+<rect x="29" y="52" width="70" height="62" rx="17" fill="url(#ID-case)" stroke="#c3cad2" stroke-width="1"/>
+<path d="M36 60q4-4 12-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<!-- lens -->
+<circle cx="64" cy="78" r="17" fill="url(#ID-bezel)" stroke="#c3cad2" stroke-width=".8"/>
+<circle cx="64" cy="78" r="12.5" fill="url(#ID-lens)" stroke="#9fb0c2" stroke-width=".8"/>
+<circle class="lx-lenslit" cx="64" cy="78" r="12.5" fill="url(#ID-lenslit)"/>
+<circle class="lx-lensdark" cx="64" cy="78" r="12.5" fill="url(#ID-lensdark)"/>
+<ellipse cx="60" cy="73.5" rx="4.6" ry="3" fill="#fff" opacity=".85" transform="rotate(-30 60 73.5)"/>
+<!-- meter -->
+<g class="lx-meter">
+  <circle class="d1" cx="52" cy="104" r="2.2"/><circle class="d2" cx="58" cy="104" r="2.2"/><circle class="d3" cx="64" cy="104" r="2.2"/><circle class="d4" cx="70" cy="104" r="2.2"/><circle class="d5" cx="76" cy="104" r="2.2"/>
+</g>`,
+  css: `
+svg .lx-meter circle{fill:#cfd5dc;transition:fill .4s}
+svg.lv1 .lx-meter .d1,svg.lv2 .lx-meter :is(.d1,.d2),svg.lv3 .lx-meter :is(.d1,.d2,.d3),svg.lv4 .lx-meter :is(.d1,.d2,.d3,.d4),svg.lv5 .lx-meter circle{fill:var(--mh-color,#ffb13b)}
+svg .lx-sun,svg .lx-night,svg .lx-halo,svg .lx-beams,svg .lx-lenslit,svg .lx-lensdark{opacity:0;transition:opacity .6s ease}
+svg .lx-rays{transform-box:view-box;transform-origin:64px 26px}
+svg .lx-halo{transform-box:fill-box;transform-origin:50% 50%}
+svg.lx-dark .lx-night{opacity:1}
+svg.lx-dark .lx-lensdark{opacity:1}
+svg.lx-dark .lx-star{transform-box:fill-box;transform-origin:50% 50%;animation:lx-twinkle 3s ease-in-out infinite}
+svg.lx-dark .lx-star.s2{animation-delay:-1.4s}
+svg.lx-dim .lx-sun{opacity:.55}
+svg.lx-dim .lx-rays{transform:scale(.8)}
+svg.lx-dim .lx-halo{opacity:.35}
+svg.lx-dim .lx-lensdark{opacity:.35}
+svg.lx-light .lx-sun,svg.lx-bright .lx-sun{opacity:1}
+svg.lx-light .lx-halo{opacity:.7;animation:lx-breathe 4s ease-in-out infinite}
+svg.lx-light .lx-beams{opacity:.5}
+svg.lx-light .lx-lenslit{opacity:.5}
+svg.lx-light .lx-rays{animation:lx-spin 24s linear infinite}
+svg.lx-bright .lx-halo{opacity:1;animation:lx-breathe 3s ease-in-out infinite}
+svg.lx-bright .lx-beams{opacity:1;animation:lx-shine 3s ease-in-out infinite}
+svg.lx-bright .lx-lenslit{opacity:1}
+svg.lx-bright .lx-rays{animation:lx-spin 12s linear infinite,lx-pulse 3s ease-in-out infinite}
+@keyframes lx-spin{to{rotate:360deg}}
+@keyframes lx-pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes lx-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes lx-shine{0%,100%{opacity:1}50%{opacity:.65}}
+@keyframes lx-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// Alarm clock: rings and shakes when on. Original design.
+const ALARM = {
+  name: 'Alarm clock',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs>
+<radialGradient id="ID-case" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#7d8896"/><stop offset=".5" stop-color="#4b5562"/><stop offset="1" stop-color="#262c34"/></radialGradient>
+<radialGradient id="ID-face" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9dee5"/></radialGradient>
+<radialGradient id="ID-facelit" cx=".5" cy=".5" r=".6"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".0"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".28"/></radialGradient>
+<radialGradient id="ID-bell" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7b5"/><stop offset=".45" stop-color="#e0b563"/><stop offset="1" stop-color="#966a2c"/></radialGradient>
+<linearGradient id="ID-brass" x1="0" x2="1"><stop offset="0" stop-color="#a77b3e"/><stop offset=".45" stop-color="#f3d79b"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="64" cy="121" rx="36" ry="3.6" fill="url(#ID-shadow)"/>
+<g class="ak-rings" fill="none" stroke-linecap="round" style="stroke:var(--mh-color,#ffb13b)" stroke-width="3">
+  <path class="r1" d="M20 30q-6 8-4 18"/><path class="r2" d="M12 24q-9 12-6 28"/>
+  <path class="r1" d="M108 30q6 8 4 18"/><path class="r2" d="M116 24q9 12 6 28"/>
+</g>
+<g class="ak-body">
+  <!-- legs -->
+  <path d="M40 100l-9 15" stroke="#2f363f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 100l9 15" stroke="#2f363f" stroke-width="5" stroke-linecap="round"/>
+  <!-- bells and hammer -->
+  <g class="ak-bells">
+    <path d="M23 46A20 20 0 0 1 50 19Z" fill="url(#ID-bell)" stroke="#8a632f" stroke-width=".8"/>
+    <path d="M105 46A20 20 0 0 0 78 19Z" fill="url(#ID-bell)" stroke="#8a632f" stroke-width=".8"/>
+    <path d="M28 36q4-8 12-11" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <rect x="62" y="20" width="4" height="12" rx="2" fill="url(#ID-brass)"/>
+  <g class="ak-hammer"><rect x="56" y="14" width="16" height="7" rx="3.5" fill="url(#ID-brass)" stroke="#8a632f" stroke-width=".7"/></g>
+  <!-- case and face -->
+  <circle cx="64" cy="72" r="38" fill="url(#ID-case)" stroke="#20262d" stroke-width="1"/>
+  <circle cx="64" cy="72" r="31" fill="url(#ID-face)" stroke="#9aa3ad" stroke-width="1"/>
+  <circle class="ak-facelit" cx="64" cy="72" r="31" fill="url(#ID-facelit)"/>
+  <g stroke="#5a6470" stroke-linecap="round"><path d="M64 45v5M64 94v5M37 72h5M86 72h5" stroke-width="2.6"/>
+  <path d="M77.5 48.6l-1.5 2.6M50.5 48.6l1.5 2.6M87.4 58.5l-2.6 1.5M40.6 58.5l2.6 1.5M87.4 85.5l-2.6-1.5M40.6 85.5l2.6-1.5M77.5 95.4l-1.5-2.6M50.5 95.4l1.5-2.6" stroke-width="1.6"/></g>
+  <!-- hands at 06:00 -->
+  <path d="M64 72V52" stroke="#2b3138" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M64 72V88" stroke="#2b3138" stroke-width="3.6" stroke-linecap="round"/>
+  <path class="ak-alarm" d="M64 72L76 60" style="stroke:var(--mh-color,#ffb13b)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="64" cy="72" r="3.2" fill="#2b3138"/><circle cx="64" cy="72" r="1.3" style="fill:var(--mh-color,#ffb13b)"/>
+  <path d="M44 56q6-9 16-11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>
+</g>`,
+  css: `
+svg .ak-rings{opacity:0}
+svg .ak-body{transform-box:view-box;transform-origin:64px 110px}
+svg .ak-hammer{transform-box:view-box;transform-origin:64px 30px}
+svg .ak-facelit{opacity:0;transition:opacity .5s}
+svg.is-on .ak-facelit{opacity:1}
+svg.is-on .ak-body{animation:ak-shake 2.4s ease-in-out infinite}
+svg.is-on .ak-hammer{animation:ak-hammer 2.4s linear infinite}
+svg.is-on .ak-rings{animation:ak-ring 2.4s ease-out infinite}
+svg.is-on .ak-rings .r2{animation:ak-ring2 2.4s ease-out infinite}
+@keyframes ak-shake{0%,45%,100%{transform:rotate(0)}5%{transform:rotate(-4deg)}10%{transform:rotate(4deg)}15%{transform:rotate(-4deg)}20%{transform:rotate(4deg)}25%{transform:rotate(-3deg)}30%{transform:rotate(3deg)}35%{transform:rotate(-1.5deg)}40%{transform:rotate(1deg)}}
+@keyframes ak-hammer{0%,45%,100%{transform:rotate(0)}2.5%,7.5%,12.5%,17.5%,22.5%,27.5%,32.5%{transform:rotate(-16deg)}5%,10%,15%,20%,25%,30%,35%{transform:rotate(16deg)}}
+@keyframes ak-ring{0%{opacity:0}5%{opacity:1}40%{opacity:1}55%,100%{opacity:0}}
+@keyframes ak-ring2{0%,10%{opacity:0}15%{opacity:.7}40%{opacity:.7}55%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// Solopgang (sunrise): the sun rises and the sky warms while the wake-up script runs. Original design.
+const SUNRISE = {
+  name: 'Sunrise',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs>
+<clipPath id="ID-clip"><circle cx="64" cy="62" r="46"/></clipPath>
+<linearGradient id="ID-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4f78"/><stop offset=".7" stop-color="#7d8fb3"/><stop offset="1" stop-color="#b9c3d8"/></linearGradient>
+<linearGradient id="ID-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3ee"/><stop offset=".55" stop-color="#ffd59a"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)"/></linearGradient>
+<radialGradient id="ID-sun" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)"/></radialGradient>
+<radialGradient id="ID-halo"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".7"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7da26a"/><stop offset="1" stop-color="#4c7343"/></linearGradient>
+<linearGradient id="ID-hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bbd83"/><stop offset="1" stop-color="#628a52"/></linearGradient>
+<linearGradient id="ID-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd5dc"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="64" cy="119" rx="34" ry="3.6" fill="url(#ID-shadow)"/>
+<circle cx="64" cy="63.5" r="51" fill="#b7bfc9"/>
+<circle cx="64" cy="62" r="51" fill="url(#ID-rim)" stroke="#c3cad2" stroke-width="1"/>
+<g clip-path="url(#ID-clip)">
+  <rect x="10" y="10" width="108" height="100" fill="url(#ID-night)"/>
+  <rect class="sr-dawn" x="10" y="10" width="108" height="100" fill="url(#ID-dawn)"/>
+  <g class="sr-stars" fill="#eef2fb"><circle cx="40" cy="34" r="1.3"/><circle cx="84" cy="28" r="1.1"/><circle cx="62" cy="22" r=".9"/><circle cx="94" cy="46" r=".9"/></g>
+  <g class="sr-sun">
+    <circle class="sr-halo" cx="64" cy="74" r="30" fill="url(#ID-halo)"/>
+    <g class="sr-rays" stroke="#ffc23d" stroke-width="3" stroke-linecap="round"><path d="M64 50v-6M80 57l4-4M48 57l-4-4M87 74h6M41 74h-6"/></g>
+    <circle cx="64" cy="74" r="13" fill="url(#ID-sun)" stroke="#f0a92c" stroke-width=".8"/>
+  </g>
+  <path d="M10 86Q36 70 62 82T118 78V110H10Z" fill="url(#ID-hill2)"/>
+  <path d="M10 96Q42 82 76 94T118 92V110H10Z" fill="url(#ID-hill1)"/>
+  <path d="M30 22q10-8 24-10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+</g>
+<circle cx="64" cy="62" r="46" fill="none" stroke="#aab3bd" stroke-width="1.2"/>`,
+  css: `
+svg .sr-dawn,svg .sr-rays,svg .sr-halo{opacity:0;transition:opacity 1s}
+svg .sr-stars{transition:opacity 1s}
+svg .sr-sun{transform:translateY(16px);transition:transform 1.2s ease}
+svg .sr-sun circle:last-child{filter:saturate(.55) brightness(.92)}
+svg.is-on .sr-dawn,svg.is-on .sr-rays,svg.is-on .sr-halo{opacity:1}
+svg.is-on .sr-stars{opacity:0}
+svg.is-on .sr-sun{animation:sr-rise 7s ease-in-out infinite}
+svg.is-on .sr-sun circle:last-child{filter:none}
+svg.is-on .sr-dawn{animation:sr-warm 7s ease-in-out infinite}
+svg .sr-rays{transform-box:view-box;transform-origin:64px 74px}
+svg.is-on .sr-rays{animation:sr-rays 7s ease-in-out infinite}
+@keyframes sr-rise{0%{transform:translateY(10px)}55%,85%{transform:translateY(-6px)}100%{transform:translateY(10px)}}
+@keyframes sr-warm{0%{opacity:.55}55%,85%{opacity:1}100%{opacity:.55}}
+@keyframes sr-rays{0%,20%{opacity:0;scale:.7}55%,85%{opacity:1;scale:1}100%{opacity:0;scale:.7}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}svg.is-on .sr-sun{transform:translateY(-6px)}}`,
+};
+
+// Morgenkaffe (coffee mug): steam rises while the morning routine runs. Original design.
+const COFFEE = {
+  name: 'Morning coffee',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs>
+<linearGradient id="ID-mug" x1="0" x2="1"><stop offset="0" stop-color="#d9dde2"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef0f3"/><stop offset="1" stop-color="#c6ccd3"/></linearGradient>
+<radialGradient id="ID-coffee" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#b07a4a"/><stop offset=".6" stop-color="#6e4225"/><stop offset="1" stop-color="#3f2413"/></radialGradient>
+<linearGradient id="ID-saucer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd5dc"/></linearGradient>
+<linearGradient id="ID-band" x1="0" x2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".75"/><stop offset=".35" style="stop-color:var(--mh-color,#ffb13b)"/><stop offset="1" style="stop-color:var(--mh-color,#ffb13b)" stop-opacity=".7"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="ID-soft" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<ellipse cx="62" cy="121" rx="42" ry="3.6" fill="url(#ID-shadow)"/>
+<!-- steam -->
+<g class="cf-steam" fill="none" stroke="#c4ccd6" stroke-width="3.4" stroke-linecap="round" filter="url(#ID-soft)">
+  <path class="s1" d="M48 50c-5-7 5-11 0-18s4-11 1-16"/>
+  <path class="s2" d="M62 48c-5-7 5-11 0-18s4-11 1-16"/>
+  <path class="s3" d="M76 50c-5-7 5-11 0-18s4-11 1-16"/>
+</g>
+<!-- saucer -->
+<ellipse cx="62" cy="113" rx="44" ry="7" fill="#b7bfc9"/>
+<ellipse cx="62" cy="110.5" rx="44" ry="7" fill="url(#ID-saucer)" stroke="#c3cad2" stroke-width="1"/>
+<ellipse cx="62" cy="110" rx="26" ry="3.6" fill="#e3e7ec"/>
+<!-- handle -->
+<path d="M88 66c14-2 20 6 18 15s-10 13-22 13" fill="none" stroke="#c6ccd3" stroke-width="9" stroke-linecap="round"/>
+<path d="M88 66c14-2 20 6 18 15s-10 13-22 13" fill="none" stroke="#f6f7f9" stroke-width="5.5" stroke-linecap="round"/>
+<!-- mug -->
+<path d="M34 58V98C34 106 46 110 62 110S90 106 90 98V58Z" fill="url(#ID-mug)" stroke="#aeb6bf" stroke-width="1"/>
+<path d="M34 76H90V86H34Z" fill="url(#ID-band)" opacity=".9"/>
+<path d="M41 64v34" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="62" cy="58" rx="28" ry="6.5" fill="#e9ecf0" stroke="#aeb6bf" stroke-width="1"/>
+<ellipse cx="62" cy="59" rx="24.5" ry="4.8" fill="url(#ID-coffee)"/>
+<path d="M50 58.2q6-2.2 14-1.8" fill="none" stroke="#e2b98d" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>`,
+  css: `
+svg .cf-steam path{opacity:0;stroke-dasharray:44;stroke-dashoffset:44}
+svg.is-on .cf-steam path{animation:cf-steam 3.2s ease-in-out infinite}
+svg.is-on .cf-steam .s2{animation-delay:-1.1s}
+svg.is-on .cf-steam .s3{animation-delay:-2.1s}
+@keyframes cf-steam{0%{opacity:0;stroke-dashoffset:44;transform:translateY(4px)}25%{opacity:.85}70%{opacity:.5}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}svg.is-on .cf-steam path{opacity:.6;stroke-dashoffset:0}}`,
+};
+
+// Elpris (electricity price) tags: Nu (bolt in the price's colour), Min (green arrow down), Maks (red arrow up). Original design.
+// Price colour is relative to the day's own prices, read from the sensor's attributes (a list such as
+// prices / today / raw_today, or min/max). Fixed thresholds can be set on ambient-icon-card. No list: neutral grey.
+const PR_LISTS = ['prices', 'today', 'raw_today', 'today_prices', 'prices_today', 'forecast'];
+const prNum = (x) => (typeof x === 'number' ? x : x && typeof x === 'object' ? parseFloat(x.price ?? x.value ?? x.total ?? x.price_vat ?? x.energy) : parseFloat(x));
+const prToday = (list) => {
+  const day = new Date().toDateString();
+  const dated = list.filter((x) => x && typeof x === 'object' && (x.start || x.startsAt || x.hour));
+  const pick = dated.length === list.length && dated.some((x) => new Date(x.start || x.startsAt || x.hour).toDateString() === day)
+    ? list.filter((x) => new Date(x.start || x.startsAt || x.hour).toDateString() === day) : list;
+  return pick.map(prNum).filter(isFinite);
+};
+const prBand = (r) => [r >= 0.9 ? 'pr-peak' : r >= 2 / 3 ? 'pr-high' : r >= 1 / 3 ? 'pr-mid' : 'pr-low'];
+const priceLevel = (st, opts) => {
+  const v = st ? parseFloat(st.state) : NaN;
+  if (!isFinite(v)) return [];
+  const t = opts && Array.isArray(opts.thresholds) ? opts.thresholds.map(Number).filter(isFinite) : [];
+  if (t.length === 3) return [v >= t[2] ? 'pr-peak' : v >= t[1] ? 'pr-high' : v >= t[0] ? 'pr-mid' : 'pr-low'];
+  const a = st.attributes || {};
+  for (const k of PR_LISTS) {
+    if (!Array.isArray(a[k])) continue;
+    const p = prToday(a[k]);
+    if (p.length >= 4) return prBand(p.filter((x) => x < v).length / p.length);
+  }
+  const lo = parseFloat(a.min_price ?? a.min), hi = parseFloat(a.max_price ?? a.max);
+  if (isFinite(lo) && isFinite(hi) && hi > lo) return prBand(Math.min(Math.max((v - lo) / (hi - lo), 0), 1));
+  return ['pr-none'];
+};
+const TAG_DEFS = `<linearGradient id="ID-tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f3f6"/><stop offset="1" stop-color="#d5dae0"/></linearGradient>
+<linearGradient id="ID-tagside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset="1" stop-color="#a3abb5"/></linearGradient>
+<linearGradient id="ID-brass" x1="0" x2="1"><stop offset="0" stop-color="#a77b3e"/><stop offset=".45" stop-color="#f3d79b"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<radialGradient id="ID-glow"><stop offset="0" style="stop-color:var(--pc)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--pc)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pc)"/><stop offset="1" style="stop-color:var(--pc)"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+// the tag: body with a cut corner, a brass eyelet and a string, tilted a little
+const TAG_BODY = `<ellipse cx="64" cy="121" rx="36" ry="3.6" fill="url(#ID-shadow)"/>
+<ellipse class="pt-glow" cx="66" cy="72" rx="44" ry="40" fill="url(#ID-glow)"/>
+<path d="M30 14q-8 6-4 16t20 18" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-linecap="round"/>
+<g transform="rotate(-10 64 68)">
+  <path d="M46 31H96a8 8 0 0 1 8 8V106a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V53Z" fill="url(#ID-tagside)" transform="translate(0 3)"/>
+  <path d="M46 31H96a8 8 0 0 1 8 8V106a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V53Z" fill="url(#ID-tag)" stroke="#c3cad2" stroke-width="1"/>
+  <circle cx="44" cy="50" r="6" fill="url(#ID-brass)" stroke="#8a632f" stroke-width=".7"/><circle cx="44" cy="50" r="2.8" fill="#9aa3ad"/>
+  <path d="M34 108h62" stroke="#dde2e8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56 38h34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  INNER
+</g>`;
+const PRICE_CSS = `
+svg{--pc:#4a90e2}
+svg.pr-none{--pc:#8a96a3}svg.pr-low{--pc:#2e9d4f}svg.pr-mid{--pc:#f2a516}svg.pr-high{--pc:#d83a2e}svg.pr-peak{--pc:#7b2cbf}
+svg .pt-glow{opacity:.55}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`;
+const mkTag = (name, inner, css, classes) => ({
+  name, viewBox: '0 0 128 128', classes,
+  body: `<defs>${TAG_DEFS}</defs>` + TAG_BODY.replace('INNER', inner),
+  css: PRICE_CSS + css,
+});
+const PRICE_NOW = mkTag('Power price',
+  `<g class="pn-bolt"><path d="M72 46L50 80H64L58 104L82 68H68L76 46Z" fill="url(#ID-ink)" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M70 50L56 74" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>`,
+  `svg .pn-bolt{transform-box:fill-box;transform-origin:50% 50%;animation:pn-zap 3s ease-in-out infinite}
+svg .pt-glow{animation:pn-glow 3s ease-in-out infinite}
+@keyframes pn-zap{0%,70%,100%{transform:scale(1);filter:none}74%{transform:scale(1.08);filter:brightness(1.35)}78%{transform:scale(.98)}82%{transform:scale(1.05);filter:brightness(1.2)}}
+@keyframes pn-glow{0%,70%,100%{opacity:.45}76%,84%{opacity:.9}}`,
+  priceLevel);
+const PRICE_MIN = mkTag('Power price min',
+  `<g fill="#c5ccd5"><rect x="38" y="84" width="8" height="18" rx="2"/><rect x="50" y="90" width="8" height="12" rx="2"/><rect x="62" y="94" width="8" height="8" rx="2"/></g>
+   <rect class="pm-best" x="74" y="97" width="8" height="5" rx="2" style="fill:var(--pc)"/>
+   <g class="pm-arrow"><path d="M64 42h12v20h10L70 82L54 62h10Z" style="fill:var(--pc)" stroke="rgba(0,0,0,.15)" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M67 46v16" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>`,
+  `svg{--pc:#2e9d4f}
+svg .pm-arrow{animation:pm-bob 2.4s ease-in-out infinite}
+@keyframes pm-bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}`,
+  () => []);
+const PRICE_MAX = mkTag('Power price max',
+  `<g fill="#c5ccd5"><rect x="38" y="97" width="8" height="5" rx="2"/><rect x="50" y="94" width="8" height="8" rx="2"/><rect x="62" y="90" width="8" height="12" rx="2"/></g>
+   <rect class="px-peak" x="74" y="84" width="8" height="18" rx="2" style="fill:var(--pc)"/>
+   <g class="px-arrow"><path d="M64 78h12V58h10L70 38L54 58h10Z" style="fill:var(--pc)" stroke="rgba(0,0,0,.15)" stroke-width="1" stroke-linejoin="round"/>
+   <path d="M67 74V58" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></g>`,
+  `svg{--pc:#d83a2e}
+svg .px-arrow{animation:px-bob 2.4s ease-in-out infinite}
+@keyframes px-bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}`,
+  () => []);
+
+// Sikkerhed (alarm panel): metal shield with a padlock; colour and lock follow the alarm state. Original design.
+const SECURITY = {
+  name: 'Security',
+  viewBox: '0 0 128 128',
+  classes(st) {
+    const s = st ? st.state : '';
+    if (s === 'triggered') return ['al-trig'];
+    if (s === 'arming' || s === 'pending') return ['al-pend'];
+    if (s === 'armed_away' || s === 'armed_vacation') return ['al-away'];
+    if (s.startsWith('armed_')) return ['al-home'];
+    return s ? ['al-off'] : [];
+  },
+  body: `<defs>
+<linearGradient id="ID-metal" x1="0" x2="1"><stop offset="0" stop-color="#cfd5dc"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".7" stop-color="#e9edf1"/><stop offset="1" stop-color="#b5bdc6"/></linearGradient>
+<linearGradient id="ID-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#6b7480"/></linearGradient>
+<radialGradient id="ID-disc" cx=".4" cy=".35" r=".75"><stop offset="0" style="stop-color:var(--ac)" stop-opacity=".35"/><stop offset=".55" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity=".85"/></radialGradient>
+<radialGradient id="ID-halo"><stop offset="0" style="stop-color:var(--ac)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-lock" x1="0" x2="1"><stop offset="0" stop-color="#dfe3e8"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#c4cbd3"/></linearGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="64" cy="121" rx="34" ry="3.6" fill="url(#ID-shadow)"/>
+<ellipse class="al-halo" cx="64" cy="64" rx="56" ry="56" fill="url(#ID-halo)"/>
+<path d="M64 10L104 24V58C104 86 86 106 64 116C42 106 24 86 24 58V24Z" fill="url(#ID-rim)" transform="translate(0 2.5)"/>
+<path d="M64 10L104 24V58C104 86 86 106 64 116C42 106 24 86 24 58V24Z" fill="url(#ID-metal)" stroke="#8f98a3" stroke-width="1"/>
+<path d="M64 17L97 28.5V58C97 81.5 82.5 98.5 64 107.5C45.5 98.5 31 81.5 31 58V28.5Z" fill="none" stroke="#c9d0d7" stroke-width="1.6"/>
+<path d="M36 32l22-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<circle class="al-ring" cx="64" cy="62" r="26" fill="none" style="stroke:var(--ac)" stroke-width="3"/>
+<circle cx="64" cy="62" r="22" fill="url(#ID-disc)" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+<!-- padlock -->
+<g class="al-shackle"><path d="M56 60V52a8 8 0 0 1 16 0v8" fill="none" stroke="#eef1f4" stroke-width="4.5" stroke-linecap="round"/></g>
+<rect x="51" y="58" width="26" height="20" rx="4" fill="url(#ID-lock)" stroke="#9aa3ad" stroke-width=".8"/>
+<circle cx="64" cy="66" r="2.6" fill="#5a6470"/><path d="M64 67v5" stroke="#5a6470" stroke-width="2.4" stroke-linecap="round"/>`,
+  css: `
+svg{--ac:#9aa3ad}
+svg.al-off{--ac:#5fae6e}svg.al-home{--ac:#3d7fd9}svg.al-away{--ac:#d83a2e}svg.al-pend{--ac:#f2a516}svg.al-trig{--ac:#e0242c}
+svg .al-halo,svg .al-ring{opacity:0}
+svg .al-shackle{transform:translateY(0);transition:transform .4s}
+svg.al-off .al-shackle,svg.al-pend .al-shackle{transform:translate(0,-5px)}
+svg .al-ring{transform-box:fill-box;transform-origin:50% 50%}
+svg.al-away .al-ring{animation:al-ping 3s ease-out infinite}
+svg.al-home .al-halo{opacity:.4}
+svg.al-pend .al-halo{animation:al-blink 1s ease-in-out infinite}
+svg.al-trig .al-halo{animation:al-blink .5s steps(2,start) infinite}
+svg.al-trig .al-ring{animation:al-ping 1s ease-out infinite}
+@keyframes al-ping{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes al-blink{0%,100%{opacity:.15}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// Attention: an enamel warning sign; wiggles in amber when the count is above zero. Original design.
+const ATTENTION = {
+  name: 'Attention',
+  viewBox: '0 0 128 128',
+  classes(st) {
+    const v = st ? parseFloat(st.state) : NaN;
+    if (!isFinite(v)) return [];
+    return [v > 0 ? 'at-on' : 'at-ok'];
+  },
+  body: `<defs>
+<linearGradient id="ID-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e8ed"/></linearGradient>
+<linearGradient id="ID-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--tc)"/><stop offset="1" style="stop-color:var(--tc2)"/></linearGradient>
+<linearGradient id="ID-pole" x1="0" x2="1"><stop offset="0" stop-color="#8f98a3"/><stop offset=".45" stop-color="#e3e7ec"/><stop offset="1" stop-color="#7b8490"/></linearGradient>
+<radialGradient id="ID-halo"><stop offset="0" stop-color="#ffb13b" stop-opacity=".55"/><stop offset="1" stop-color="#ffb13b" stop-opacity="0"/></radialGradient>
+<radialGradient id="ID-dot" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#d32f2f"/></radialGradient>
+<radialGradient id="ID-shadow"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="64" cy="121" rx="30" ry="3.4" fill="url(#ID-shadow)"/>
+<ellipse class="at-halo" cx="64" cy="58" rx="54" ry="48" fill="url(#ID-halo)"/>
+<rect x="60.5" y="80" width="7" height="40" rx="2" fill="url(#ID-pole)"/>
+<ellipse cx="64" cy="119.5" rx="12" ry="3" fill="#9aa3ad"/>
+<g class="at-sign">
+  <path d="M64 12c3 0 5 1.6 6.6 4.3l41 70c3.2 5.6-.6 11.7-7 11.7H23.4c-6.4 0-10.2-6.1-7-11.7l41-70C59 13.6 61 12 64 12Z" fill="#9aa3ad" transform="translate(0 3)"/>
+  <path d="M64 12c3 0 5 1.6 6.6 4.3l41 70c3.2 5.6-.6 11.7-7 11.7H23.4c-6.4 0-10.2-6.1-7-11.7l41-70C59 13.6 61 12 64 12Z" fill="url(#ID-edge)"/>
+  <path d="M64 25l38.5 65.5H25.5Z" fill="url(#ID-plate)" stroke-linejoin="round" stroke="url(#ID-plate)" stroke-width="5"/>
+  <path d="M60 47h8l-1.5 24h-5Z" fill="#2f363f"/>
+  <circle cx="64" cy="80" r="4.2" fill="#2f363f"/>
+  <path d="M58 21l-28 48" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="at-dot"><circle cx="100" cy="28" r="11" fill="url(#ID-dot)" stroke="#fff" stroke-width="2.5"/><circle cx="96.5" cy="24.5" r="3" fill="#fff" opacity=".6"/></g>
+</g>`,
+  css: `
+svg{--tc:#c4cbd3;--tc2:#98a1ac}
+svg.at-on{--tc:#ffc84a;--tc2:#f29a10}
+svg .at-halo,svg .at-dot{opacity:0;transition:opacity .4s}
+svg.at-on .at-dot{opacity:1}
+svg.at-on .at-halo{animation:at-glow 3s ease-in-out infinite}
+svg .at-sign{transform-box:view-box;transform-origin:64px 98px}
+svg.at-on .at-sign{animation:at-wiggle 3s ease-in-out infinite}
+svg .at-dot{transform-box:fill-box;transform-origin:50% 50%}
+svg.at-on .at-dot{animation:at-pop 3s ease-in-out infinite}
+@keyframes at-wiggle{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}76%{transform:rotate(-2.5deg)}82%{transform:rotate(1deg)}}
+@keyframes at-glow{0%,55%,100%{opacity:.3}70%{opacity:.85}}
+@keyframes at-pop{0%,60%,100%{transform:scale(1)}66%{transform:scale(1.2)}72%{transform:scale(.95)}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// ---- Energi-ikoner (Growatt and any W / A / V / kWh / Hz / % sensor). Original designs, shared parts below.
+const E_DEFS = `<radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-mt" x1="0" x2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#b3bbc5"/></linearGradient>
+<linearGradient id="ID-mtv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3d9e0"/></linearGradient>
+<linearGradient id="ID-br" x1="0" x2="1"><stop offset="0" stop-color="#a77b3e"/><stop offset=".45" stop-color="#f3d79b"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<radialGradient id="ID-gl"><stop offset="0" style="stop-color:var(--ec)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--ec)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d9ee0"/><stop offset=".5" stop-color="#22539f"/><stop offset="1" stop-color="#173b75"/></linearGradient>
+<radialGradient id="ID-sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ffb13b"/></radialGradient>
+<linearGradient id="ID-au" x1="0" x2="1"><stop offset="0" stop-color="#c9932f"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#b47f22"/></linearGradient>
+<linearGradient id="ID-dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4350"/><stop offset="1" stop-color="#232930"/></linearGradient>`;
+const eSh = (rx) => `<ellipse cx="64" cy="121" rx="${rx}" ry="3.6" fill="url(#ID-sh)"/>`;
+const E_CSS = `svg{--ec:#f2a516}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`;
+const eNum = (st) => { const v = st ? parseFloat(st.state) : NaN; return isFinite(v) ? v : null; };
+const eUnit = (st) => (st && st.attributes && st.attributes.unit_of_measurement) || '';
+const eWatt = (st) => { const v = eNum(st); if (v === null) return null; const u = eUnit(st); return u === 'kW' ? v * 1e3 : u === 'MW' ? v * 1e6 : v; };
+// p0 idle, p1 low, p2 medium, p3 high; pos / neg for the direction of the flow
+const eLevel = (v, t) => (v === null ? [] : [Math.abs(v) < t[0] ? 'p0' : Math.abs(v) < t[1] ? 'p1' : Math.abs(v) < t[2] ? 'p2' : 'p3']);
+const eFlow = (v, t) => (v === null ? [] : eLevel(v, t).concat(Math.abs(v) < t[0] ? [] : [v < 0 ? 'neg' : 'pos']));
+const W_T = [5, 300, 1500];
+const A_T = [0.05, 1, 10];
+const ePos = (st) => { const v = eNum(st); return v === null ? [] : [v > 0 ? 'is-on' : 'is-off']; };
+// enamel badge, bottom right: arrow in (towards the art), arrow out, text, or turning arrows
+const E_IN = '<path class="eb-a" d="M110 95.5v7h-9v6l-12-9.5 12-9.5v6z" fill="#fff"/>';
+const E_OUT = '<path class="eb-a" d="M86 95.5v7h9v6l12-9.5-12-9.5v6z" fill="#fff"/>';
+const eTxt = (t, s) => `<text x="98" y="${99 + s * 0.36}" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" font-size="${s}" fill="#fff">${t}</text>`;
+const E_CYC = '<g class="eb-r"><path d="M90 96a8.5 8.5 0 0 1 14.5-3.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M107.5 88.5l-.8 6.6-6.2-2.6z" fill="#fff"/><path d="M106 102a8.5 8.5 0 0 1-14.5 3.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.5 109.5l.8-6.6 6.2 2.6z" fill="#fff"/></g>';
+const eBadge = (inner, color) => `<g class="eb" style="--bc:${color}"><circle cx="98" cy="101" r="19" fill="#8f98a3"/><circle cx="98" cy="99" r="19" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/><circle cx="98" cy="99" r="15" style="fill:var(--bc)"/><path d="M87 92a13 13 0 0 1 16-6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>${inner}</g>`;
+const E_BADGE_CSS = `
+svg .eb-a{animation:eb-bob 2.4s ease-in-out infinite}
+svg .eb-r{transform-box:view-box;transform-origin:98px 99px;animation:eb-spin 6s linear infinite}
+@keyframes eb-bob{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--bx,-2.5px))}}
+@keyframes eb-spin{to{transform:rotate(360deg)}}`;
+const mkE = (name, art, css, classes, badge) => ({
+  name, viewBox: '0 0 128 128', classes: classes || (() => []),
+  body: `<defs>${E_DEFS}</defs>${art}${badge || ''}`,
+  css: E_CSS + css + (badge ? E_BADGE_CSS : ''),
+});
+
+// solar panel on a stand, a sun behind it; a light sweep runs over the glass while it produces
+const E_PANEL = (sun) => `${eSh(44)}
+${sun ? `<g class="sp-sun"><circle class="sp-halo" cx="98" cy="26" r="26" fill="url(#ID-gl)"/>
+<g class="sp-rays" stroke="#ffc23d" stroke-width="3.4" stroke-linecap="round"><path d="M98 4v6M98 42v6M76 26h6M114 26h6M82.4 10.4l4.2 4.2M109.4 37.4l4.2 4.2M82.4 41.6l4.2-4.2M109.4 14.6l4.2-4.2"/></g>
+<circle cx="98" cy="26" r="11" fill="url(#ID-sun)"/></g>` : ''}
+<path d="M40 92v26M96 80v34M40 106l56-12" stroke="#8f98a3" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g transform="matrix(.925,-.15,.23,.77,20,52)">
+  <rect x="-3" y="1" width="86" height="58" rx="3" fill="#7d8792"/>
+  <rect x="-3" y="-3" width="86" height="58" rx="3" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width=".8"/>
+  <rect x="0" y="0" width="80" height="52" fill="url(#ID-pv)"/>
+  <clipPath id="ID-pvc"><rect x="0" y="0" width="80" height="52"/></clipPath>
+  <g clip-path="url(#ID-pvc)"><rect class="sp-sweep" x="-40" y="-10" width="16" height="72" fill="#fff" opacity="0" transform="skewX(-25)"/></g>
+  <path d="M20 0v52M40 0v52M60 0v52M0 13h80M0 26h80M0 39h80" stroke="#c9daf5" stroke-opacity=".7" stroke-width=".9"/>
+  <path d="M3 4l30 0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+</g>`;
+const E_PANEL_CSS = `
+svg .sp-sun{transition:opacity .6s,filter .6s}
+svg.p0 .sp-sun,svg.is-off .sp-sun{filter:grayscale(1);opacity:.45}
+svg .sp-halo{opacity:0}
+svg.p2 .sp-halo,svg.is-on .sp-halo{opacity:.5}
+svg.p3 .sp-halo{animation:sp-glow 3s ease-in-out infinite}
+svg .sp-rays{transform-box:view-box;transform-origin:98px 26px}
+svg:is(.p1,.p2,.p3,.is-on) .sp-rays{animation:sp-turn 24s linear infinite}
+svg.p3 .sp-rays{animation-duration:12s}
+svg:is(.p1,.p2,.p3) .sp-sweep{animation:sp-sweep 6s ease-in-out infinite}
+svg.p2 .sp-sweep{animation-duration:4s}svg.p3 .sp-sweep{animation-duration:2.6s}
+@keyframes sp-turn{to{transform:rotate(360deg)}}
+@keyframes sp-glow{0%,100%{opacity:.45}50%{opacity:.85}}
+@keyframes sp-sweep{0%{transform:skewX(-25deg) translateX(0);opacity:0}15%{opacity:.35}60%{opacity:.25}75%,100%{transform:skewX(-25deg) translateX(170px);opacity:0}}`;
+const SOL_EFFEKT = mkE('Solar power', E_PANEL(true), E_PANEL_CSS, (st) => eLevel(eWatt(st), [5, 500, 2000]));
+const SOL_ENERGI = mkE('Solar energy', E_PANEL(true), E_PANEL_CSS, ePos, eBadge(eTxt('kWh', 9.5), '#f2a516'));
+
+// round panel meter with a needle; the scale decides the needle's angle (9 steps)
+const ePol = (r, a) => [64 + r * Math.sin(a * Math.PI / 180), 64 - r * Math.cos(a * Math.PI / 180)].map((n) => n.toFixed(1)).join(' ');
+const eArc = (r, a0, a1, c) => `<path d="M${ePol(r, a0)}A${r} ${r} 0 0 1 ${ePol(r, a1)}" fill="none" stroke="${c}" stroke-width="5"/>`;
+const E_TICKS = Array.from({ length: 13 }, (_, i) => -120 + i * 20).map((a, i) => `<path d="M${ePol(37, a)}L${ePol(i % 3 ? 33 : 30, a)}" stroke="#4b5560" stroke-width="${i % 3 ? 1.2 : 2}" stroke-linecap="round"/>`).join('');
+const eGauge = (label, extra) => `${eSh(38)}
+<circle class="g-halo" cx="64" cy="64" r="58" fill="url(#ID-gl)"/>
+<path d="M44 104h40l6 14H38z" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width=".8"/>
+<circle cx="64" cy="66.5" r="48" fill="#7d8792"/>
+<circle cx="64" cy="64" r="48" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<circle cx="64" cy="64" r="41" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+${eArc(37, -120, -40, '#5fae6e')}${eArc(37, -40, 40, '#f2c14e')}${eArc(37, 40, 120, '#e0533f')}${E_TICKS}
+${extra || ''}
+<text x="64" y="92" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" font-size="${label.length > 1 ? 13 : 15}" fill="#3a4350">${label}</text>
+<g class="g-n"><g class="g-j"><path d="M64 26l3 38h-6z" fill="#d83a2e"/><path d="M64 26l1 38h-2z" fill="#ff8a7a"/></g></g>
+<circle cx="64" cy="64" r="6" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/>
+<path d="M30 44a40 40 0 0 1 26-21" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>`;
+const E_GAUGE_CSS = `
+svg .g-halo{opacity:0;transition:opacity .6s}
+svg.act .g-halo{opacity:.35}
+svg .g-n,svg .g-j{transform-box:view-box;transform-origin:64px 64px}
+svg .g-n{transform:rotate(-120deg);transition:transform 1s cubic-bezier(.3,1.4,.6,1)}
+svg.g1 .g-n{transform:rotate(-90deg)}svg.g2 .g-n{transform:rotate(-60deg)}svg.g3 .g-n{transform:rotate(-30deg)}svg.g4 .g-n{transform:rotate(0deg)}
+svg.g5 .g-n{transform:rotate(30deg)}svg.g6 .g-n{transform:rotate(60deg)}svg.g7 .g-n{transform:rotate(90deg)}svg.g8 .g-n{transform:rotate(120deg)}
+svg.act .g-j{animation:g-j 1.6s ease-in-out infinite}
+@keyframes g-j{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}`;
+const eStep = (x) => 'g' + Math.max(0, Math.min(8, Math.round(x)));
+const eLogCls = (v, top, idle) => (v === null ? [] : Math.abs(v) < idle ? ['g0'] : [eStep(Math.log10(Math.abs(v)) / top * 8), 'act']);
+const E_BOLT = '<path d="M66 40l-9 13h6l-3 9 10-13h-6z" fill="#f2a516"/>';
+const EFFEKT = mkE('Power', eGauge('W', E_BOLT), E_GAUGE_CSS, (st) => eLogCls(eWatt(st), 4, 5));
+const SPAENDING = mkE('Voltage', eGauge('V', E_BOLT), E_GAUGE_CSS, (st) => { const v = eNum(st), u = eUnit(st); return eLogCls(v === null ? null : u === 'kV' ? v * 1e3 : u === 'mV' ? v / 1e3 : v, 3, 1); });
+const BELASTNING = mkE('Load', eGauge('%'), E_GAUGE_CSS, (st) => { const v = eNum(st); return v === null ? [] : [eStep(v / 12.5)].concat(v > 0 ? ['act'] : []); });
+
+// current (A): a stripped cable, charges run along the copper while current flows
+const E_CABLE = 'M14 92C30 92 34 40 58 40S82 86 100 70 108 34 116 30';
+const STROM = mkE('Current', `${eSh(46)}
+<path d="${E_CABLE}" fill="none" stroke="#1d2228" stroke-width="20" stroke-linecap="round" transform="translate(0 3)" opacity=".35"/>
+<path d="${E_CABLE}" fill="none" stroke="url(#ID-dk)" stroke-width="20" stroke-linecap="round"/>
+<path d="${E_CABLE}" fill="none" stroke="#c8743a" stroke-width="8" stroke-linecap="round"/>
+<path d="${E_CABLE}" fill="none" stroke="#f6c08a" stroke-width="3" stroke-linecap="round" transform="translate(-1 -1.5)"/>
+<path class="cb-q" d="${E_CABLE}" fill="none" stroke="#fff6cf" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 16"/>
+<path d="M22 82c6-8 10-26 22-36" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>`,
+`svg .cb-q{opacity:0}
+svg:is(.p1,.p2,.p3) .cb-q{opacity:1;animation:cb-run 2.4s linear infinite;filter:drop-shadow(0 0 2px #ffb13b)}
+svg.p2 .cb-q{animation-duration:1.2s}svg.p3 .cb-q{animation-duration:.6s}
+svg.neg .cb-q{animation-direction:reverse}
+@keyframes cb-run{to{stroke-dashoffset:-32}}`,
+(st) => eFlow(eNum(st), A_T), eBadge(eTxt('A', 15), '#c8743a'));
+
+// frekvens (Hz): small oscilloscope with a running sine
+const E_SINE = Array.from({ length: 2 }, (_, k) => `M${16 + k * 64} 56q8-16 16 0t16 0q8-16 16 0t16 0`).join('');
+const FREKVENS = mkE('Frequency', `${eSh(46)}
+<rect x="14" y="26" width="100" height="84" rx="10" fill="#7d8792"/>
+<rect x="14" y="22" width="100" height="84" rx="10" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<rect x="22" y="30" width="66" height="52" rx="5" fill="url(#ID-dk)"/>
+<clipPath id="ID-sc"><rect x="24" y="32" width="62" height="48" rx="4"/></clipPath>
+<g clip-path="url(#ID-sc)"><path d="M24 44h62M24 56h62M24 68h62M40 32v48M56 32v48M72 32v48" stroke="#5fd18a" stroke-opacity=".18" stroke-width=".8"/>
+<path class="fq-w" d="${E_SINE}" fill="none" stroke="#6dff9e" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 2px #3be27a)"/></g>
+<circle cx="101" cy="42" r="6" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/><circle cx="101" cy="62" r="6" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/>
+<circle class="fq-led" cx="101" cy="78" r="2.6" fill="#5fd18a"/>
+<text x="55" y="99" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" font-size="12" fill="#3a4350">Hz</text>
+<path d="M26 34h30" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>`,
+`svg .fq-w{animation:fq-run 1.6s linear infinite}
+svg.is-off .fq-w{animation:none;opacity:.25}svg.is-off .fq-led{fill:#7d8792}
+@keyframes fq-run{to{transform:translateX(-32px)}}`, ePos);
+
+// elnet: lattice pylon with lines; pulses run in (import, amber) or out (export, green)
+const E_WIRES = ['M2 46Q16 52 28 36', 'M100 36Q112 52 126 46', 'M2 64Q18 70 34 56', 'M94 56Q110 70 126 64'];
+const E_PYLON = `${eSh(40)}
+<circle class="el-halo" cx="64" cy="54" r="56" fill="url(#ID-gl)"/>
+<g fill="none" stroke-linecap="round">${E_WIRES.map((d) => `<path d="${d}" stroke="#5a6470" stroke-width="1.6"/>`).join('')}
+${E_WIRES.map((d, i) => `<path class="el-p" d="${d}" style="stroke:var(--ec)" stroke-width="3.4" stroke-dasharray="0 10" stroke-dashoffset="${i * 3}"/>`).join('')}</g>
+<g fill="none" stroke="#8f98a3" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 12L42 118M70 12L86 118" stroke-width="5"/><path d="M58 12h12M28 36h72M34 56h60M54 36L70 56M74 36L58 56M50 56l30 26M78 56L48 82M47 82h34M46 82l38 36M82 82l-38 36M60 12L64 4l4 8"/>
+</g>
+<path d="M57 14L42 116" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+${[[28, 36], [100, 36], [34, 56], [94, 56]].map(([x, y]) => `<rect x="${x - 2.4}" y="${y}" width="4.8" height="7" rx="2" fill="url(#ID-br)"/>`).join('')}`;
+const E_PYLON_CSS = `svg.neg{--ec:#3fb860}
+svg .el-halo{opacity:0}svg.p3 .el-halo{opacity:.3}
+svg .el-p{opacity:0}
+svg:is(.p1,.p2,.p3) .el-p{opacity:1;animation:el-run 1.8s linear infinite}
+svg.p2 .el-p{animation-duration:1.1s}svg.p3 .el-p{animation-duration:.6s}
+svg.neg .el-p{animation-direction:reverse}
+@keyframes el-run{to{stroke-dashoffset:-20}}`;
+const ELNET = mkE('Grid', E_PYLON, E_PYLON_CSS, (st) => eFlow(eWatt(st), W_T));
+const ELNET_IND = mkE('Grid import', E_PYLON, E_PYLON_CSS, () => [], eBadge(E_IN, '#f2a516'));
+const ELNET_UD = mkE('Grid export', E_PYLON, E_PYLON_CSS + 'svg .eb{--bx:2.5px}', () => [], eBadge(E_OUT, '#3fb860'));
+
+// forbrug: house whose windows light up with the load
+const E_HOUSE = `${eSh(46)}
+<circle class="hs-halo" cx="60" cy="76" r="54" fill="url(#ID-gl)"/>
+<path d="M24 62h72v54H24z" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<path d="M18 64L60 26 102 64" fill="none" stroke="#7d8792" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 2)"/>
+<path d="M18 64L60 26 102 64" fill="none" stroke="#5b6470" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 60L60 28" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<rect x="78" y="30" width="10" height="22" fill="#5b6470"/>
+<rect x="52" y="86" width="16" height="30" rx="2" fill="url(#ID-br)"/><circle cx="64" cy="102" r="1.4" fill="#6b4a1e"/>
+${[[32, 72], [74, 72]].map(([x, y]) => `<rect x="${x}" y="${y}" width="16" height="16" rx="2" fill="#3a4350"/><rect class="hs-w" x="${x}" y="${y}" width="16" height="16" rx="2" style="fill:var(--ec)"/><path d="M${x + 8} ${y}v16M${x} ${y + 8}h16" stroke="#e9edf1" stroke-width="1.6"/>`).join('')}
+<path class="hs-b" d="M63 40l-7 11h5l-2 8 8-11h-5z" fill="#ffd25a"/>`;
+const E_HOUSE_CSS = `
+svg .hs-w{opacity:0;transition:opacity .6s}
+svg.p1 .hs-w{opacity:.45}svg.p2 .hs-w{opacity:.75}svg:is(.p3,.is-on) .hs-w{opacity:1}
+svg .hs-halo{opacity:0}svg.p3 .hs-halo{opacity:.35}
+svg .hs-b{opacity:.35}
+svg:is(.p1,.p2,.p3) .hs-b{opacity:1;animation:hs-zap 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+svg.p3 .hs-b{animation-duration:1.4s}
+@keyframes hs-zap{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.25);filter:brightness(1.3)}}`;
+const FORBRUG = mkE('Consumption', E_HOUSE, E_HOUSE_CSS, (st) => eLevel(eWatt(st), W_T));
+const FORBRUG_ENERGI = mkE('Consumption energy', E_HOUSE, E_HOUSE_CSS, ePos, eBadge(eTxt('kWh', 9.5), '#f2a516'));
+
+// batteri: home battery cabinet with an LED column; LEDs run up when charging, down when discharging
+const E_BAT = `${eSh(34)}
+<circle class="bt-halo" cx="58" cy="64" r="54" fill="url(#ID-gl)"/>
+<rect x="30" y="18" width="56" height="98" rx="9" fill="#7d8792" transform="translate(3 2)"/>
+<rect x="30" y="16" width="56" height="98" rx="9" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<rect x="38" y="24" width="40" height="8" rx="3" fill="#c9cfd6"/>
+<path d="M61 36l-8 12h6l-2 9 9-13h-6z" fill="#3fb860" class="bt-bolt"/>
+<rect x="48" y="62" width="20" height="44" rx="4" fill="url(#ID-dk)"/>
+${[0, 1, 2, 3, 4].map((i) => `<rect class="bt-l l${i}" x="51" y="${98 - i * 8}" width="14" height="5" rx="1.6"/>`).join('')}
+<path d="M34 24v84" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
+const E_BAT_CSS = `svg{--ec:#3fb860}svg.neg{--ec:#f2a516}
+svg .bt-l{fill:#5fd18a;opacity:.55}
+svg.neg .bt-l{fill:#ffc23d}
+svg .bt-halo{opacity:0}svg.p3 .bt-halo{opacity:.3}
+svg:is(.p1,.p2,.p3) .bt-l{animation:bt-run 2s linear infinite;opacity:.2}
+svg.p2 .bt-l{animation-duration:1.4s}svg.p3 .bt-l{animation-duration:.9s}
+svg.pos .l1{animation-delay:.2s}svg.pos .l2{animation-delay:.4s}svg.pos .l3{animation-delay:.6s}svg.pos .l4{animation-delay:.8s}
+svg.neg .l3{animation-delay:.2s}svg.neg .l2{animation-delay:.4s}svg.neg .l1{animation-delay:.6s}svg.neg .l0{animation-delay:.8s}
+svg.p3 .l1,svg.p3.neg .l3{animation-delay:.1s}svg.p3 .l2,svg.p3.neg .l2{animation-delay:.2s}svg.p3 .l3,svg.p3.neg .l1{animation-delay:.3s}svg.p3 .l4,svg.p3.neg .l0{animation-delay:.4s}
+svg.neg .bt-bolt{fill:#f2a516}
+@keyframes bt-run{0%,100%{opacity:.2}20%{opacity:1}45%{opacity:.2}}`;
+const BATTERI_EFFEKT = mkE('Battery power', E_BAT, E_BAT_CSS, (st) => eFlow(eWatt(st), W_T));
+const BATTERI_IND = mkE('Battery charge', E_BAT, E_BAT_CSS, () => [], eBadge(E_IN, '#3fb860'));
+const BATTERI_UD = mkE('Battery discharge', E_BAT, E_BAT_CSS + 'svg .eb{--bx:2.5px}', () => [], eBadge(E_OUT, '#f2a516'));
+const BATTERI_CYKLUS = mkE('Battery cycles', E_BAT, E_BAT_CSS, () => [], eBadge(E_CYC, '#4a90e2'));
+const BATTERI_KAPACITET = mkE('Battery capacity', E_BAT, E_BAT_CSS, () => [], eBadge(eTxt('Ah', 13), '#4a90e2'));
+
+// kroner: stack of coins with a shine; badge says money in (earned) or out (spent)
+const eCoin = (y) => `<ellipse cx="54" cy="${y + 4}" rx="30" ry="9" fill="#9b6d1c"/><rect x="24" y="${y - 4}" width="60" height="8" fill="url(#ID-au)"/><ellipse cx="54" cy="${y - 4}" rx="30" ry="9" fill="#ffe08a" stroke="#c9932f" stroke-width="1"/>`;
+const E_COINS = `${eSh(44)}
+${[108, 98, 88, 78].map(eCoin).join('')}
+<g transform="rotate(-12 70 46)"><circle cx="70" cy="46" r="27" fill="#9b6d1c" transform="translate(3 2)"/><circle cx="70" cy="46" r="27" fill="url(#ID-au)" stroke="#b47f22" stroke-width="1"/><circle cx="70" cy="46" r="21" fill="none" stroke="#c9932f" stroke-width="1.6"/>
+<text x="70" y="53" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#9b6d1c">kr</text>
+<clipPath id="ID-cc"><circle cx="70" cy="46" r="27"/></clipPath><rect class="kr-s" clip-path="url(#ID-cc)" x="30" y="10" width="10" height="80" fill="#fff" opacity="0" transform="skewX(-20)"/></g>`;
+const E_COINS_CSS = `
+svg .kr-s{animation:kr-shine 4s ease-in-out infinite}
+@keyframes kr-shine{0%,55%{opacity:0;transform:skewX(-20deg) translateX(0)}65%{opacity:.6}85%,100%{opacity:0;transform:skewX(-20deg) translateX(70px)}}`;
+const KRONER_IND = mkE('Income', E_COINS, E_COINS_CSS, () => [], eBadge(E_IN, '#3fb860'));
+const KRONER_UD = mkE('Cost', E_COINS, E_COINS_CSS + 'svg .eb{--bx:2.5px}', () => [], eBadge(E_OUT, '#d83a2e'));
+
+// inverter: wall unit with cooling fins and a display; the LED strip shows the mode
+const INVERTER = mkE('Inverter', `${eSh(42)}
+<circle class="iv-halo" cx="64" cy="62" r="56" fill="url(#ID-gl)"/>
+<rect x="22" y="14" width="84" height="100" rx="10" fill="#7d8792" transform="translate(3 2)"/>
+<rect x="22" y="14" width="84" height="100" rx="10" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<path d="M32 98h64M32 104h64" stroke="#b9c1ca" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="36" y="28" width="56" height="34" rx="5" fill="url(#ID-dk)"/>
+<clipPath id="ID-ivc"><rect x="38" y="30" width="52" height="30" rx="4"/></clipPath>
+<g clip-path="url(#ID-ivc)"><path class="iv-w" d="M38 45q6.5-11 13 0t13 0q6.5-11 13 0t13 0q6.5-11 13 0t13 0" fill="none" style="stroke:var(--ec)" stroke-width="2.4" stroke-linecap="round"/></g>
+<rect class="iv-led" x="44" y="72" width="40" height="5" rx="2.5" style="fill:var(--ec)"/>
+<circle cx="56" cy="86" r="3" fill="#c9cfd6"/><circle cx="64" cy="86" r="3" fill="#c9cfd6"/><circle cx="72" cy="86" r="3" fill="#c9cfd6"/>
+<path d="M28 22v84" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`,
+`svg{--ec:#4a90e2}svg.m-bat{--ec:#3fb860}svg.m-load{--ec:#f2a516}svg.m-off{--ec:#8f98a3}
+svg .iv-halo{opacity:.25}svg.m-off .iv-halo{opacity:0}
+svg .iv-w{animation:iv-run 2s linear infinite}svg.m-off .iv-w{animation:none;opacity:.3}
+svg .iv-led{animation:iv-pulse 3s ease-in-out infinite}svg.m-off .iv-led{animation:none;opacity:.4}
+@keyframes iv-run{to{transform:translateX(-26px)}}
+@keyframes iv-pulse{0%,100%{opacity:.6}50%{opacity:1}}`,
+(st) => { const s = st ? String(st.state).toLowerCase() : ''; if (!s) return []; if (s === 'unavailable' || s === 'unknown' || s === 'off') return ['m-off']; return [s.includes('batt') ? 'm-bat' : s.includes('load') ? 'm-load' : 'm-on']; });
+
+// cloud cover: sun and cloud; the cloud covers more of the sun as the cover grows
+const SKYDAEKKE = mkE('Cloud cover', `${eSh(46)}
+<g class="sk-sun"><circle class="sk-halo" cx="52" cy="46" r="34" fill="url(#ID-gl)"/>
+<g stroke="#ffc23d" stroke-width="3.6" stroke-linecap="round"><path d="M52 12v7M52 73v7M18 46h7M79 46h7M28 22l5 5M71 65l5 5M28 70l5-5M71 27l5-5"/></g>
+<circle cx="52" cy="46" r="17" fill="url(#ID-sun)"/></g>
+<g class="sk-c"><path d="M38 108a17 17 0 0 1 0-34 24 24 0 0 1 45-6 19 19 0 0 1 21 40z" fill="#9aa3ad" transform="translate(2 3)" opacity=".5"/>
+<path d="M38 108a17 17 0 0 1 0-34 24 24 0 0 1 45-6 19 19 0 0 1 21 40z" fill="url(#ID-mtv)" stroke="#c3cad2" stroke-width="1"/>
+<path d="M30 82a12 12 0 0 1 10-6M52 66a20 20 0 0 1 26-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`,
+`svg .sk-c{transition:transform 1s;animation:sk-drift 8s ease-in-out infinite}
+svg .sk-halo{opacity:.5}
+svg.c0 .sk-c{transform:translate(26px,10px) scale(.75)}svg.c1 .sk-c{transform:translate(14px,4px) scale(.88)}
+svg.c2 .sk-c{transform:translate(4px,-6px)}svg.c3 .sk-c{transform:translate(-4px,-16px) scale(1.06)}
+svg.c2 .sk-sun{opacity:.75}svg.c3 .sk-sun{opacity:.45}svg:is(.c2,.c3) .sk-halo{opacity:0}
+@keyframes sk-drift{0%,100%{translate:0 0}50%{translate:-4px 0}}`,
+(st) => { const v = eNum(st); if (v === null) return []; if (eUnit(st) !== '%') return [v <= 1 ? 'c0' : v === 2 ? 'c1' : v === 3 ? 'c3' : 'c3']; return [v < 20 ? 'c0' : v < 50 ? 'c1' : v < 80 ? 'c2' : 'c3']; });
+
+// energi (kWh, generic): electricity meter with a counter and a turning disc
+const ENERGI = mkE('Energy', `${eSh(38)}
+<rect x="28" y="12" width="72" height="104" rx="10" fill="#7d8792" transform="translate(3 2)"/>
+<rect x="28" y="12" width="72" height="104" rx="10" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<rect x="36" y="22" width="56" height="62" rx="6" fill="#e9eef3" stroke="#c3cad2" stroke-width="1"/>
+<rect x="42" y="30" width="44" height="14" rx="2" fill="url(#ID-dk)"/>
+${[0, 1, 2, 3, 4].map((i) => `<text class="${i === 4 ? 'en-d' : ''}" x="${46.5 + i * 8.6}" y="41" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="10" fill="${i === 4 ? '#ff9e7a' : '#e9edf1'}">${[0, 4, 7, 2, 8][i]}</text>`).join('')}
+<text x="64" y="55" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="700" font-size="9" fill="#5b6470">kWh</text>
+<rect x="40" y="62" width="48" height="10" rx="5" fill="#cfd6de"/>
+<g class="en-disc"><rect x="42" y="64" width="44" height="6" rx="3" fill="url(#ID-mt)"/><rect class="en-m" x="46" y="64" width="6" height="6" fill="#d83a2e"/></g>
+<rect x="44" y="92" width="40" height="14" rx="3" fill="#c9cfd6"/><circle cx="54" cy="99" r="2.4" fill="#8f98a3"/><circle cx="74" cy="99" r="2.4" fill="#8f98a3"/>
+<path d="M32 20v88" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>`,
+`svg .en-m{animation:en-spin 2.4s linear infinite}
+svg .en-d{animation:en-roll 2.4s steps(1) infinite}
+svg.is-off .en-m,svg.is-off .en-d{animation:none}
+@keyframes en-spin{0%{transform:translateX(0);opacity:1}45%{transform:translateX(34px);opacity:1}50%,95%{transform:translateX(34px);opacity:0}100%{transform:translateX(0);opacity:0}}
+@keyframes en-roll{0%{opacity:1}50%{opacity:.35}}`, ePos);
+
+// ---- Security and upkeep: doorbell, CO alarm, alarm light, gateway, signal, restart, tamper. Original designs.
+const eOn = (st) => (st ? [st.state === 'on' ? 'is-on' : 'is-off'] : []);
+const E_LED = (x, y) => `<circle class="x-led" cx="${x}" cy="${y}" r="3.4"/>`;
+
+// doorbell: button plate on the wall; when pressed the bell shakes and rings
+const DOERKLOKKE = mkE('Doorbell', `${eSh(30)}
+<circle class="x-halo" cx="64" cy="58" r="56" fill="url(#ID-gl)"/>
+<rect x="40" y="14" width="48" height="102" rx="24" fill="#7d8792" transform="translate(2 2)"/>
+<rect x="40" y="14" width="48" height="102" rx="24" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<circle cx="64" cy="40" r="13" fill="url(#ID-dk)"/><circle cx="64" cy="40" r="6" fill="#56606d"/><circle cx="61" cy="37" r="2" fill="#fff" opacity=".5"/>
+<circle cx="64" cy="84" r="16" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<circle class="db-ring" cx="64" cy="84" r="16" fill="none" style="stroke:var(--ec)" stroke-width="3"/>
+<g class="db-bell"><path d="M64 74c-5 0-8 4-8 9v5l-2.5 3h21L72 88v-5c0-5-3-9-8-9z" fill="url(#ID-br)"/><circle cx="64" cy="93.5" r="2.4" fill="#8f6630"/></g>
+<g class="db-w" fill="none" style="stroke:var(--ec)" stroke-width="3" stroke-linecap="round"><path d="M96 70a18 18 0 0 1 0 28M104 64a28 28 0 0 1 0 40M32 70a18 18 0 0 0 0 28M24 64a28 28 0 0 0 0 40"/></g>
+<path d="M44 28v74" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`,
+`svg .x-halo,svg .db-w,svg .db-ring{opacity:0}
+svg.is-on .x-halo{opacity:.45}svg.is-on .db-ring{opacity:1}
+svg.is-on .db-w{animation:db-w 1s ease-out infinite}
+svg .db-bell{transform-box:fill-box;transform-origin:50% 10%}
+svg.is-on .db-bell{animation:db-ring .5s ease-in-out infinite}
+@keyframes db-ring{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes db-w{0%{opacity:0}30%{opacity:1}100%{opacity:0}}`, eOn);
+
+// CO-alarm: round detector; green LED when calm, red pulse and waves when CO is detected
+const CO_ALARM = mkE('CO alarm', `${eSh(46)}
+<circle class="x-halo" cx="64" cy="64" r="58" fill="url(#ID-gl)"/>
+<ellipse cx="64" cy="70" rx="48" ry="44" fill="#7d8792"/>
+<ellipse cx="64" cy="66" rx="48" ry="44" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<ellipse cx="64" cy="66" rx="34" ry="31" fill="none" stroke="#c9cfd6" stroke-width="2"/>
+${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${42 + i * 9} 86v8" stroke="#aab2bc" stroke-width="3" stroke-linecap="round"/>`).join('')}
+<text x="64" y="72" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="22" fill="#3a4350">CO</text>
+${E_LED(64, 44)}
+<g class="co-w" fill="none" style="stroke:var(--ec)" stroke-width="3" stroke-linecap="round"><path d="M10 48a40 40 0 0 0 0 36M118 48a40 40 0 0 1 0 36"/></g>
+<path d="M28 50a40 36 0 0 1 30-24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+`svg{--ec:#e0242c}
+svg .x-led{fill:#3fb860}
+svg.is-on .x-led{fill:#e0242c;animation:co-b .6s steps(2,start) infinite}
+svg .x-halo,svg .co-w{opacity:0}
+svg.is-on .x-halo{animation:co-g 1.2s ease-in-out infinite}
+svg.is-on .co-w{animation:co-g .9s ease-out infinite}
+@keyframes co-b{50%{opacity:.25}}
+@keyframes co-g{0%,100%{opacity:.15}50%{opacity:.8}}`, eOn);
+
+// alarmlys: rotating beacon; spins and flashes when on
+const ALARMLYS = mkE('Alarm light', `${eSh(40)}
+<circle class="x-halo" cx="64" cy="60" r="58" fill="url(#ID-gl)"/>
+<clipPath id="ID-bc"><path d="M34 96V60a30 30 0 0 1 60 0v36z"/></clipPath>
+<path d="M34 96V60a30 30 0 0 1 60 0v36z" fill="#c22a24"/>
+<g clip-path="url(#ID-bc)"><g class="al-beam"><path d="M64 66L20 40v52zM64 66l44-26v52z" fill="#ffd6c8" opacity=".85"/></g>
+<path d="M34 96V60a30 30 0 0 1 60 0v36z" fill="none" stroke="#ff8a7a" stroke-width="2"/>
+<path d="M44 58a20 20 0 0 1 14-20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M34 96V60a30 30 0 0 1 60 0v36z" fill="#e0242c" opacity=".35"/>
+<rect x="26" y="94" width="76" height="16" rx="5" fill="#3a4350"/><rect x="26" y="94" width="76" height="6" rx="3" fill="#56606d"/>`,
+`svg{--ec:#ff3b30}
+svg .x-halo{opacity:0}
+svg .al-beam{transform-box:view-box;transform-origin:64px 66px;opacity:0}
+svg.is-on .al-beam{opacity:1;animation:al-spin 1.1s linear infinite}
+svg.is-on .x-halo{animation:al-fl 1.1s ease-in-out infinite}
+@keyframes al-spin{to{transform:scaleX(-1)}}
+@keyframes al-fl{0%,100%{opacity:.2}50%{opacity:.85}}`, eOn);
+
+// gateway: hub with antenna; radio waves while connected, red LED when offline
+const GATEWAY = mkE('Gateway', `${eSh(44)}
+<rect x="80" y="20" width="6" height="40" rx="3" fill="#56606d"/><circle cx="83" cy="20" r="4.5" fill="#3a4350"/>
+<g class="gw-w" fill="none" style="stroke:var(--ec)" stroke-width="3.2" stroke-linecap="round"><path class="w1" d="M94 12a14 14 0 0 1 0 18"/><path class="w2" d="M101 6a24 24 0 0 1 0 30"/><path class="w1" d="M72 12a14 14 0 0 0 0 18"/><path class="w2" d="M65 6a24 24 0 0 0 0 30"/></g>
+<rect x="18" y="60" width="92" height="50" rx="12" fill="#7d8792" transform="translate(2 3)"/>
+<rect x="18" y="58" width="92" height="50" rx="12" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<path d="M30 96h44" stroke="#c9cfd6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="90" cy="83" r="8" fill="url(#ID-dk)"/>${E_LED(90, 83)}
+<path d="M28 66h60" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M32 76l6 6 12-12" class="gw-ok" fill="none" stroke="#3fb860" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+`svg{--ec:#4a90e2}
+svg .x-led{fill:#8f98a3}
+svg.is-on .x-led{fill:#5fd18a;animation:gw-b 2s ease-in-out infinite}
+svg.is-off .x-led{fill:#e0242c}
+svg .gw-w path{opacity:0}
+svg.is-on .gw-w path{animation:gw-w 2s ease-out infinite}svg.is-on .gw-w .w2{animation-delay:.35s}
+svg .gw-ok{opacity:0}svg.is-on .gw-ok{opacity:1}
+@keyframes gw-w{0%{opacity:0}30%{opacity:1}80%,100%{opacity:0}}
+@keyframes gw-b{50%{opacity:.4}}`, eOn);
+
+// signal: four bars and a mast; bars light up by strength (dBm or %)
+const SIGNAL = mkE('Signal', `${eSh(46)}
+<g class="sg-p" fill="none" style="stroke:var(--ec)" stroke-width="3" stroke-linecap="round"><path d="M43 28a11 11 0 0 1 0 16M25 28a11 11 0 0 0 0 16M49 23a19 19 0 0 1 0 26M19 23a19 19 0 0 0 0 26"/></g>
+<path d="M24 118l10-80 10 80M27 96h14M30 70h8" fill="none" stroke="#8f98a3" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34" cy="36" r="5" fill="url(#ID-br)"/>
+${[0, 1, 2, 3].map((i) => `<rect x="${56 + i * 16}" y="${90 - i * 18}" width="11" height="${24 + i * 18}" rx="3" fill="#7d8792" transform="translate(1.5 2)"/><rect class="sg-b b${i}" x="${56 + i * 16}" y="${90 - i * 18}" width="11" height="${24 + i * 18}" rx="3"/>`).join('')}`,
+`svg{--ec:#3fb860}svg.s2{--ec:#f2c14e}svg.s1,svg.s0{--ec:#e0533f}
+svg .sg-b{fill:#d3d9e0;stroke:#aab2bc;stroke-width:1}
+svg:is(.s1,.s2,.s3,.s4) .b0,svg:is(.s2,.s3,.s4) .b1,svg:is(.s3,.s4) .b2,svg.s4 .b3{fill:var(--ec);stroke:none}
+svg .sg-p{animation:sg-p 2.4s ease-out infinite}svg.s0 .sg-p{animation:none;opacity:.2}
+@keyframes sg-p{0%{opacity:0}30%{opacity:1}100%{opacity:0}}`,
+(st) => { const v = eNum(st); if (v === null) return []; const p = eUnit(st) === '%' ? v : (v >= -60 ? 100 : v >= -70 ? 75 : v >= -80 ? 50 : v >= -90 ? 25 : 0); return ['s' + (p >= 85 ? 4 : p >= 60 ? 3 : p >= 40 ? 2 : p > 0 ? 1 : 0)]; });
+
+// genstart: power plug inside turning arrows; the arrows spin while it runs
+const GENSTART = mkE('Restart', `${eSh(40)}
+<circle class="x-halo" cx="64" cy="64" r="56" fill="url(#ID-gl)"/>
+<g class="gs-r" fill="none" stroke-linecap="round"><path d="M24 60a40 40 0 0 1 70-24" stroke="#4a90e2" stroke-width="9"/><path d="M104 68a40 40 0 0 1-70 24" stroke="#4a90e2" stroke-width="9"/>
+<path d="M88 20l14 20-24 2z" fill="#4a90e2"/><path d="M40 108l-14-20 24-2z" fill="#4a90e2"/></g>
+<rect x="44" y="42" width="40" height="40" rx="10" fill="#7d8792" transform="translate(2 2)"/>
+<rect x="44" y="42" width="40" height="40" rx="10" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<rect x="54" y="30" width="5" height="14" rx="1.5" fill="url(#ID-br)"/><rect x="69" y="30" width="5" height="14" rx="1.5" fill="url(#ID-br)"/>
+<path d="M64 82v14q0 10 12 10" fill="none" stroke="#3a4350" stroke-width="5" stroke-linecap="round"/>
+<path class="gs-b" d="M66 50l-8 12h6l-3 9 9-13h-6z" fill="#f2a516"/>`,
+`svg{--ec:#4a90e2}
+svg .x-halo{opacity:0}svg.is-on .x-halo{opacity:.4}
+svg .gs-r{transform-box:view-box;transform-origin:64px 64px}
+svg.is-on .gs-r{animation:gs-spin 1.4s linear infinite}
+svg.is-off .gs-b{opacity:.35}
+@keyframes gs-spin{to{transform:rotate(360deg)}}`, eOn);
+
+// sabotage: sensor box with a tamper seal; green and intact when calm, torn and shaking when tampered
+const SABOTAGE = mkE('Tamper', `${eSh(40)}
+<circle class="x-halo" cx="64" cy="62" r="58" fill="url(#ID-gl)"/>
+<g class="sb-box"><rect x="26" y="24" width="76" height="88" rx="10" fill="#7d8792" transform="translate(2 3)"/>
+<rect x="26" y="24" width="76" height="88" rx="10" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<circle cx="36" cy="34" r="2.6" fill="#9aa3ad"/><circle cx="92" cy="34" r="2.6" fill="#9aa3ad"/><circle cx="36" cy="102" r="2.6" fill="#9aa3ad"/><circle cx="92" cy="102" r="2.6" fill="#9aa3ad"/>
+<g class="sb-ok"><rect x="38" y="54" width="52" height="28" rx="5" fill="#3fb860"/><path d="M52 68l8 7 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="sb-bad"><path d="M38 59a5 5 0 0 1 5-5h18l-4 8 5 6-5 6 3 8H43a5 5 0 0 1-5-5z" fill="#e0242c"/><path d="M90 59a5 5 0 0 0-5-5H69l3 8-5 6 5 6-3 8h16a5 5 0 0 0 5-5z" fill="#e0242c" transform="rotate(8 80 68) translate(3 -2)"/>
+<path d="M47 62v8M47 74v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M32 30v76" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g>`,
+`svg{--ec:#e0242c}
+svg .x-halo,svg .sb-bad{opacity:0}
+svg.is-on .sb-ok{opacity:0}svg.is-on .sb-bad{opacity:1}
+svg.is-on .x-halo{animation:sb-g 1s ease-in-out infinite}
+svg.is-on .sb-box{animation:sb-shake 2.4s ease-in-out infinite;transform-box:view-box;transform-origin:64px 112px}
+@keyframes sb-g{0%,100%{opacity:.15}50%{opacity:.7}}
+@keyframes sb-shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}92%{transform:rotate(1deg)}}`, eOn);
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE };
+const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
+
+// sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
+function setArt(svg, icon, st) {
+  const next = icon.classes(st, svg.__ambOpts), prev = svg.__hjCls || [];
+  if (svg.__hjCls && next.join(' ') === prev.join(' ')) return;
+  const wasOn = prev.includes('is-on'), on = next.includes('is-on');
+  for (const c of prev) svg.classList.remove(c);
+  for (const c of next) svg.classList.add(c);
+  if (icon.offAnim) {
+    svg.classList.remove(icon.offAnim);
+    if (svg.__hjCls && wasOn && !on) { void svg.getBoundingClientRect(); svg.classList.add(icon.offAnim); }
+  }
+  if (st && on && st.attributes && st.attributes.rgb_color && !svg.__hjFixedColor) svg.style.setProperty('--mh-color', `rgb(${st.attributes.rgb_color.join(',')})`);
+  else if (!svg.__hjFixedColor) svg.style.removeProperty('--mh-color');
+  svg.__hjCls = next;
+}
+
+/* =====================================================================================
+   CARD + ICON SET
+   - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
+   - ambient:<name>            icon set for entity icons, animated on dashboards
+   ===================================================================================== */
+const VERSION = '2.1.0';
+// Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
+const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "candle-off": ["candle", "off"]};
+const STATIC = {
+  'candle': 'M12 1.6c.9 1.7 2.7 3 2.7 5.1A2.7 2.7 0 0 1 12 9.4a2.7 2.7 0 0 1-2.7-2.7c0-2 1.8-3.3 2.7-5.1M11.55 9.6h.9V11h-.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
+  'lux-sensor': 'M12 1.4a.8.8 0 0 1 .8.8v.9a.8.8 0 0 1-1.6 0v-.9a.8.8 0 0 1 .8-.8zM12 4.4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM7.4 4.5l.7.7a.8.8 0 0 1-1.1 1.1l-.7-.7a.8.8 0 0 1 1.1-1.1zM16.6 4.5a.8.8 0 0 1 1.1 1.1l-.7.7a.8.8 0 0 1-1.1-1.1zM7 10.6h10a3 3 0 0 1 3 3v5.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.4a3 3 0 0 1 3-3zm5 2.4a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+  'alarm-clock': 'M5.5 2.8a3 3 0 0 0-2.7 4.4l4.4-3.7A3 3 0 0 0 5.5 2.8zM18.5 2.8a3 3 0 0 0-1.7.7l4.4 3.7a3 3 0 0 0-2.7-4.4zM12 4.5a8.2 8.2 0 1 0 0 16.4a8.2 8.2 0 1 0 0-16.4zm-.9 3.3h1.8v5.2h-1.8zM5.3 19.6l1.2 1-1.8 2-1.2-1zM18.7 19.6l1.8 2-1.2 1-1.8-2z',
+  'sunrise': 'M12 9a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5zM11.2 3h1.6v3.4h-1.6zM4.4 7.5l1.1-1.1 2.4 2.4-1.1 1.1zM19.6 7.5l-2.4 2.4-1.1-1.1 2.4-2.4zM2 15.5h20v1.8H2zM5 19h14v1.8H5z',
+  'morning-coffee': 'M4 10h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11.5h1.5a3 3 0 0 1 0 6H17v-1.8h1.5a1.2 1.2 0 0 0 0-2.4H17zM7.6 2.5c1 1.2-1 2.2 0 3.6l-1.2.8c-1.4-2 .6-3 0-3.6zM11.6 2.5c1 1.2-1 2.2 0 3.6l-1.2.8c-1.4-2 .6-3 0-3.6zM2 22h18v1.2H2z',
+  'power-price': 'M13.5 2L5 13.5h6L9.5 22l9.5-12.5h-6L15 2z',
+  'power-price-min': 'M10 2h4v8h4l-6 7-6-7h4zM3 18h3v4H3zM8 19.5h3V22H8zM13 20.5h3V22h-3zM18 21h3v1h-3z',
+  'power-price-max': 'M10 17h4V9h4l-6-7-6 7h4zM3 21h3v1H3zM8 20.5h3V22H8zM13 19.5h3V22h-3zM18 18h3v4h-3z',
+  'security': 'M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z',
+  'attention': 'M12 2L1 21h22zM11 9h2v6h-2zm0 8h2v2h-2z',
+  'solar-power': 'M15 2a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM4 11h13l4 8H2zM6 19h1.6v3H6zM16 19h1.6v3H16z',
+  'solar-energy': 'M15 2a3 3 0 1 1 0 6a3 3 0 1 1 0-6zM4 11h13l4 8H2zM6 19h1.6v3H6zM16 19h1.6v3H16z',
+  'power': 'M12 3a10 10 0 0 1 10 10v4H2v-4A10 10 0 0 1 12 3zM3 19h18v2H3z',
+  'voltage': 'M12 3a10 10 0 0 1 10 10v4H2v-4A10 10 0 0 1 12 3zM3 19h18v2H3z',
+  'load': 'M12 3a10 10 0 0 1 10 10v4H2v-4A10 10 0 0 1 12 3zM3 19h18v2H3z',
+  'current': 'M2 15c4 0 4-6 8-6s4 6 8 6h4v3h-4c-6 0-6-6-8-6s-2 6-8 6z',
+  'frequency': 'M3 4h18v14H3zM10 19h4v2h-4z',
+  'grid': 'M11 2h2l1 4h5v2h-4.5l.7 3H18v2h-2.4L19 22h-2.2l-.9-3.5H8.1L7.2 22H5l3.4-9H6v-2h2.8l.7-3H5V6h5z',
+  'grid-import': 'M11 2h2l1 4h5v2h-4.5l.7 3H18v2h-2.4L19 22h-2.2l-.9-3.5H8.1L7.2 22H5l3.4-9H6v-2h2.8l.7-3H5V6h5z',
+  'grid-export': 'M11 2h2l1 4h5v2h-4.5l.7 3H18v2h-2.4L19 22h-2.2l-.9-3.5H8.1L7.2 22H5l3.4-9H6v-2h2.8l.7-3H5V6h5z',
+  'consumption': 'M12 3l9 8h-3v10H6V11H3z',
+  'consumption-energy': 'M12 3l9 8h-3v10H6V11H3z',
+  'battery-power': 'M8 4h3V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+  'battery-charge': 'M8 4h3V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+  'battery-discharge': 'M8 4h3V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+  'battery-cycles': 'M8 4h3V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+  'battery-capacity': 'M8 4h3V2h2v2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+  'money-in': 'M4 16h12v2H4zM4 19h12v2H4zM15 3a6 6 0 1 1 0 12a6 6 0 1 1 0-12z',
+  'money-out': 'M4 16h12v2H4zM4 19h12v2H4zM15 3a6 6 0 1 1 0 12a6 6 0 1 1 0-12z',
+  'inverter': 'M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z',
+  'cloud-cover': 'M9 3a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM8 21a4 4 0 0 1 0-8a5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 18 21z',
+  'energy': 'M5 2h14v20H5zM8 5v4h8V5zM8 12v2h8v-2z',
+  'doorbell': 'M9 2h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z',
+  'co-alarm': 'M12 3c5.5 0 10 3.6 10 8.5S17.5 20 12 20 2 16.4 2 11.5 6.5 3 12 3z',
+  'alarm-light': 'M5 18v-6a7 7 0 0 1 14 0v6zM3 19h18v3H3z',
+  'gateway': 'M15 2h1.6v9H15zM3 11h18a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z',
+  'signal': 'M3 17h3v5H3zM8 13h3v9H8zM13 9h3v13h-3zM18 4h3v18h-3z',
+  'restart': 'M12 3a9 9 0 0 1 8.5 6H18l3 4 3-4h-1.4A11 11 0 0 0 1 12h2a9 9 0 0 1 9-9zM9 8h6v6H9zM12 21a9 9 0 0 1-8.5-6H6l-3-4-3 4h1.4A11 11 0 0 0 23 12h-2a9 9 0 0 1-9 9z',
+  'tamper': 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z',
+  'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
+};
+window.customIconsets = window.customIconsets || {};
+window.customIconsets.ambient = async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' });
+window.customIcons = window.customIcons || {};
+window.customIcons.ambient = {
+  getIcon: async (name) => ({ path: STATIC[name] || '', viewBox: '0 0 24 24' }),
+  getIconList: async () => Object.keys(STATIC).map((name) => ({ name, keywords: KEYWORDS[name] || [] })),
+};
+
+const CSS = `:host{display:block;height:100%}
+ha-card{position:relative;overflow:hidden;height:100%;box-sizing:border-box;cursor:pointer;color:var(--primary-text-color);-webkit-tap-highlight-color:transparent;outline:none}
+ha-card:focus-visible{box-shadow:0 0 0 2px var(--primary-color,#03a9f4)}
+ha-card.tile{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;min-height:56px}
+ha-card.big{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;min-height:120px}
+.ic{flex:none;display:flex;align-items:center;justify-content:center}
+.tile .ic{width:44px;height:44px}
+.big .ic{width:100%;flex:1;min-height:0}
+.ic svg{display:block;width:100%;height:100%}
+.big .ic svg{max-width:160px;max-height:160px}
+.tx{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.big .tx{flex:none;align-items:center;text-align:center;max-width:100%}
+.big.noname .tx{display:none}
+.nm{font-size:14px;font-weight:var(--ha-font-weight-medium,500);line-height:20px;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st{font-size:12px;line-height:16px;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.na .ic{opacity:.45;filter:grayscale(1)}
+ha-card.bare{background:none;border:0;box-shadow:none;border-radius:0;padding:0;min-height:0;--ha-card-background:none;--card-background-color:transparent}
+.bare .tx{display:none}.bare .ic{width:100%;height:100%}
+.err{padding:12px;color:var(--error-color,#db4437);font-size:13px}`;
+
+let uid = 0;
+class AmbientIconCard extends HTMLElement {
+  static getStubConfig(hass) {
+    const e = Object.keys(hass?.states || {}).find((k) => /candle/.test(k) && /^(light|switch|input_boolean)\./.test(k));
+    return { entity: e || '', icon: 'candle', layout: 'tile' };
+  }
+  static getConfigForm() {
+    return {
+      schema: [
+        { name: 'entity', required: true, selector: { entity: {} } },
+        { name: 'icon', selector: { select: { mode: 'dropdown', options: Object.entries(ICONS).map(([value, v]) => ({ value, label: v.name })) } } },
+        { name: 'layout', selector: { select: { mode: 'dropdown', options: [{ value: 'tile', label: 'Tile' }, { value: 'big', label: 'Big icon' }, { value: 'bare', label: 'Icon only' }] } } },
+        { name: 'name', selector: { text: {} } },
+        { name: 'tap_action', selector: { select: { mode: 'dropdown', options: [{ value: 'toggle', label: 'Toggle' }, { value: 'more-info', label: 'More info' }, { value: 'none', label: 'None' }] } } },
+        { name: 'color', selector: { text: {} } },
+      ],
+      computeLabel: (s) => ({ entity: 'Entity', icon: 'Icon', layout: 'Layout', name: 'Name (optional)', tap_action: 'Tap action', color: 'Glow colour (optional, e.g. #ffb13b)' }[s.name]),
+    };
+  }
+  setConfig(config) {
+    if (!config || !config.entity) throw new Error('Choose an entity');
+    if (config.icon && !ICONS[config.icon]) throw new Error('Unknown icon: ' + config.icon);
+    this._config = { icon: /^sensor\./.test(config.entity) ? 'lux-sensor' : 'candle', layout: 'tile', tap_action: 'toggle', ...config };
+    this._built = false;
+    this._render();
+  }
+  getCardSize() { return this._config?.layout === 'tile' ? 1 : 3; }
+  getGridOptions() {
+    return this._config?.layout === 'tile' ? { rows: 1, columns: 6, min_rows: 1 } : { rows: 3, columns: 4, min_rows: 2, min_columns: 3 };
+  }
+  set hass(hass) { this._hass = hass; this._render(); }
+
+  _build() {
+    const c = this._config;
+    const icon = ICONS[c.icon];
+    const id = 'hj' + (++uid);
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `<style>${CSS}${icon.css}</style>
+<ha-card class="${c.layout}" tabindex="0">
+  <div class="ic"><svg viewBox="${icon.viewBox}" aria-hidden="true">${icon.body.replaceAll('ID-', id + '-')}</svg></div>
+  <div class="tx"><div class="nm"></div><div class="st"></div></div>
+</ha-card>`;
+    this._card = this.shadowRoot.querySelector('ha-card');
+    this._svg = this.shadowRoot.querySelector('svg');
+    if (c.color) { this._svg.style.setProperty('--mh-color', c.color); this._svg.__hjFixedColor = true; }
+    if (c.thresholds) this._svg.__ambOpts = { thresholds: c.thresholds };
+    this._card.addEventListener('click', () => this._tap());
+    this._card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._tap(); } });
+    this._built = true;
+  }
+  _render() {
+    if (!this._config || !this._hass) return;
+    if (!this._built) this._build();
+    const c = this._config;
+    const st = this._hass.states[c.entity];
+    const icon = ICONS[c.icon];
+    this._card.classList.toggle('na', !st || st.state === 'unavailable');
+    this.shadowRoot.querySelector('.nm').textContent = c.name ?? st?.attributes.friendly_name ?? c.entity;
+    this.shadowRoot.querySelector('.st').textContent = st ? this._hass.formatEntityState?.(st) ?? st.state : 'Ikke fundet';
+    setArt(this._svg, icon, st);
+  }
+  _tap() {
+    const c = this._config;
+    if (c.tap_action === 'none') return;
+    if (c.tap_action === 'more-info' || !/^(light|switch|input_boolean|fan|media_player|cover|automation|script|scene)\./.test(c.entity)) {
+      this.dispatchEvent(new CustomEvent('hass-more-info', { bubbles: true, composed: true, detail: { entityId: c.entity } }));
+      return;
+    }
+    this._hass.callService('homeassistant', 'toggle', { entity_id: c.entity });
+  }
+}
+/* =====================================================================================
+   ANIMATED ICONS IN ORDINARY CARDS
+   `icon: ambient:candle` (on the entity or in any card, optionally `ambient:candle@light.x`) shows the full
+   animated artwork in tile cards, Mushroom, entity rows and badges, without the round background.
+   Hooks ha-state-icon and ha-icon after each update and lays the artwork over them.
+   ===================================================================================== */
+const ART_OF = Object.fromEntries(Object.keys(STATIC).map((k) => [k, k.replace(/-off$/, '')]));
+const AmbHub = {
+  map: new Map(), unsub: null,
+  hass() { const r = document.querySelector('home-assistant'); return r && r.hass; },
+  add(id, el) { if (!this.map.has(id)) this.map.set(id, new Set()); this.map.get(id).add(el); this.connect(); },
+  remove(id, el) { const s = this.map.get(id); if (s) { s.delete(el); if (!s.size) this.map.delete(id); } },
+  connect() {
+    if (this.unsub) return;
+    const h = this.hass(); if (!h || !h.connection) return;
+    this.unsub = h.connection.subscribeEvents((ev) => {
+      const id = ev && ev.data && ev.data.entity_id, s = id && this.map.get(id);
+      if (s) for (const el of s) el.setState(ev.data.new_state);
+    }, 'state_changed');
+  },
+};
+let ambAuto = 0;
+class AmbientAutoIcon extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
+  bind(id, kind) {
+    if (this._id === id && this._kind === kind) return;
+    if (this._id) AmbHub.remove(this._id, this);
+    this._id = id; this._kind = kind;
+    const icon = ICONS[kind], uidp = 'ha' + (++ambAuto);
+    this.shadowRoot.innerHTML = `<style>:host{position:absolute;left:50%;top:50%;width:var(--ambient-hero-size,calc(var(--mdc-icon-size,24px)*var(--ambient-icon-scale,1.5)));height:var(--ambient-hero-size,calc(var(--mdc-icon-size,24px)*var(--ambient-icon-scale,1.5)));transform:translate(-50%,-50%);pointer-events:none;display:block}svg{display:block;width:100%;height:100%;overflow:visible}${icon.css}</style><svg viewBox="${icon.viewBox}" aria-hidden="true">${icon.body.replaceAll('ID-', uidp + '-')}</svg>`;
+    this._svg = this.shadowRoot.querySelector('svg');
+    if (this.isConnected && id) AmbHub.add(id, this);
+    const h = AmbHub.hass(); this.setState(h && id ? h.states[id] : null);
+  }
+  connectedCallback() { if (this._id) AmbHub.add(this._id, this); }
+  disconnectedCallback() { if (this._id) AmbHub.remove(this._id, this); }
+  setState(st) { if (this._svg) setArt(this._svg, ICONS[this._kind], st); }
+}
+if (!customElements.get('ambient-auto-icon')) customElements.define('ambient-auto-icon', AmbientAutoIcon);
+
+(() => {
+  const parse = (icon) => {
+    if (typeof icon !== 'string' || !icon.startsWith('ambient:')) return null;
+    const [name, entity] = icon.slice(8).split('@');
+    const kind = ART_OF[name.trim()];
+    return kind ? { kind, entity: entity ? entity.trim() : null } : null;
+  };
+  const up = (el, test, depth) => { let n = el; for (let i = 0; n && i < depth; i++) { if (test(n)) return n; n = n.parentNode || n.host; } return null; };
+  // only on dashboards: never in the icon picker, card editor or dialogs
+  const inPanel = (el) => {
+    if (el.__ambPanel !== undefined) return el.__ambPanel;
+    let n = el, ok = false;
+    for (let i = 0; n && i < 80; i++) {
+      const t = n.localName;
+      if (t === 'hui-dialog-edit-card' || t === 'hui-card-picker' || t === 'ha-icon-picker' || t === 'ha-dialog' || t === 'ha-more-info-dialog') break;
+      if (t === 'ha-panel-lovelace' || t === 'ha-panel-home') { ok = true; break; }
+      n = n.parentNode || n.host;
+    }
+    return (el.__ambPanel = ok);
+  };
+  const cfgEntity = (el) => { const c = up(el, (n) => n._config && typeof n._config.entity === 'string', 30); return c ? c._config.entity : null; };
+  // the frame around the icon loses its round background, and the artwork grows to the frame's size
+  const FRAMES = {
+    'ha-tile-icon': { f: 1.34, max: 48, css: ':host([ambient-hero]) .container{background:none!important;overflow:visible!important}:host([ambient-hero]) .container::before,:host([ambient-hero]) .container::after{display:none!important}' },
+    'mushroom-shape-icon': { f: 1.34, max: 48, css: ':host([ambient-hero]) .shape{background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible!important}' },
+    'state-badge': { f: 1.0, max: 40, css: ':host([ambient-hero]){background:none!important;overflow:visible!important}' },
+  };
+  const frameOf = (el) => {
+    const p = el.parentNode; if (p && FRAMES[p.localName]) return [p, FRAMES[p.localName]];
+    const h = el.getRootNode().host; if (h && FRAMES[h.localName]) return [h, FRAMES[h.localName]];
+    return null;
+  };
+  const hero = (el, ov, yes) => {
+    const fr = frameOf(el); if (!fr) return;
+    const [frame, spec] = fr;
+    if (!yes) { frame.removeAttribute('ambient-hero'); return; }
+    const root = frame.shadowRoot;
+    if (root && !root.__ambHero) { const s = document.createElement('style'); s.textContent = spec.css; root.append(s); root.__ambHero = s; }
+    frame.setAttribute('ambient-hero', '');
+    const size = () => { const hgt = frame.getBoundingClientRect().height; if (hgt > 0) ov.style.setProperty('--ambient-hero-size', Math.min(spec.max, Math.round(hgt * spec.f)) + 'px'); return hgt > 0; };
+    if (!size()) requestAnimationFrame(() => size() || setTimeout(size, 400));
+  };
+  const HIDE_STATE = ':host{position:relative;--ambient-icon-scale:1.15}ha-icon,ha-svg-icon,img{visibility:hidden!important}';
+  const HIDE_ICON = ':host{position:relative;--ambient-icon-scale:1.3}ha-svg-icon,iron-icon{visibility:hidden!important}';
+  function apply(el, spec, id, css) {
+    const root = el.shadowRoot; if (!root) return;
+    let a = el.__amb;
+    if (!spec || !id) {
+      if (a) { a.ov.remove(); a.style.remove(); el.__amb = null; hero(el, a.ov, false); }
+      return;
+    }
+    if (!a) { const style = document.createElement('style'); style.textContent = css; a = el.__amb = { ov: document.createElement('ambient-auto-icon'), style }; }
+    if (!a.ov.isConnected) root.append(a.style, a.ov);
+    a.ov.bind(id, spec.kind);
+    hero(el, a.ov, true);
+  }
+  function sync(el) {
+    if (el.localName === 'ha-state-icon') {
+      const st = el.stateObj, h = AmbHub.hass();
+      const reg = st && h && h.entities && h.entities[st.entity_id];
+      const spec = inPanel(el) ? (parse(el.icon) || (!el.icon && parse((reg && reg.icon) || (st && st.attributes && st.attributes.icon)))) : null;
+      apply(el, spec, spec && (spec.entity || (st && st.entity_id) || cfgEntity(el)), HIDE_STATE);
+    } else if (el.localName === 'ha-icon') {
+      const host = el.getRootNode().host;
+      if (host && host.localName === 'ha-state-icon') return;   // handled one level up
+      const spec = inPanel(el) ? parse(el.icon) : null;
+      apply(el, spec, spec && (spec.entity || cfgEntity(el)), HIDE_ICON);
+    }
+  }
+  function walk(node) {
+    for (const el of node.querySelectorAll('*')) {
+      try { if (el.localName === 'ha-state-icon' || el.localName === 'ha-icon') sync(el); } catch (e) { /* never break the host card */ }
+      if (el.shadowRoot) walk(el.shadowRoot);
+    }
+  }
+  function patch(tag) {
+    const C = customElements.get(tag);
+    if (!C || C.prototype.__ambPatched) return;
+    const orig = C.prototype.updated;
+    C.prototype.updated = function (changed) {
+      if (orig) orig.call(this, changed);
+      try { sync(this); } catch (e) { console.warn('Ambient Icons:', e); }
+    };
+    C.prototype.__ambPatched = true;
+  }
+  Promise.all([customElements.whenDefined('ha-state-icon'), customElements.whenDefined('ha-icon')]).then(() => {
+    patch('ha-state-icon'); patch('ha-icon');
+    const kick = () => { AmbHub.connect(); walk(document); };
+    kick(); setTimeout(kick, 1500); setTimeout(kick, 5000);
+  });
+})();
+
+if (!customElements.get('ambient-icon-card')) customElements.define('ambient-icon-card', AmbientIconCard);
+window.customCards = window.customCards || [];
+if (!window.customCards.some((x) => x.type === 'ambient-icon-card'))
+  window.customCards.push({ type: 'ambient-icon-card', name: 'Ambient Icons', preview: true, description: 'Animated, state-aware icons: ' + Object.values(ICONS).map((i) => i.name).join(', ') });
+console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS).length + ' icons ', 'background:#c98a2b;color:#fff;border-radius:3px 0 0 3px;padding:1px 4px', 'background:#f3ead9;color:#14171b;border-radius:0 3px 3px 0;padding:1px 4px');
