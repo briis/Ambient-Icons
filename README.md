@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.2.0 ships 41 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.3.0 ships 42 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
@@ -29,7 +29,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.2.0`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.3.0`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -47,7 +47,7 @@ frontend:
 
 Use the `/hacsfiles/` path, not `/local/community/`. Both point to the same file, but browsers may keep a `/local/` file in their cache for up to a month, so the icon picker can go on showing the old icon list after an update. Files under `/hacsfiles/` are checked for a newer version on each load. Leave out `?v=`, so you never have to edit this line or restart after an update.
 
-For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.2.0` and raise the `?v=` number after each update.
+For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.3.0` and raise the `?v=` number after each update.
 
 Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
@@ -87,6 +87,15 @@ icon: power-price
 thresholds: [1.5, 2.5, 3.5]
 ```
 
+`ev-battery` finds out by itself whether the car is charging, from another entity on the same car (see below). If that doesn't work for your car, name the entity with `charging_entity`:
+
+```yaml
+type: custom:ambient-icon-card
+entity: sensor.my_car_state_of_charge
+icon: ev-battery
+charging_entity: binary_sensor.my_car_charging
+```
+
 ## Icons
 
 | Group | Icons |
@@ -99,6 +108,7 @@ thresholds: [1.5, 2.5, 3.5]
 | Measurements | `power`, `voltage`, `load`, `current`, `frequency`, `energy` |
 | Consumption | `consumption`, `consumption-energy`, `money-in`, `money-out` |
 | Battery | `battery-power`, `battery-charge`, `battery-discharge`, `battery-cycles`, `battery-capacity` |
+| Vehicles | `ev-battery` |
 | Christmas | `christmas-wreath`, `string-lights` |
 
 ## How states are read
@@ -112,6 +122,7 @@ thresholds: [1.5, 2.5, 3.5]
   green = cheapest third, amber = middle third, red = most expensive third, purple = the day's top 10 %.
   The icon reads the day's prices from the sensor's attributes: a list named `prices`, `today`, `raw_today`, `today_prices`, `prices_today` or `forecast` (numbers, or objects with `price`/`value` and optionally `start`, as Nordpool, Energi Data Service and Strømligning provide), or `min_price`/`max_price` (as Tibber provides). A sensor without these shows a neutral grey tag.
 - `power-price-min` and `power-price-max` are always green and red.
+- `ev-battery`: the state of charge in percent fills the gauge; red up to 20 %, amber up to 50 %, green above. While charging, a bolt pulses over the gauge and the charge cable is plugged in. Charging is read from the card's `charging_entity`, a `charging` attribute, or another entity on the same device: a binary sensor with device class `battery_charging` or `charg` in its id (such as Mercedes `charging_active`), or a sensor whose id ends in `charging` or `charging_status` with the state `charging` (such as FordPass `elvehcharging`).
 
 ## License
 
