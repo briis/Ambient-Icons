@@ -4,6 +4,9 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+### Documentation
+- The `extra_module_url` example uses `/hacsfiles/Ambient-Icons/ambient-icons.js`, so the icon picker shows new icons after an update instead of a cached list.
+
 ## [2.2.0] - 2026-12-13
 
 ### Added
