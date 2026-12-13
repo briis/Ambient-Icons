@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.1.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.2.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -898,7 +898,161 @@ svg.is-on .sb-box{animation:sb-shake 2.4s ease-in-out infinite;transform-box:vie
 @keyframes sb-g{0%,100%{opacity:.15}50%{opacity:.7}}
 @keyframes sb-shake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}92%{transform:rotate(1deg)}}`, eOn);
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE };
+// Christmas wreath: fir wreath with a red bow and coloured bulbs that twinkle when on. Original design.
+const WREATH = {
+  name: 'Christmas wreath',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs><radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-bow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0444a"/><stop offset="1" stop-color="#b0161f"/></linearGradient>
+<filter id="ID-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><ellipse cx="64" cy="121" rx="30" ry="3.6" fill="url(#ID-sh)"/>
+<circle cx="64" cy="58" r="34" fill="none" stroke="#1d4a2c" stroke-width="22"/>
+<ellipse cx="103.2" cy="59.5" rx="8.1" ry="2.3" fill="#2c7a45" transform="rotate(102.8 103.2 59.5)"/>
+<ellipse cx="105" cy="71.2" rx="7.1" ry="2.3" fill="#2c7a45" transform="rotate(87.9 105 71.2)"/>
+<ellipse cx="99.8" cy="77.3" rx="8.4" ry="2.7" fill="#2c7a45" transform="rotate(141.2 99.8 77.3)"/>
+<ellipse cx="91.2" cy="85.7" rx="8.4" ry="2.2" fill="#2c7a45" transform="rotate(141.6 91.2 85.7)"/>
+<ellipse cx="83.2" cy="93" rx="7.4" ry="2.6" fill="#2c7a45" transform="rotate(126.4 83.2 93)"/>
+<ellipse cx="74.8" cy="95.5" rx="6.9" ry="2.6" fill="#24653a" transform="rotate(168.9 74.8 95.5)"/>
+<ellipse cx="68.4" cy="96.5" rx="7.1" ry="2.5" fill="#4aa663" transform="rotate(152.9 68.4 96.5)"/>
+<ellipse cx="56.2" cy="98" rx="7.7" ry="2.4" fill="#24653a" transform="rotate(177 56.2 98)"/>
+<ellipse cx="46.8" cy="95.3" rx="6.7" ry="3" fill="#1f5a34" transform="rotate(231 46.8 95.3)"/>
+<ellipse cx="40.5" cy="91.1" rx="8.3" ry="2.5" fill="#24653a" transform="rotate(233.4 40.5 91.1)"/>
+<ellipse cx="32.1" cy="80.2" rx="6.9" ry="2.5" fill="#3a9455" transform="rotate(239.2 32.1 80.2)"/>
+<ellipse cx="25.3" cy="75.5" rx="8.4" ry="2.6" fill="#2c7a45" transform="rotate(215.6 25.3 75.5)"/>
+<ellipse cx="25.7" cy="64.2" rx="8.5" ry="2.9" fill="#4aa663" transform="rotate(274.9 25.7 64.2)"/>
+<ellipse cx="23.6" cy="56.6" rx="8.4" ry="2.5" fill="#2c7a45" transform="rotate(283.8 23.6 56.6)"/>
+<ellipse cx="25.1" cy="45.3" rx="6.3" ry="2.4" fill="#3a9455" transform="rotate(268.4 25.1 45.3)"/>
+<ellipse cx="27" cy="36.3" rx="7" ry="2.4" fill="#1f5a34" transform="rotate(271 27 36.3)"/>
+<ellipse cx="34" cy="30.5" rx="8.5" ry="2.7" fill="#1f5a34" transform="rotate(316 34 30.5)"/>
+<ellipse cx="43" cy="24.4" rx="6.6" ry="2.4" fill="#24653a" transform="rotate(298.8 43 24.4)"/>
+<ellipse cx="51.6" cy="18.5" rx="6.4" ry="2.6" fill="#2c7a45" transform="rotate(326 51.6 18.5)"/>
+<ellipse cx="62.1" cy="18" rx="8.4" ry="2.7" fill="#4aa663" transform="rotate(331.1 62.1 18)"/>
+<ellipse cx="72.5" cy="18.1" rx="7" ry="2.5" fill="#4aa663" transform="rotate(398 72.5 18.1)"/>
+<ellipse cx="79.3" cy="19.2" rx="8.5" ry="2.6" fill="#2c7a45" transform="rotate(350.8 79.3 19.2)"/>
+<ellipse cx="88" cy="24.2" rx="6.4" ry="2.3" fill="#4aa663" transform="rotate(367.5 88 24.2)"/>
+<ellipse cx="94" cy="33.7" rx="6.9" ry="2.7" fill="#4aa663" transform="rotate(437.2 94 33.7)"/>
+<ellipse cx="102.7" cy="43.1" rx="8.1" ry="3" fill="#2c7a45" transform="rotate(427.1 102.7 43.1)"/>
+<ellipse cx="104.2" cy="50.5" rx="7.9" ry="2.8" fill="#2c7a45" transform="rotate(410.4 104.2 50.5)"/>
+<ellipse cx="90.9" cy="65.6" rx="8.4" ry="2.6" fill="#24653a" transform="rotate(106.9 90.9 65.6)"/>
+<ellipse cx="87.4" cy="71.9" rx="6.7" ry="2.7" fill="#4aa663" transform="rotate(87.7 87.4 71.9)"/>
+<ellipse cx="83.1" cy="79.4" rx="6.9" ry="2.4" fill="#24653a" transform="rotate(139.6 83.1 79.4)"/>
+<ellipse cx="73.1" cy="83.4" rx="8" ry="3" fill="#4aa663" transform="rotate(169.9 73.1 83.4)"/>
+<ellipse cx="63.4" cy="86.5" rx="6.5" ry="2.6" fill="#24653a" transform="rotate(203.4 63.4 86.5)"/>
+<ellipse cx="54.9" cy="86" rx="6.6" ry="2.8" fill="#1f5a34" transform="rotate(218.3 54.9 86)"/>
+<ellipse cx="47.5" cy="79" rx="8.4" ry="2.5" fill="#3a9455" transform="rotate(248.7 47.5 79)"/>
+<ellipse cx="44.5" cy="74.7" rx="7.2" ry="3" fill="#24653a" transform="rotate(208.2 44.5 74.7)"/>
+<ellipse cx="40.8" cy="66" rx="8" ry="2.3" fill="#3a9455" transform="rotate(279.6 40.8 66)"/>
+<ellipse cx="35" cy="58.3" rx="7.2" ry="2.3" fill="#24653a" transform="rotate(289.2 35 58.3)"/>
+<ellipse cx="39.2" cy="49.7" rx="7.2" ry="2.8" fill="#1f5a34" transform="rotate(309.6 39.2 49.7)"/>
+<ellipse cx="42.1" cy="45.3" rx="6.4" ry="2.9" fill="#2c7a45" transform="rotate(334.7 42.1 45.3)"/>
+<ellipse cx="49.4" cy="37.4" rx="7.6" ry="2.5" fill="#1f5a34" transform="rotate(347.6 49.4 37.4)"/>
+<ellipse cx="55.6" cy="34.3" rx="7.3" ry="2.9" fill="#2c7a45" transform="rotate(306.4 55.6 34.3)"/>
+<ellipse cx="62.7" cy="29.2" rx="6.1" ry="2.4" fill="#24653a" transform="rotate(380.2 62.7 29.2)"/>
+<ellipse cx="71.8" cy="30.8" rx="7" ry="2.3" fill="#4aa663" transform="rotate(363.8 71.8 30.8)"/>
+<ellipse cx="80" cy="37.2" rx="8" ry="2.6" fill="#4aa663" transform="rotate(394.7 80 37.2)"/>
+<ellipse cx="87.6" cy="41.4" rx="7.3" ry="2.2" fill="#24653a" transform="rotate(389.1 87.6 41.4)"/>
+<ellipse cx="87.8" cy="49.1" rx="6.4" ry="2.6" fill="#24653a" transform="rotate(394.7 87.8 49.1)"/>
+<ellipse cx="91.3" cy="58" rx="7.3" ry="2.6" fill="#4aa663" transform="rotate(437.8 91.3 58)"/>
+<ellipse cx="95.6" cy="75" rx="6.7" ry="2.8" fill="#24653a" transform="rotate(87.3 95.6 75)"/>
+<ellipse cx="90.2" cy="80.2" rx="7.1" ry="2.7" fill="#2c7a45" transform="rotate(148.5 90.2 80.2)"/>
+<ellipse cx="84" cy="85.6" rx="7.3" ry="2.8" fill="#1f5a34" transform="rotate(157.6 84 85.6)"/>
+<ellipse cx="76.3" cy="88.3" rx="8.3" ry="2.9" fill="#3a9455" transform="rotate(159.6 76.3 88.3)"/>
+<ellipse cx="70" cy="91.2" rx="7.1" ry="2.3" fill="#1f5a34" transform="rotate(163.9 70 91.2)"/>
+<ellipse cx="61.9" cy="89.8" rx="8.2" ry="2.3" fill="#2c7a45" transform="rotate(195.7 61.9 89.8)"/>
+<ellipse cx="51.6" cy="90.5" rx="8.4" ry="2.4" fill="#24653a" transform="rotate(176 51.6 90.5)"/>
+<ellipse cx="44.1" cy="84.9" rx="6.4" ry="2.5" fill="#24653a" transform="rotate(215.5 44.1 84.9)"/>
+<ellipse cx="39.6" cy="80.5" rx="6.2" ry="2.5" fill="#3a9455" transform="rotate(206 39.6 80.5)"/>
+<ellipse cx="34.8" cy="75" rx="6.8" ry="2.7" fill="#1f5a34" transform="rotate(254.1 34.8 75)"/>
+<ellipse cx="33.3" cy="66.3" rx="8.4" ry="2.3" fill="#24653a" transform="rotate(288.9 33.3 66.3)"/>
+<ellipse cx="32.3" cy="59.6" rx="7.9" ry="2.9" fill="#3a9455" transform="rotate(286.6 32.3 59.6)"/>
+<ellipse cx="30.3" cy="49" rx="6.4" ry="2.9" fill="#1f5a34" transform="rotate(316.2 30.3 49)"/>
+<ellipse cx="32.8" cy="42.2" rx="8" ry="2.3" fill="#2c7a45" transform="rotate(268.1 32.8 42.2)"/>
+<ellipse cx="40" cy="35.6" rx="8" ry="2.3" fill="#2c7a45" transform="rotate(279.1 40 35.6)"/>
+<ellipse cx="46.4" cy="31.4" rx="6" ry="3" fill="#1f5a34" transform="rotate(351.9 46.4 31.4)"/>
+<ellipse cx="50.1" cy="24.7" rx="7.3" ry="2.4" fill="#2c7a45" transform="rotate(345.9 50.1 24.7)"/>
+<ellipse cx="57.9" cy="26.3" rx="8.3" ry="2.7" fill="#24653a" transform="rotate(317.6 57.9 26.3)"/>
+<ellipse cx="67.3" cy="25.6" rx="6.7" ry="2.8" fill="#24653a" transform="rotate(362 67.3 25.6)"/>
+<ellipse cx="76.3" cy="28.8" rx="7.4" ry="2.4" fill="#4aa663" transform="rotate(349.2 76.3 28.8)"/>
+<ellipse cx="83.8" cy="27.7" rx="7.6" ry="2.6" fill="#1f5a34" transform="rotate(365.6 83.8 27.7)"/>
+<ellipse cx="91.8" cy="34.6" rx="8.5" ry="2.5" fill="#24653a" transform="rotate(396.4 91.8 34.6)"/>
+<ellipse cx="95.3" cy="42.3" rx="8.5" ry="3" fill="#1f5a34" transform="rotate(432.8 95.3 42.3)"/>
+<ellipse cx="94.8" cy="51" rx="7.1" ry="2.2" fill="#3a9455" transform="rotate(446 94.8 51)"/>
+<ellipse cx="97.4" cy="57.9" rx="7.5" ry="2.8" fill="#3a9455" transform="rotate(450.2 97.4 57.9)"/>
+<ellipse cx="96" cy="63.3" rx="6.7" ry="3" fill="#2c7a45" transform="rotate(443.2 96 63.3)"/>
+<ellipse cx="90" cy="83.2" rx="6.5" ry="2.3" fill="#3a9455" transform="rotate(116.2 90 83.2)"/>
+<ellipse cx="82.1" cy="86.7" rx="6.6" ry="2.8" fill="#24653a" transform="rotate(132.3 82.1 86.7)"/>
+<ellipse cx="73.5" cy="94.4" rx="6.1" ry="2.2" fill="#4aa663" transform="rotate(140.4 73.5 94.4)"/>
+<ellipse cx="59.5" cy="92.4" rx="8.1" ry="2.3" fill="#4aa663" transform="rotate(193.4 59.5 92.4)"/>
+<ellipse cx="43.5" cy="89.3" rx="7.8" ry="2.6" fill="#3a9455" transform="rotate(220.1 43.5 89.3)"/>
+<ellipse cx="37.1" cy="82.9" rx="7.6" ry="2.8" fill="#4aa663" transform="rotate(202.4 37.1 82.9)"/>
+<ellipse cx="31.4" cy="68.3" rx="7.4" ry="2.9" fill="#4aa663" transform="rotate(254.2 31.4 68.3)"/>
+<ellipse cx="27.2" cy="61.5" rx="6.2" ry="2.2" fill="#24653a" transform="rotate(285.4 27.2 61.5)"/>
+<ellipse cx="28.2" cy="44.4" rx="7.4" ry="2.7" fill="#1f5a34" transform="rotate(282.1 28.2 44.4)"/>
+<ellipse cx="36" cy="34" rx="7.1" ry="2.3" fill="#2c7a45" transform="rotate(309.9 36 34)"/>
+<ellipse cx="47.2" cy="23.9" rx="6.2" ry="2.8" fill="#4aa663" transform="rotate(305.1 47.2 23.9)"/>
+<ellipse cx="56.3" cy="25" rx="6.6" ry="2.7" fill="#24653a" transform="rotate(330.5 56.3 25)"/>
+<ellipse cx="69.9" cy="20.7" rx="7.9" ry="2.7" fill="#3a9455" transform="rotate(339.4 69.9 20.7)"/>
+<ellipse cx="81.4" cy="28.9" rx="7.6" ry="2.8" fill="#3a9455" transform="rotate(366.1 81.4 28.9)"/>
+<ellipse cx="90.4" cy="36.3" rx="6.7" ry="2.7" fill="#1f5a34" transform="rotate(409.4 90.4 36.3)"/>
+<ellipse cx="98.9" cy="46.2" rx="6.7" ry="2.6" fill="#4aa663" transform="rotate(416.7 98.9 46.2)"/>
+<ellipse cx="102.4" cy="59.4" rx="8.4" ry="2.9" fill="#3a9455" transform="rotate(455.5 102.4 59.4)"/>
+<ellipse cx="98.6" cy="67" rx="8.5" ry="2.5" fill="#1f5a34" transform="rotate(486.9 98.6 67)"/>
+<path d="M22.2 54.1l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(275.7 25.2 54.1)"/>
+<path d="M26.6 39.6l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(298.2 29.6 39.6)"/>
+<path d="M36.3 27.8l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(320.7 39.3 27.8)"/>
+<path d="M49.7 20.7l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(343.2 52.7 20.7)"/>
+<path d="M64.9 19.2l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(365.7 67.9 19.2)"/>
+<path d="M79.4 23.6l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(388.2 82.4 23.6)"/>
+<path d="M91.2 33.3l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(410.7 94.2 33.3)"/>
+<path d="M98.3 46.7l6 -1.5" stroke="#7cc68c" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" transform="rotate(433.2 101.3 46.7)"/>
+<path d="M98 58L100.4 63.8L97.8 69L92.5 72.5L89.4 76.4L88.5 82.5L85.7 87.9L79.9 89.1L73.7 88L69 89.3L64 93.3L58.2 94.5L53.4 90.6L49.8 85.8L45.1 84L38.7 83.3L34.2 79.6L34 73.3L34.5 67.6L31.7 63.1L27.7 58L28 52.3L32.6 47.8L36.4 43.9L37 38.4L38.1 32.1L42.8 28.8L49.3 29.1L54.4 28.4L58.7 24.4L64 21.1L69.6 22.9L73.9 27.6L78.2 30.1L84.4 30L90.2 31.8L92.3 37.5L92.1 43.7L94.2 48.2L98.8 52.5L101 58" fill="none" stroke="#0f2a18" stroke-width="1.2" stroke-opacity=".8"/>
+<g class="wr-glow" filter="url(#ID-soft)"><circle class="wr-t0 wr-h0" cx="72.7" cy="28.3" r="9" opacity=".55"/><circle class="wr-t1 wr-h1" cx="92.7" cy="33.1" r="9" opacity=".55"/><circle class="wr-t2 wr-h2" cx="94.7" cy="53.6" r="9" opacity=".55"/><circle class="wr-t0 wr-h3" cx="98.6" cy="73.8" r="9" opacity=".55"/><circle class="wr-t1 wr-h4" cx="80.8" cy="84.1" r="9" opacity=".55"/><circle class="wr-t2 wr-h0" cx="47.2" cy="84.1" r="9" opacity=".55"/><circle class="wr-t0 wr-h1" cx="29.4" cy="73.8" r="9" opacity=".55"/><circle class="wr-t1 wr-h2" cx="33.3" cy="53.6" r="9" opacity=".55"/><circle class="wr-t2 wr-h3" cx="35.3" cy="33.1" r="9" opacity=".55"/><circle class="wr-t0 wr-h4" cx="55.3" cy="28.3" r="9" opacity=".55"/></g>
+<g class="wr-b"><g class="wr-t0"><circle class="wr-c0" cx="72.7" cy="28.3" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="71.3" cy="26.8" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t1"><circle class="wr-c1" cx="92.7" cy="33.1" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="91.3" cy="31.6" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t2"><circle class="wr-c2" cx="94.7" cy="53.6" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="93.3" cy="52.1" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t0"><circle class="wr-c3" cx="98.6" cy="73.8" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="97.2" cy="72.3" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t1"><circle class="wr-c4" cx="80.8" cy="84.1" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="79.4" cy="82.6" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t2"><circle class="wr-c0" cx="47.2" cy="84.1" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="45.8" cy="82.6" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t0"><circle class="wr-c1" cx="29.4" cy="73.8" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="28" cy="72.3" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t1"><circle class="wr-c2" cx="33.3" cy="53.6" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="31.9" cy="52.1" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t2"><circle class="wr-c3" cx="35.3" cy="33.1" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="33.9" cy="31.6" r="1.3" fill="#fff" opacity=".75"/></g><g class="wr-t0"><circle class="wr-c4" cx="55.3" cy="28.3" r="4.6" stroke="#0f2a18" stroke-width=".8"/><circle cx="53.9" cy="26.8" r="1.3" fill="#fff" opacity=".75"/></g></g>
+<path d="M61 96l-9 20 6-2 3 5 5-21z" fill="#a8171f"/><path d="M67 96l9 20-6-2-3 5-5-21z" fill="#a8171f"/>
+<path d="M64 94c-6-9-20-10-20-2s14 6 20 2z" fill="url(#ID-bow)" stroke="#8c121a" stroke-width=".8"/><path d="M64 94c6-9 20-10 20-2s-14 6-20 2z" fill="url(#ID-bow)" stroke="#8c121a" stroke-width=".8"/>
+<path d="M49 90c3-3 8-2 11 1" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="59.5" y="89.5" width="9" height="9" rx="3" fill="#c8202a" stroke="#8c121a" stroke-width=".8"/>`,
+  css: `svg .wr-c0{fill:#7c3a36}svg.is-on .wr-c0{fill:#ff3b30}svg .wr-h0{fill:#ff3b30}svg .wr-c1{fill:#7f6234}svg.is-on .wr-c1{fill:#ffb13b}svg .wr-h1{fill:#ffb13b}svg .wr-c2{fill:#36694a}svg.is-on .wr-c2{fill:#3fd16b}svg .wr-h2{fill:#3fd16b}svg .wr-c3{fill:#334f7d}svg.is-on .wr-c3{fill:#3b8bff}svg .wr-h3{fill:#3b8bff}svg .wr-c4{fill:#7a3d63}svg.is-on .wr-c4{fill:#ff5fbf}svg .wr-h4{fill:#ff5fbf}
+svg .wr-glow{opacity:0;transition:opacity .5s ease}svg.is-on .wr-glow{opacity:1}
+svg .wr-b path,svg .wr-b circle{transition:fill .4s ease}
+svg.is-on .wr-t0{animation:wr-tw 1.7s ease-in-out infinite}
+svg.is-on .wr-t1{animation:wr-tw 2.3s ease-in-out .6s infinite}
+svg.is-on .wr-t2{animation:wr-tw 3.1s ease-in-out 1.2s infinite}
+@keyframes wr-tw{0%,100%{opacity:1}45%{opacity:1}60%{opacity:.25}75%{opacity:1}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// String lights: coloured bulbs draped along the roof of a house, twinkling when on. Original design.
+const STRING_LIGHTS = {
+  name: 'String lights',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs><radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#d3d8de"/></linearGradient>
+<linearGradient id="ID-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56606d"/><stop offset="1" stop-color="#3a4350"/></linearGradient>
+<linearGradient id="ID-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+<filter id="ID-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><ellipse cx="64" cy="121" rx="50" ry="3.6" fill="url(#ID-sh)"/>
+<rect x="26" y="62" width="76" height="54" fill="url(#ID-wall)" stroke="#b9bfc7" stroke-width="1"/>
+<rect x="56" y="84" width="16" height="32" rx="2" fill="#5a3b2a"/><circle cx="68.5" cy="101" r="1.4" fill="#e5c07b"/>
+<g class="sl-win"><rect x="33" y="76" width="16" height="16" rx="1.5" fill="url(#ID-win)" stroke="#6b7480" stroke-width="2"/><rect x="79" y="76" width="16" height="16" rx="1.5" fill="url(#ID-win)" stroke="#6b7480" stroke-width="2"/>
+<path d="M41 76v16M33 84h16M87 76v16M79 84h16" stroke="#6b7480" stroke-width="1.6"/></g>
+<rect x="84" y="28" width="10" height="20" fill="#7d4a3a"/><rect x="82" y="26" width="14" height="4" rx="1" fill="#5c3529"/>
+<path d="M12 66L64 24L116 66Z" fill="url(#ID-roof)"/><path d="M8 67L64 22L120 67" fill="none" stroke="#2a313a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 69Q16.8 72.5 23.5 58M23.5 58Q30.2 61.5 37 47M37 47Q43.8 50.5 50.5 36M50.5 36Q57.2 39.5 64 25M64 25Q70.8 39.5 77.5 36M77.5 36Q84.2 50.5 91 47M91 47Q97.8 61.5 104.5 58M104.5 58Q111.2 72.5 118 69" fill="none" stroke="#1b2026" stroke-width="1.6"/>
+<g class="sl-glow" filter="url(#ID-soft)"><circle class="sl-t0 sl-h0" cx="16.8" cy="77" r="10" opacity=".6"/><circle class="sl-t1 sl-h1" cx="30.2" cy="66" r="10" opacity=".6"/><circle class="sl-t2 sl-h2" cx="43.8" cy="55" r="10" opacity=".6"/><circle class="sl-t0 sl-h3" cx="57.2" cy="44" r="10" opacity=".6"/><circle class="sl-t1 sl-h4" cx="70.8" cy="44" r="10" opacity=".6"/><circle class="sl-t2 sl-h0" cx="84.2" cy="55" r="10" opacity=".6"/><circle class="sl-t0 sl-h1" cx="97.8" cy="66" r="10" opacity=".6"/><circle class="sl-t1 sl-h2" cx="111.2" cy="77" r="10" opacity=".6"/></g>
+<g class="sl-b"><g class="sl-t0"><rect x="14.4" y="67.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c0" d="M12.4 71.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M14.7 73.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t1"><rect x="27.9" y="56.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c1" d="M25.9 60.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M28.1 62.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t2"><rect x="41.5" y="45.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c2" d="M39.5 49.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M41.6 51.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t0"><rect x="55" y="34.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c3" d="M53 38.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M55.1 40.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t1"><rect x="68.5" y="34.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c4" d="M66.5 38.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M68.7 40.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t2"><rect x="82" y="45.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c0" d="M80 49.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M82.2 51.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t0"><rect x="95.5" y="56.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c1" d="M93.5 60.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M95.7 62.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g><g class="sl-t1"><rect x="109" y="67.5" width="4.6" height="4.2" rx="1" fill="#2a313a"/><path class="sl-c2" d="M107 71.9h8.6c.8 5.2-1.3 10.4-4.3 13.5c-3-3.1-5.1-8.3-4.3-13.5z" stroke="#2a313a" stroke-width=".7"/><path d="M109.2 73.6c-.2 2.6 .3 4.7 1.3 6.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/></g></g>`,
+  css: `svg .sl-c0{fill:#7c3a36}svg.is-on .sl-c0{fill:#ff3b30}svg .sl-h0{fill:#ff3b30}svg .sl-c1{fill:#7f6234}svg.is-on .sl-c1{fill:#ffb13b}svg .sl-h1{fill:#ffb13b}svg .sl-c2{fill:#36694a}svg.is-on .sl-c2{fill:#3fd16b}svg .sl-h2{fill:#3fd16b}svg .sl-c3{fill:#334f7d}svg.is-on .sl-c3{fill:#3b8bff}svg .sl-h3{fill:#3b8bff}svg .sl-c4{fill:#7a3d63}svg.is-on .sl-c4{fill:#ff5fbf}svg .sl-h4{fill:#ff5fbf}
+svg .sl-glow{opacity:0;transition:opacity .5s ease}svg.is-on .sl-glow{opacity:1}
+svg .sl-b path,svg .sl-b circle{transition:fill .4s ease}
+svg.is-on .sl-t0{animation:sl-tw 1.7s ease-in-out infinite}
+svg.is-on .sl-t1{animation:sl-tw 2.3s ease-in-out .6s infinite}
+svg.is-on .sl-t2{animation:sl-tw 3.1s ease-in-out 1.2s infinite}
+@keyframes sl-tw{0%,100%{opacity:1}45%{opacity:1}60%{opacity:.25}75%{opacity:1}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
+svg .sl-win{opacity:.55;transition:opacity .5s ease}svg.is-on .sl-win{opacity:1}`,
+};
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -922,7 +1076,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.1.1';
+const VERSION = '2.2.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -937,7 +1091,7 @@ const adopt = (tag, Cls) => {
   for (const k of Object.getOwnPropertyNames(Cls)) if (!['length', 'name', 'prototype'].includes(k)) Object.defineProperty(Old, k, Object.getOwnPropertyDescriptor(Cls, k));
 };
 // Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
-const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "candle-off": ["candle", "off"]};
+const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "candle-off": ["candle", "off"]};
 const STATIC = {
   'candle': 'M12 1.6c.9 1.7 2.7 3 2.7 5.1A2.7 2.7 0 0 1 12 9.4a2.7 2.7 0 0 1-2.7-2.7c0-2 1.8-3.3 2.7-5.1M11.55 9.6h.9V11h-.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'lux-sensor': 'M12 1.4a.8.8 0 0 1 .8.8v.9a.8.8 0 0 1-1.6 0v-.9a.8.8 0 0 1 .8-.8zM12 4.4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM7.4 4.5l.7.7a.8.8 0 0 1-1.1 1.1l-.7-.7a.8.8 0 0 1 1.1-1.1zM16.6 4.5a.8.8 0 0 1 1.1 1.1l-.7.7a.8.8 0 0 1-1.1-1.1zM7 10.6h10a3 3 0 0 1 3 3v5.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.4a3 3 0 0 1 3-3zm5 2.4a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
@@ -978,6 +1132,8 @@ const STATIC = {
   'signal': 'M3 17h3v5H3zM8 13h3v9H8zM13 9h3v13h-3zM18 4h3v18h-3z',
   'restart': 'M12 3a9 9 0 0 1 8.5 6H18l3 4 3-4h-1.4A11 11 0 0 0 1 12h2a9 9 0 0 1 9-9zM9 8h6v6H9zM12 21a9 9 0 0 1-8.5-6H6l-3-4-3 4h1.4A11 11 0 0 0 23 12h-2a9 9 0 0 1-9 9z',
   'tamper': 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z',
+  'christmas-wreath': 'M12 1.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17zM12 5.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM12 17.6l-3.6 4.9-.6-3.4-2.2-.4 4.4-3.4zM12 17.6l3.6 4.9.6-3.4 2.2-.4-4.4-3.4z',
+  'string-lights': 'M12 2l11 8.6-1.2 1.6L12 4.5 2.2 12.2 1 10.6zM3.4 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM7.3 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM11.2 4.6h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM15.1 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM19 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
 };
 // The icon set. Older copies (2.1.0 and earlier) assign it without checking, so the property ignores plain assignments.
