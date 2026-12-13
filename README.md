@@ -6,6 +6,14 @@ Version 2.2.0 ships 41 icons in one JavaScript file with no dependencies. See th
 
 ![All Ambient Icons](images/overview.png)
 
+## Made to go with Animara
+
+I use the animated icons from [Animara](https://animara.io/) in my own Home Assistant, and I bought their icon pack because I like it a lot. Credit for the look goes to them: the soft, semi-realistic style, the way the icons come alive with the state of a device, and the idea of letting the artwork replace the round icon background in tile cards.
+
+Animara does not cover everything in my home, so I drew the icons I was missing to match their style, so the two packs look like one set on the same dashboard. All artwork here is my own, and nothing is copied from Animara. I add new icons whenever I need one that Animara doesn't have, so the collection follows my own setup and keeps growing.
+
+Ambient Icons works fine without Animara, but if you like the look, take a look at their pack. This project is not affiliated with or endorsed by Animara.
+
 ## Installation
 
 ### Marketplace (recommended)
@@ -34,10 +42,12 @@ Home Assistant loads dashboard resources only when a dashboard is open. On the s
 ```yaml
 frontend:
   extra_module_url:
-    - /local/community/Ambient-Icons/ambient-icons.js
+    - /hacsfiles/Ambient-Icons/ambient-icons.js
 ```
 
-Use `/local/ambient-icons/ambient-icons.js` for a manual install. Leave out `?v=` here, so you never have to edit this line or restart after an update.
+Use the `/hacsfiles/` path, not `/local/community/`. Both point to the same file, but browsers may keep a `/local/` file in their cache for up to a month, so the icon picker can go on showing the old icon list after an update. Files under `/hacsfiles/` are checked for a newer version on each load. Leave out `?v=`, so you never have to edit this line or restart after an update.
+
+For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.2.0` and raise the `?v=` number after each update.
 
 Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
