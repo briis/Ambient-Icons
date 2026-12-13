@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.2.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.3.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -1052,7 +1052,97 @@ svg.is-on .sl-t2{animation:sl-tw 3.1s ease-in-out 1.2s infinite}
 svg .sl-win{opacity:.55;transition:opacity .5s ease}svg.is-on .sl-win{opacity:1}`,
 };
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS };
+// EV battery: a car with a battery gauge that fills with the state of charge (%), red up to 20 %, amber up to 50 %, green above.
+// Charging (card option charging_entity, or a charging attribute) shows a pulsing bolt, a sweep over the gauge and the charge cable. Original design.
+const evPct = (st) => { if (!st) return null; const v = parseFloat(st.state); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : null; };
+const EV_CHG = /^(on|true|charging|charge_in_progress|in_progress|active)$/i;
+// Charging comes from the card's charging_entity, a charging attribute, or another entity on the same car:
+// a binary sensor with device class battery_charging or "charg" in its id, or a sensor with "charging" in its id.
+const evChgState = (s) => !!s && EV_CHG.test(String(s.state));
+const evCharging = (st, opts) => {
+  if (opts && opts.charging !== undefined) return !!opts.charging;
+  const a = (st && st.attributes) || {};
+  if (a.charging === true || a.is_charging === true || EV_CHG.test(String(a.charging_state || a.charging_status || ''))) return true;
+  const h = typeof AmbHub !== 'undefined' && AmbHub.hass();
+  const dev = st && h && h.entities && h.entities[st.entity_id] && h.entities[st.entity_id].device_id;
+  if (!dev) return false;
+  for (const e of Object.values(h.entities)) {
+    if (e.device_id !== dev || e.entity_id === st.entity_id) continue;
+    const s = h.states[e.entity_id], id = e.entity_id;
+    if (!s) continue;
+    if (id.startsWith('binary_sensor.') && (s.attributes.device_class === 'battery_charging' || /charg/.test(id)) && !/plug|connect|cable|online|authori/.test(id)) { if (s.state === 'on') return true; }
+    else if (id.startsWith('sensor.') && /charging$|charging_?(state|status)$/.test(id) && evChgState(s)) return true;
+  }
+  return false;
+};
+const EV_BATTERY = {
+  name: 'EV battery',
+  viewBox: '0 0 128 128',
+  classes: (st, opts) => {
+    const p = evPct(st);
+    if (p === null) return ['ev-na'];
+    const cls = ['lv' + Math.round(p / 5), p <= 20 ? 'ev-low' : p <= 50 ? 'ev-mid' : 'ev-ok'];
+    if (evCharging(st, opts)) cls.push('ev-chg');
+    return cls;
+  },
+  body: `<defs>
+<radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset=".55" stop-color="#d4dae1"/><stop offset="1" stop-color="#9aa5b1"/></linearGradient>
+<linearGradient id="ID-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b7c"/><stop offset="1" stop-color="#2a3440"/></linearGradient>
+<radialGradient id="ID-tyre" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#3a4350"/><stop offset="1" stop-color="#1b2026"/></radialGradient>
+<radialGradient id="ID-rim" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#8f98a3"/></radialGradient>
+<linearGradient id="ID-cell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient>
+<linearGradient id="ID-sweep" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="ID-glow"><stop offset="0" style="stop-color:var(--evc)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--evc)" stop-opacity="0"/></radialGradient>
+<clipPath id="ID-cl"><rect x="25" y="11" width="72" height="22" rx="4"/></clipPath>
+</defs>
+<ellipse cx="64" cy="117" rx="54" ry="3.6" fill="url(#ID-sh)"/>
+<g transform="translate(5 9) scale(.92)">
+<!-- charge cable -->
+<g class="ev-cable"><path d="M17 74c-6 4-8 14-6 24s-2 16-8 18" fill="none" stroke="#2a313a" stroke-width="3.2" stroke-linecap="round"/><rect x="14" y="70" width="7" height="7" rx="1.6" fill="#3a4350"/></g>
+<!-- car -->
+<path d="M10 96V78c0-6 2-9 8-11l16-4 14-13c4-3.5 7-5 13-5h27c6 0 9 1.5 13 5l12 12c8 1 13 3 15 7l1 8v19c0 2-1.5 3-3.5 3H13c-2 0-3-1.5-3-3z" fill="url(#ID-body)" stroke="#7d8792" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M38 63l12-11c3-2.6 5.4-3.6 10-3.6h11v14.6z" fill="url(#ID-glass)"/>
+<path d="M75 48.4h13c4 0 6.4 1 9 3.6l10 11H75z" fill="url(#ID-glass)"/>
+<path d="M44 58l9-7.5" stroke="#fff" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M14 80h104" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M73 66v26M36 66h76" stroke="#8f98a3" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="56" y="71" width="9" height="2.4" rx="1.2" fill="#8f98a3"/><rect x="96" y="71" width="9" height="2.4" rx="1.2" fill="#8f98a3"/>
+<path d="M112 72h7.5l-.6 5H111z" fill="#ffe7a8" stroke="#b9a06a" stroke-width=".6"/>
+<path d="M10 75h5v6h-5z" fill="#d83a2e"/>
+<circle class="ev-port" cx="21" cy="73.5" r="2.6" fill="#8f98a3"/>
+<g><circle cx="34" cy="98" r="14" fill="url(#ID-tyre)"/><circle cx="34" cy="98" r="7.5" fill="url(#ID-rim)" stroke="#6b7480" stroke-width=".8"/><circle cx="34" cy="98" r="2.2" fill="#56606d"/></g>
+<g><circle cx="98" cy="98" r="14" fill="url(#ID-tyre)"/><circle cx="98" cy="98" r="7.5" fill="url(#ID-rim)" stroke="#6b7480" stroke-width=".8"/><circle cx="98" cy="98" r="2.2" fill="#56606d"/></g>
+</g>
+<!-- battery gauge -->
+<ellipse class="ev-glow" cx="61" cy="22" rx="50" ry="20" fill="url(#ID-glow)"/>
+<rect x="21" y="7" width="80" height="30" rx="7.5" fill="#2a313a" stroke="#56606d" stroke-width="1.6"/>
+<rect x="102.5" y="15" width="6" height="14" rx="2.5" fill="#56606d"/>
+<g clip-path="url(#ID-cl)"><rect class="ev-fill" x="25" y="11" width="72" height="22" style="fill:var(--evc)"/><rect class="ev-fill" x="25" y="11" width="72" height="22" fill="url(#ID-cell)"/>
+<rect class="ev-sweep" x="5" y="11" width="24" height="22" fill="url(#ID-sweep)"/></g>
+<path d="M39.4 11v22M53.8 11v22M68.2 11v22M82.6 11v22" stroke="#2a313a" stroke-width="2"/>
+<path class="ev-bolt" d="M64.5 5l-11.5 17h8l-4 14 13.5-18.5h-8.3z" fill="#fff" stroke="#2a313a" stroke-width="1.2" stroke-linejoin="round"/>`,
+  css: `svg{--evc:#8f98a3}
+svg.ev-low{--evc:#e0242c}svg.ev-mid{--evc:#f2a516}svg.ev-ok{--evc:#3fb860}
+svg .ev-fill{transform-box:view-box;transform-origin:25px 22px;transform:scaleX(0);transition:transform .8s ease}
+${Array.from({ length: 21 }, (_, i) => `svg.lv${i} .ev-fill{transform:scaleX(${i / 20})}`).join('')}
+svg.lv0 .ev-fill,svg.lv1 .ev-fill{transform:scaleX(.05)}
+svg .ev-bolt,svg .ev-cable,svg .ev-glow,svg .ev-sweep{opacity:0;transition:opacity .4s ease}
+svg.ev-chg .ev-bolt{opacity:1;animation:ev-bolt 1.6s ease-in-out infinite}
+svg.ev-chg .ev-cable{opacity:1}
+svg.ev-chg .ev-port{fill:var(--evc)}
+svg.ev-chg .ev-glow{animation:ev-glow 1.6s ease-in-out infinite}
+svg.ev-chg .ev-sweep{opacity:1;animation:ev-sweep 1.8s linear infinite}
+svg.ev-low:not(.ev-chg) .ev-fill{animation:ev-warn 1.4s ease-in-out infinite}
+svg.ev-na .ev-fill{transform:scaleX(0)}
+@keyframes ev-bolt{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes ev-glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes ev-sweep{0%{transform:translateX(0)}100%{transform:translateX(96px)}}
+@keyframes ev-warn{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1076,7 +1166,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -1091,7 +1181,7 @@ const adopt = (tag, Cls) => {
   for (const k of Object.getOwnPropertyNames(Cls)) if (!['length', 'name', 'prototype'].includes(k)) Object.defineProperty(Old, k, Object.getOwnPropertyDescriptor(Cls, k));
 };
 // Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
-const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "candle-off": ["candle", "off"]};
+const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "ev-battery": ["ev", "car", "battery", "soc", "charging", "electric vehicle"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "candle-off": ["candle", "off"]};
 const STATIC = {
   'candle': 'M12 1.6c.9 1.7 2.7 3 2.7 5.1A2.7 2.7 0 0 1 12 9.4a2.7 2.7 0 0 1-2.7-2.7c0-2 1.8-3.3 2.7-5.1M11.55 9.6h.9V11h-.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'lux-sensor': 'M12 1.4a.8.8 0 0 1 .8.8v.9a.8.8 0 0 1-1.6 0v-.9a.8.8 0 0 1 .8-.8zM12 4.4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM7.4 4.5l.7.7a.8.8 0 0 1-1.1 1.1l-.7-.7a.8.8 0 0 1 1.1-1.1zM16.6 4.5a.8.8 0 0 1 1.1 1.1l-.7.7a.8.8 0 0 1-1.1-1.1zM7 10.6h10a3 3 0 0 1 3 3v5.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.4a3 3 0 0 1 3-3zm5 2.4a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
@@ -1134,6 +1224,7 @@ const STATIC = {
   'tamper': 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z',
   'christmas-wreath': 'M12 1.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17zM12 5.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM12 17.6l-3.6 4.9-.6-3.4-2.2-.4 4.4-3.4zM12 17.6l3.6 4.9.6-3.4 2.2-.4-4.4-3.4z',
   'string-lights': 'M12 2l11 8.6-1.2 1.6L12 4.5 2.2 12.2 1 10.6zM3.4 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM7.3 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM11.2 4.6h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM15.1 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM19 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6z',
+  'ev-battery': 'M5 2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM19.8 4.2h1.4v2.6h-1.4zM5 4v3h6V4zM8.4 11h7c1.3 0 2 .4 2.9 1.2l2 2c1.5.2 2.5.7 2.9 1.4l.3 1.4v2.4c0 .4-.3.6-.7.6h-1.2a2.6 2.6 0 0 0-5.2 0H8a2.6 2.6 0 0 0-5.2 0H1.9c-.4 0-.6-.3-.6-.6V17c0-1.2.4-1.8 1.6-2.1l3.2-.8 1.6-2.1c.6-.7 1.3-1 2.1-1zM5.4 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2zM18.6 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
 };
 // The icon set. Older copies (2.1.0 and earlier) assign it without checking, so the property ignores plain assignments.
@@ -1183,8 +1274,9 @@ class AmbientIconCard extends HTMLElement {
         { name: 'name', selector: { text: {} } },
         { name: 'tap_action', selector: { select: { mode: 'dropdown', options: [{ value: 'toggle', label: 'Toggle' }, { value: 'more-info', label: 'More info' }, { value: 'none', label: 'None' }] } } },
         { name: 'color', selector: { text: {} } },
+        { name: 'charging_entity', selector: { entity: {} } },
       ],
-      computeLabel: (s) => ({ entity: 'Entity', icon: 'Icon', layout: 'Layout', name: 'Name (optional)', tap_action: 'Tap action', color: 'Glow colour (optional, e.g. #ffb13b)' }[s.name]),
+      computeLabel: (s) => ({ entity: 'Entity', icon: 'Icon', layout: 'Layout', name: 'Name (optional)', tap_action: 'Tap action', color: 'Glow colour (optional, e.g. #ffb13b)', charging_entity: 'Charging entity (optional, ev-battery)' }[s.name]),
     };
   }
   setConfig(config) {
@@ -1213,7 +1305,7 @@ class AmbientIconCard extends HTMLElement {
     this._card = this.shadowRoot.querySelector('ha-card');
     this._svg = this.shadowRoot.querySelector('svg');
     if (c.color) { this._svg.style.setProperty('--mh-color', c.color); this._svg.__hjFixedColor = true; }
-    if (c.thresholds) this._svg.__ambOpts = { thresholds: c.thresholds };
+    this._svg.__ambOpts = { thresholds: c.thresholds };
     this._card.addEventListener('click', () => this._tap());
     this._card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._tap(); } });
     this._built = true;
@@ -1227,7 +1319,8 @@ class AmbientIconCard extends HTMLElement {
     const icon = ICONS[c.icon];
     this._card.classList.toggle('na', !st || st.state === 'unavailable');
     this.shadowRoot.querySelector('.nm').textContent = c.name ?? st?.attributes.friendly_name ?? c.entity;
-    this.shadowRoot.querySelector('.st').textContent = st ? this._hass.formatEntityState?.(st) ?? st.state : 'Ikke fundet';
+    this.shadowRoot.querySelector('.st').textContent = st ? this._hass.formatEntityState?.(st) ?? st.state : 'Not found';
+    if (c.charging_entity) this._svg.__ambOpts.charging = evChgState(this._hass.states[c.charging_entity]);
     setArt(this._svg, icon, st);
   }
   _tap() {

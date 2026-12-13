@@ -4,6 +4,15 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-13
+
+### Added
+- `ev-battery`: a car with a battery gauge that fills with the state of charge, red up to 20 %, amber up to 50 % and green above. While the car charges, a bolt pulses, light sweeps over the gauge and the charge cable is plugged in.
+- Charging is detected from another entity on the same car, or from the card's new `charging_entity` option.
+
+### Fixed
+- `ambient-icon-card` showed the Danish text "Ikke fundet" for a missing entity; it now says "Not found".
+
 ### Documentation
 - README credits [Animara](https://animara.io/), whose icon style these icons are made to match.
 - The `extra_module_url` example uses `/hacsfiles/Ambient-Icons/ambient-icons.js`, so the icon picker shows new icons after an update instead of a cached list.
@@ -45,6 +54,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.3.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.3.0
 [2.2.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.2.0
 [2.1.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.1
 [2.1.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.0
