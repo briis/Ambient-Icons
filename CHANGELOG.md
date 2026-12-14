@@ -4,6 +4,16 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-14
+
+### Added
+- Six EV charging icons, first drawn for the Zaptec charger card:
+  - `ev-charger`: a wall charger with an LED ring, a cable and a state badge. It shows charging, scheduled, ready, finished and disconnected, read from the charger's state text (Zaptec, Easee, OCPP or on/off).
+  - `price-tag`: a price tag with a stack of coins, for the cost of a charge or any price. The coins hop while the value is above zero.
+  - `schedule` and `schedule-cancel`: a wall clock with a go badge or a red cross. The minute hand sweeps while the entity is on.
+  - `start-button` and `stop-button`: big green and red enamel push buttons.
+- All six have flat silhouettes for places where the animated art is not shown, and search keywords for the icon picker.
+
 ## [2.3.0] - 2026-12-13
 
 ### Added

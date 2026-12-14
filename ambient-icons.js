@@ -1142,7 +1142,201 @@ svg.ev-na .ev-fill{transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
 };
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY };
+// ---- EV charging: charger, price tag, schedule clocks, start and stop buttons. Original artwork, first drawn for the Zaptec charger card.
+const C_DEFS = `<radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-mt" x1="0" x2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#b3bbc5"/></linearGradient>
+<linearGradient id="ID-mtv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3d9e0"/></linearGradient>
+<linearGradient id="ID-br" x1="0" x2="1"><stop offset="0" stop-color="#a77b3e"/><stop offset=".45" stop-color="#f3d79b"/><stop offset="1" stop-color="#8f6630"/></linearGradient>
+<linearGradient id="ID-au" x1="0" x2="1"><stop offset="0" stop-color="#c9932f"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#b47f22"/></linearGradient>
+<radialGradient id="ID-gl"><stop offset="0" style="stop-color:var(--ac)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity="0"/></radialGradient>`;
+const cSh = (rx, cy = 121) => `<ellipse cx="64" cy="${cy}" rx="${rx}" ry="3.6" fill="url(#ID-sh)"/>`;
+// enamel badge in the art's accent colour
+const cBadge = (cx, cy, r, inner, cls = '') => `<g class="cb ${cls}">
+<circle cx="${cx}" cy="${cy + 2}" r="${r}" fill="#8f98a3"/>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<circle cx="${cx}" cy="${cy}" r="${r * 0.79}" style="fill:var(--ac)"/>
+<path d="M${cx - r * 0.58} ${cy - r * 0.37}a${r * 0.68} ${r * 0.68} 0 0 1 ${r * 0.84}-${r * 0.32}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="${r * 0.1}" stroke-linecap="round"/>
+${inner}</g>`;
+const C_CSS = `@keyframes c-halo{0%,100%{opacity:.3}50%{opacity:.85}}
+@keyframes c-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes c-spin{to{transform:rotate(360deg)}}
+@keyframes c-zap{0%,70%,100%{transform:scale(1);filter:none}74%{transform:scale(1.08);filter:brightness(1.3)}78%{transform:scale(.98)}82%{transform:scale(1.05);filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`;
+const cOn = (st) => { if (!st) return []; const v = parseFloat(st.state); return [(isFinite(v) ? v > 0 : ON_STATES.has(st.state)) ? 'is-on' : 'is-off']; };
+
+// Charger state from its text: works with Zaptec (connected_charging …), Easee, OCPP and on/off sensors.
+const chState = (st) => {
+  if (!st) return [];
+  const s = String(st.state).toLowerCase();
+  if (/disconnect|unplug|not_?connected|^off$|^available$|^unavailable$|^idle$|^standby$/.test(s)) return ['state-disconnected'];
+  if (/schedul|delay/.test(s)) return ['state-scheduled'];
+  if (/finish|done|complete|full|^charged$/.test(s)) return ['state-finished'];
+  if (/charging|in_progress|^on$/.test(s) && !/requesting|awaiting/.test(s)) return ['state-charging'];
+  return ['state-ready'];
+};
+const CH_OUT = 'M58 122C58 142 76 148 100 146S120 140 126 140';
+const CH_HOME = 'M58 122C58 152 106 154 106 122V98';
+const EV_CHARGER = {
+  name: 'EV charger',
+  viewBox: '0 0 128 128',
+  classes: chState,
+  body: `<defs>${C_DEFS}
+<linearGradient id="ID-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46505e"/><stop offset=".55" stop-color="#262c34"/><stop offset="1" stop-color="#1b2026"/></linearGradient>
+<radialGradient id="ID-led" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity=".9"/></radialGradient>
+</defs>
+<g transform="translate(13 0) scale(.8)">
+${cSh(44, 153)}
+<ellipse class="ch-halo" cx="58" cy="54" rx="58" ry="54" fill="url(#ID-gl)"/>
+<g>
+  <path class="ch-c-out" d="${CH_OUT}" fill="none" stroke="#2a313a" stroke-width="8" stroke-linecap="round"/>
+  <path class="ch-c-out" d="${CH_OUT}" fill="none" stroke="#7d8792" stroke-width="2" stroke-linecap="round" transform="translate(-1 -1.5)" opacity=".7"/>
+  <path class="ch-c-out ch-q" d="${CH_OUT}" fill="none" stroke="#fff6cf" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 13"/>
+  <path class="ch-c-home" d="${CH_HOME}" fill="none" stroke="#2a313a" stroke-width="8" stroke-linecap="round"/>
+  <path class="ch-c-home" d="${CH_HOME}" fill="none" stroke="#7d8792" stroke-width="2" stroke-linecap="round" transform="translate(-1 -1.5)" opacity=".7"/>
+</g>
+<rect x="29" y="13" width="64" height="112" rx="18" fill="#7d8792"/>
+<rect x="26" y="10" width="64" height="112" rx="18" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<rect x="33" y="19" width="50" height="70" rx="11" fill="url(#ID-glass)" stroke="#1b2026" stroke-width="1"/>
+<path d="M37 30q2-6 9-7" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="58" cy="50" r="19" fill="none" stroke="url(#ID-br)" stroke-width="2"/>
+<circle class="ch-ring" cx="58" cy="50" r="14" fill="none" style="stroke:var(--ac)" stroke-width="4.5"/>
+<circle class="ch-dot" cx="58" cy="50" r="5.5" fill="url(#ID-led)"/>
+<rect x="45" y="97" width="26" height="5" rx="2.5" fill="#c9cfd6"/>
+<rect class="ch-bar" x="45" y="97" width="26" height="5" rx="2.5" style="fill:var(--ac)"/>
+<circle cx="58" cy="113" r="2.6" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".6"/>
+<path d="M30.5 28v76" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="100" y="62" width="17" height="30" rx="6" fill="#7d8792"/>
+<rect x="98" y="60" width="17" height="30" rx="6" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width=".8"/>
+<g class="ch-plug"><rect x="101" y="86" width="11" height="14" rx="3" fill="#2a313a"/><rect x="102.5" y="80" width="8" height="8" rx="2" fill="#3a4350"/></g>
+${cBadge(88, 108, 15, '<path d="M90.5 97l-8 12.5h5.5l-3 9.5 9.5-13.5h-5.8z" fill="#fff"/>', 'ch-b-chg')}
+${cBadge(88, 108, 15, '<circle cx="88" cy="108" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path class="ch-hand" d="M88 108v-5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M88 108h4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>', 'ch-b-sch')}
+${cBadge(88, 108, 15, '<path d="M81.5 108.5l4.5 4.5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>', 'ch-b-fin')}
+</g>`,
+  css: `svg{--ac:#f2a516}
+svg.state-charging,svg.state-finished{--ac:#3fb860}svg.state-scheduled{--ac:#4a90e2}svg.state-disconnected{--ac:#8a8f98}
+svg .ch-halo{opacity:0;transition:opacity .6s ease}
+svg .ch-ring,svg .ch-dot,svg .ch-bar{transition:opacity .6s ease}
+svg .ch-bar{opacity:.85}
+svg .ch-c-out,svg .ch-c-home,svg .ch-plug,svg .cb{transition:opacity .5s ease}
+svg .ch-c-home,svg .ch-plug,svg .cb,svg .ch-q{opacity:0}
+svg .cb{transform-box:fill-box;transform-origin:50% 50%}
+svg .ch-hand{transform-box:fill-box;transform-origin:50% 100%}
+svg.state-disconnected .ch-c-out{opacity:0}
+svg.state-disconnected .ch-c-home,svg.state-disconnected .ch-plug{opacity:1}
+svg.state-disconnected .ch-ring{opacity:.35}svg.state-disconnected .ch-dot{opacity:.25}svg.state-disconnected .ch-bar{opacity:0}
+svg.state-charging .ch-halo{animation:c-halo 1.6s ease-in-out infinite}
+svg.state-charging .ch-ring{animation:ch-ring 1.6s ease-in-out infinite}
+svg.state-charging .ch-q{opacity:1;animation:ch-run 1s linear infinite;filter:drop-shadow(0 0 2px #ffb13b)}
+svg.state-charging .ch-b-chg{opacity:1;animation:c-zap 3s ease-in-out infinite}
+svg.state-scheduled .ch-halo{opacity:.35;animation:c-breathe 2.6s ease-in-out infinite}
+svg.state-scheduled .ch-ring{animation:c-breathe 2.6s ease-in-out infinite}
+svg.state-scheduled .ch-b-sch{opacity:1}
+svg.state-scheduled .ch-hand{animation:c-spin 4s linear infinite}
+svg.state-ready .ch-halo{opacity:.3;animation:c-breathe 3.4s ease-in-out infinite}
+svg.state-ready .ch-ring{animation:c-breathe 3.4s ease-in-out infinite}
+svg.state-finished .ch-halo{opacity:.35}
+svg.state-finished .ch-b-fin{opacity:1;animation:ch-pop .6s ease-out both}
+@keyframes ch-ring{0%,100%{stroke-width:4.5;filter:drop-shadow(0 0 1px var(--ac))}50%{stroke-width:6.5;filter:drop-shadow(0 0 6px var(--ac))}}
+@keyframes ch-run{to{stroke-dashoffset:-26}}
+@keyframes ch-pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+${C_CSS}`,
+};
+
+// price tag with a stack of coins: the cost of a charge session, or any price; the coins hop while the value is above zero
+const PRICE_TAG = {
+  name: 'Price tag',
+  viewBox: '0 0 128 128',
+  classes: cOn,
+  body: `<defs>${C_DEFS}
+<linearGradient id="ID-tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f3f6"/><stop offset="1" stop-color="#d5dae0"/></linearGradient>
+<linearGradient id="ID-tagside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cfd6"/><stop offset="1" stop-color="#a3abb5"/></linearGradient>
+</defs>
+${cSh(36)}
+<ellipse class="pt-glow" cx="66" cy="72" rx="44" ry="40" fill="url(#ID-gl)"/>
+<path d="M30 14q-8 6-4 16t20 18" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-linecap="round"/>
+<g transform="rotate(-10 64 68)">
+  <path d="M46 31H96a8 8 0 0 1 8 8V106a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V53Z" fill="url(#ID-tagside)" transform="translate(0 3)"/>
+  <path d="M46 31H96a8 8 0 0 1 8 8V106a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V53Z" fill="url(#ID-tag)" stroke="#c3cad2" stroke-width="1"/>
+  <circle cx="44" cy="50" r="6" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/><circle cx="44" cy="50" r="2.8" fill="#9aa3ad"/>
+  <path d="M34 108h62" stroke="#dde2e8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M56 38h34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="pt-coin"><ellipse cx="68" cy="84" rx="20" ry="6" fill="#9b6d1c"/><rect x="48" y="74" width="40" height="10" fill="url(#ID-au)"/><ellipse cx="68" cy="74" rx="20" ry="6" fill="#ffe08a" stroke="#c9932f" stroke-width="1"/>
+  <ellipse cx="68" cy="64" rx="20" ry="6" fill="#9b6d1c"/><rect x="48" y="54" width="40" height="10" fill="url(#ID-au)"/><ellipse cx="68" cy="54" rx="20" ry="6" fill="#ffe08a" stroke="#c9932f" stroke-width="1"/>
+  <path d="M60 53h10" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g>
+</g>`,
+  css: `svg{--ac:#f2a516}
+svg .pt-glow{opacity:0;transition:opacity .6s}
+svg.is-on .pt-glow{animation:c-halo 3s ease-in-out infinite}
+svg .pt-coin{transform-box:fill-box;transform-origin:50% 100%}
+svg.is-on .pt-coin{animation:pt-coin 3s ease-in-out infinite}
+@keyframes pt-coin{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-5px)}82%{transform:translateY(0)}86%{transform:translateY(-2px)}}
+${C_CSS}`,
+};
+
+// wall clock with a brass bezel; "schedule" carries a go badge, "schedule-cancel" a red cross
+const clockArt = (badge) => `<defs>${C_DEFS}
+<radialGradient id="ID-case" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#7d8896"/><stop offset=".5" stop-color="#4b5562"/><stop offset="1" stop-color="#262c34"/></radialGradient>
+<radialGradient id="ID-face" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9dee5"/></radialGradient>
+</defs>
+${cSh(36)}
+<circle class="ck-halo" cx="60" cy="62" r="58" fill="url(#ID-gl)"/>
+<rect x="56" y="10" width="8" height="12" rx="3" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/>
+<circle cx="60" cy="64" r="48" fill="url(#ID-case)" stroke="#20262d" stroke-width="1"/>
+<circle cx="60" cy="64" r="43" fill="none" stroke="url(#ID-br)" stroke-width="2.4"/>
+<circle cx="60" cy="64" r="39" fill="url(#ID-face)" stroke="#9aa3ad" stroke-width="1"/>
+<g stroke="#5a6470" stroke-linecap="round"><path d="M60 30v6M60 92v6M26 64h6M88 64h6" stroke-width="3"/></g>
+<path d="M60 64L46 54" stroke="#2b3138" stroke-width="4" stroke-linecap="round"/>
+<path class="ck-min" d="M60 64V34" stroke="#2b3138" stroke-width="3" stroke-linecap="round"/>
+<circle cx="60" cy="64" r="4.4" fill="#2b3138"/><circle cx="60" cy="64" r="1.8" style="fill:var(--ac)"/>
+<path d="M36 46q7-11 20-14" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+${badge}`;
+const CLOCK_CSS = `svg .ck-halo{opacity:0;transition:opacity .4s}
+svg .ck-min{transform-box:fill-box;transform-origin:50% 100%}
+svg.is-on .ck-halo{opacity:.45;animation:c-breathe 2.6s ease-in-out infinite}
+svg.is-on .ck-min{animation:c-spin 6s linear infinite}
+${C_CSS}`;
+const SCHEDULE = {
+  name: 'Schedule',
+  viewBox: '0 0 128 128',
+  classes: cOn,
+  body: clockArt(cBadge(98, 99, 19, '<path d="M90 99h7M94 92l7 7-7 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')),
+  css: `svg{--ac:#f2a516}${CLOCK_CSS}`,
+};
+const SCHEDULE_CANCEL = {
+  name: 'Schedule cancel',
+  viewBox: '0 0 128 128',
+  classes: cOn,
+  body: clockArt(cBadge(98, 99, 19, '<path d="M91.5 92.5l13 13M104.5 92.5l-13 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>')),
+  css: `svg{--ac:#d83a2e}${CLOCK_CSS}`,
+};
+
+// big enamel push buttons: green start with a bolt, red stop with a square
+const cButton = (sym) => `<defs>${C_DEFS}</defs>
+${cSh(40)}
+<circle class="bt-halo" cx="64" cy="62" r="60" fill="url(#ID-gl)"/>
+${cBadge(64, 62, 50, `<g class="bt-sym">${sym}</g>`)}`;
+const BT_CSS = `svg .bt-halo{opacity:0;transition:opacity .4s}
+svg .bt-sym{transform-box:fill-box;transform-origin:50% 50%}
+svg.is-on .bt-halo{animation:c-halo 1.6s ease-in-out infinite}
+${C_CSS}`;
+const START_BUTTON = {
+  name: 'Start button',
+  viewBox: '0 0 128 128',
+  classes: cOn,
+  body: cButton(`<path d="M71 30L49 66h14l-6 30 24-38H67l6-28z" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width="1" stroke-linejoin="round"/>
+<path d="M68 36L56 58" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>`),
+  css: `svg{--ac:#3fb860}${BT_CSS}
+svg .bt-sym{animation:c-zap 3.2s ease-in-out infinite}`,
+};
+const STOP_BUTTON = {
+  name: 'Stop button',
+  viewBox: '0 0 128 128',
+  classes: cOn,
+  body: cButton('<rect x="46" y="44" width="36" height="36" rx="6" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width="1"/>'),
+  css: `svg{--ac:#d83a2e}${BT_CSS}`,
+};
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1166,7 +1360,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -1181,7 +1375,7 @@ const adopt = (tag, Cls) => {
   for (const k of Object.getOwnPropertyNames(Cls)) if (!['length', 'name', 'prototype'].includes(k)) Object.defineProperty(Old, k, Object.getOwnPropertyDescriptor(Cls, k));
 };
 // Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
-const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "ev-battery": ["ev", "car", "battery", "soc", "charging", "electric vehicle"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "candle-off": ["candle", "off"]};
+const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "ev-battery": ["ev", "car", "battery", "soc", "charging", "electric vehicle"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "ev-charger": ["ev", "charger", "wallbox", "charge point", "charging"], "price-tag": ["price", "cost", "tag", "coins", "charge session"], "schedule": ["schedule", "timer", "clock", "delayed start"], "schedule-cancel": ["schedule", "cancel", "timer", "clock"], "start-button": ["start", "button", "charge", "go"], "stop-button": ["stop", "button", "halt"], "candle-off": ["candle", "off"]};
 const STATIC = {
   'candle': 'M12 1.6c.9 1.7 2.7 3 2.7 5.1A2.7 2.7 0 0 1 12 9.4a2.7 2.7 0 0 1-2.7-2.7c0-2 1.8-3.3 2.7-5.1M11.55 9.6h.9V11h-.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'lux-sensor': 'M12 1.4a.8.8 0 0 1 .8.8v.9a.8.8 0 0 1-1.6 0v-.9a.8.8 0 0 1 .8-.8zM12 4.4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM7.4 4.5l.7.7a.8.8 0 0 1-1.1 1.1l-.7-.7a.8.8 0 0 1 1.1-1.1zM16.6 4.5a.8.8 0 0 1 1.1 1.1l-.7.7a.8.8 0 0 1-1.1-1.1zM7 10.6h10a3 3 0 0 1 3 3v5.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.4a3 3 0 0 1 3-3zm5 2.4a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
@@ -1226,6 +1420,12 @@ const STATIC = {
   'string-lights': 'M12 2l11 8.6-1.2 1.6L12 4.5 2.2 12.2 1 10.6zM3.4 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM7.3 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM11.2 4.6h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM15.1 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM19 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6z',
   'ev-battery': 'M5 2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM19.8 4.2h1.4v2.6h-1.4zM5 4v3h6V4zM8.4 11h7c1.3 0 2 .4 2.9 1.2l2 2c1.5.2 2.5.7 2.9 1.4l.3 1.4v2.4c0 .4-.3.6-.7.6h-1.2a2.6 2.6 0 0 0-5.2 0H8a2.6 2.6 0 0 0-5.2 0H1.9c-.4 0-.6-.3-.6-.6V17c0-1.2.4-1.8 1.6-2.1l3.2-.8 1.6-2.1c.6-.7 1.3-1 2.1-1zM5.4 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2zM18.6 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
+  'ev-charger': 'M8 2h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM11 6a3 3 0 0 0 0 6a3 3 0 0 0 0-6zM18.5 9h1.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1.5z',
+  'price-tag': 'M9 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9zM8 6.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3z',
+  'schedule': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM11 7h2v5.4l3.2 1.9-1 1.7-4.2-2.5z',
+  'schedule-cancel': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM8.5 9.9l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z',
+  'start-button': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM13.5 5.5L7.5 13h4l-1 5.5 6-7.5h-4z',
+  'stop-button': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM8.5 8.5v7h7v-7z',
 };
 // The icon set. Older copies (2.1.0 and earlier) assign it without checking, so the property ignores plain assignments.
 const pin = (obj, key, value) => Object.defineProperty(obj, key, { get: () => value, set: () => {}, configurable: true, enumerable: true });
