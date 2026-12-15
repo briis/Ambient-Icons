@@ -110,6 +110,8 @@ charging_entity: binary_sensor.my_car_charging
 | Battery | `battery-power`, `battery-charge`, `battery-discharge`, `battery-cycles`, `battery-capacity` |
 | Vehicles and charging | `ev-battery`, `ev-charger`, `price-tag`, `schedule`, `schedule-cancel`, `start-button`, `stop-button` |
 | Christmas | `christmas-wreath`, `string-lights` |
+| Rooms and areas | `room-living`, `room-kitchen`, `room-bedroom`, `room-kids`, `room-guest`, `room-office`, `room-bathroom`, `room-toilet`, `room-hallway`, `room-utility`, `room-pantry`, `room-closet`, `room-attic`, `room-shed`, `room-garden`, `room-driveway` |
+| Weather | `weather` (follows the state), `weather-sunny`, `weather-clear-night`, `weather-partlycloudy`, `weather-cloudy`, `weather-fog`, `weather-rainy`, `weather-pouring`, `weather-snowy`, `weather-snowy-rainy`, `weather-hail`, `weather-lightning`, `weather-lightning-rainy`, `weather-windy`, `weather-windy-variant`, `weather-exceptional` |
 
 ## How states are read
 
@@ -127,6 +129,8 @@ charging_entity: binary_sensor.my_car_charging
 - `price-tag`: a number above zero makes the coins hop and the tag glow.
 - `schedule`, `schedule-cancel`: `on` sweeps the minute hand and lights the halo.
 - `start-button`: the bolt flashes now and then. `stop-button`: `on` makes it glow. Both suit button and switch entities.
+- `room-*`: a room has no state of its own. As an area icon, or anywhere without an entity, the room rests with a faint breathing glow. On an entity, `on`, `occupied`, `detected`, `home`, `playing` and similar states (or a number above zero, such as a person count) light the room and start its detail: steam from the pot, bubbles in the tub, a spinning drum, swaying coats or leaves, a glowing screen. `off` dims it. Good entities to put a room icon on are the room's light group, an occupancy sensor or a media player. To tie an area's icon to an entity, use `@`, for example `ambient:room-kitchen@binary_sensor.kitchen_occupancy`.
+- `weather`: shows the weather entity's state (`sunny`, `clear-night`, `partlycloudy`, `cloudy`, `fog`, `rainy`, `pouring`, `snowy`, `snowy-rainy`, `hail`, `lightning`, `lightning-rainy`, `windy`, `windy-variant`, `exceptional`), animated: falling rain and snow, flashing lightning, drifting clouds and fog, turning sun rays. `weather-<state>` always shows that one state, for example on a forecast sensor or a template.
 
 ## License
 

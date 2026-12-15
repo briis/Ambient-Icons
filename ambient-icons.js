@@ -1336,7 +1336,421 @@ const STOP_BUTTON = {
   css: `svg{--ac:#d83a2e}${BT_CSS}`,
 };
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON };
+/* ---------- rooms: a room has no state of its own ----------
+   Without an entity (area icons, area cards) the art idles with a faint breathing glow.
+   On an entity: on/occupied/home/playing (or a number above zero) lights the room and starts its detail animation,
+   off dims it. Use e.g. ambient:room-kitchen@binary_sensor.kitchen_occupancy on an area to tie it to an entity. */
+const R_DEFS = `${C_DEFS}
+<linearGradient id="ID-wood" x1="0" x2="1"><stop offset="0" stop-color="#8a5a30"/><stop offset=".45" stop-color="#c08a52"/><stop offset="1" stop-color="#7a4e27"/></linearGradient>
+<linearGradient id="ID-wdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e27"/><stop offset="1" stop-color="#4f3219"/></linearGradient>
+<linearGradient id="ID-wlt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b47a"/><stop offset="1" stop-color="#b07a45"/></linearGradient>
+<linearGradient id="ID-fab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63aeb8"/><stop offset="1" stop-color="#2f6670"/></linearGradient>
+<linearGradient id="ID-fbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b8f99"/><stop offset="1" stop-color="#244f57"/></linearGradient>
+<linearGradient id="ID-cer" x1="0" x2="1"><stop offset="0" stop-color="#d3dae2"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#bfc8d2"/></linearGradient>
+<linearGradient id="ID-gls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeaf3"/><stop offset="1" stop-color="#8fa9bf"/></linearGradient>
+<linearGradient id="ID-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf6248"/><stop offset="1" stop-color="#8a3324"/></linearGradient>
+<linearGradient id="ID-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eedf"/><stop offset="1" stop-color="#d6c7ab"/></linearGradient>
+<linearGradient id="ID-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7683"/><stop offset="1" stop-color="#3b434d"/></linearGradient>
+<radialGradient id="ID-leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9bd884"/><stop offset=".6" stop-color="#5aa84a"/><stop offset="1" stop-color="#2f7a33"/></radialGradient>
+<radialGradient id="ID-fur" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e0a96d"/><stop offset=".7" stop-color="#b47a42"/><stop offset="1" stop-color="#8a5a2b"/></radialGradient>
+<linearGradient id="ID-pave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa1a9"/><stop offset="1" stop-color="#c9ced4"/></linearGradient>
+<radialGradient id="ID-lit"><stop offset="0" style="stop-color:var(--ac)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--ac)" stop-opacity="0"/></radialGradient>`;
+const ROOM_ON = new Set([...['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning'], 'occupied', 'detected', 'present', 'motion', 'wet', 'cool', 'heat_cool', 'auto', 'dry', 'fan_only']);
+const roomCls = (st) => {
+  if (!st || st.state === 'unavailable' || st.state === 'unknown') return ['idle'];
+  const v = parseFloat(st.state);
+  return [(isFinite(v) ? v > 0 : ROOM_ON.has(String(st.state).toLowerCase())) ? 'is-on' : 'is-off'];
+};
+const ROOM_CSS = `svg{--ac:var(--mh-color,#ffb13b)}
+svg .rm-glow{opacity:0;transition:opacity .6s}
+svg.idle .rm-glow{animation:rm-idle 7s ease-in-out infinite}
+svg.is-on .rm-glow{animation:c-halo 4s ease-in-out infinite}
+svg .rm-lit{opacity:0;transition:opacity .5s}
+svg.idle .rm-lit{opacity:.35}
+svg.is-on .rm-lit{opacity:1}
+svg .rm-art{transition:filter .5s}
+svg.is-off .rm-art{filter:saturate(.65) brightness(.9)}
+svg .rm-a,svg .rm-b,svg .rm-c{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rm-idle{0%,100%{opacity:.06}50%{opacity:.28}}
+@keyframes rm-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rm-rise{0%{transform:translateY(6px);opacity:0}30%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+@keyframes rm-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes rm-flick{0%,100%{opacity:1}40%{opacity:.75}60%{opacity:.95}80%{opacity:.7}}
+${C_CSS}`;
+const mkRoom = (name, art, css = '') => ({
+  name, viewBox: '0 0 128 128', stateless: true, classes: roomCls,
+  body: `<defs>${R_DEFS}</defs>${art}`,
+  css: ROOM_CSS + css,
+});
+const rLit = (d) => `<path class="rm-lit" d="${d}" style="fill:var(--ac)"/>`;
+
+const ROOM_LIVING = mkRoom('Living room', `${cSh(52)}
+<circle class="rm-glow" cx="104" cy="44" r="40" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<ellipse cx="106" cy="118" rx="10" ry="2.8" fill="#3b434d"/><path d="M106 117V40" stroke="#4b5560" stroke-width="2.6"/>
+<path d="M94 42h24l-5-18h-14z" fill="#efe4cf" stroke="#c9b896" stroke-width="1"/>${rLit('M94 42h24l-5-18h-14z')}
+<g opacity=".5"><path class="rm-lit" d="M96 44h20l8 30H88z" fill="url(#ID-lit)"/></g>
+<rect x="14" y="56" width="76" height="34" rx="10" fill="url(#ID-fab)"/>
+<path d="M22 60h60" stroke="#fff" stroke-opacity=".3" stroke-width="2.4" stroke-linecap="round"/>
+<g class="rm-a"><rect x="26" y="62" width="22" height="20" rx="5" fill="#f2a516" transform="rotate(-8 37 72)"/><path d="M30 66l14-2" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" transform="rotate(-8 37 72)"/></g>
+<rect x="20" y="82" width="64" height="18" rx="5" fill="url(#ID-fab)"/><path d="M52 84v15" stroke="#244f57" stroke-width="1.6"/>
+<rect x="6" y="68" width="18" height="38" rx="8" fill="url(#ID-fbd)"/><rect x="80" y="68" width="18" height="38" rx="8" fill="url(#ID-fbd)"/>
+<rect x="8" y="98" width="88" height="11" rx="4" fill="url(#ID-fbd)"/>
+<rect x="14" y="109" width="5" height="10" rx="1.5" fill="url(#ID-wdk)"/><rect x="85" y="109" width="5" height="10" rx="1.5" fill="url(#ID-wdk)"/>
+</g>`, `svg.is-on .rm-a{animation:rm-sway 5s ease-in-out infinite;transform-origin:50% 50%}`);
+
+const ROOM_KITCHEN = mkRoom('Kitchen', `${cSh(50)}
+<circle class="rm-glow" cx="64" cy="66" r="58" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<g class="rm-steam" fill="none" stroke="#b8c2cc" stroke-width="3.4" stroke-linecap="round"><path class="s1" d="M48 32q-6-7 0-13t0-13"/><path class="s2" d="M64 28q-6-7 0-13t0-13"/><path class="s3" d="M80 32q-6-7 0-13t0-13"/></g>
+<rect x="10" y="96" width="108" height="20" rx="4" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<rect x="10" y="92" width="108" height="8" rx="3" fill="#2b3138"/>
+<circle cx="24" cy="107" r="4" fill="url(#ID-br)"/><circle cx="104" cy="107" r="4" fill="url(#ID-br)"/>
+<g class="rm-flame">${[40, 50, 60, 70, 80, 90].map((x) => `<path d="M${x - 3} 93q3-9 3-9t3 9z" fill="#4a90e2"/>`).join('')}</g>
+<rect x="18" y="58" width="16" height="7" rx="3.5" fill="#2b3138"/><rect x="94" y="58" width="16" height="7" rx="3.5" fill="#2b3138"/>
+<path d="M30 52h68v26a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<path d="M38 60v20" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+<rect x="26" y="48" width="76" height="7" rx="3.5" fill="url(#ID-mtv)" stroke="#9aa3ad" stroke-width="1"/>
+<path d="M32 48q32-20 64 0z" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<rect x="57" y="33" width="14" height="6" rx="3" fill="url(#ID-br)" stroke="#8a632f" stroke-width=".7"/>
+</g>`, `svg .rm-steam,svg .rm-flame{opacity:0;transition:opacity .5s}
+svg.is-on .rm-flame{opacity:1;animation:rm-flick 1.2s ease-in-out infinite}
+svg.is-on .rm-steam{opacity:1}
+svg.is-on .rm-steam path{animation:rm-rise 3s ease-out infinite}
+svg.is-on .rm-steam .s2{animation-delay:-1s}svg.is-on .rm-steam .s3{animation-delay:-2s}`);
+
+const ROOM_BEDROOM = mkRoom('Bedroom', `${cSh(54)}
+<circle class="rm-glow" cx="112" cy="70" r="36" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="10" y="40" width="84" height="56" rx="9" fill="url(#ID-wood)"/>
+<rect x="16" y="46" width="72" height="20" rx="5" fill="url(#ID-wdk)" opacity=".5"/>
+<rect x="18" y="58" width="30" height="16" rx="7" fill="#fff" stroke="#d5dae0" stroke-width="1"/>
+<rect x="56" y="58" width="30" height="16" rx="7" fill="#fff" stroke="#d5dae0" stroke-width="1"/>
+<path d="M6 76h92v18a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#6f97c6"/>
+<path d="M6 76h92v7H6z" fill="#a9c4e3"/>
+<rect x="4" y="96" width="96" height="12" rx="4" fill="url(#ID-wdk)"/>
+<rect x="8" y="108" width="6" height="10" rx="1.5" fill="url(#ID-wdk)"/><rect x="90" y="108" width="6" height="10" rx="1.5" fill="url(#ID-wdk)"/>
+<rect x="102" y="88" width="22" height="30" rx="2" fill="url(#ID-wood)"/><path d="M104 101h18" stroke="#5a3a1c" stroke-width="1.4"/><circle cx="113" cy="95" r="1.6" fill="url(#ID-br)"/>
+<path d="M113 88v-8" stroke="#4b5560" stroke-width="2"/><ellipse cx="113" cy="88" rx="5" ry="1.6" fill="#4b5560"/>
+<path d="M104 80h18l-4-14h-10z" fill="#efe4cf" stroke="#c9b896" stroke-width="1"/>${rLit('M104 80h18l-4-14h-10z')}
+</g>`);
+
+const STAR = (x, y, r) => `<path d="M${x} ${y - r}q${r * .2} ${r * .8} ${r} ${r}q-${r * .8} ${r * .2}-${r} ${r}q-${r * .2}-${r * .8}-${r}-${r}q${r * .8}-${r * .2} ${r}-${r}z"/>`;
+const ROOM_KIDS = mkRoom('Kids room', `${cSh(38)}
+<circle class="rm-glow" cx="64" cy="64" r="58" fill="url(#ID-gl)"/>
+<g class="rm-stars" fill="#f2c14e"><g class="t1">${STAR(20, 30, 7)}</g><g class="t2">${STAR(106, 24, 6)}</g><g class="t3">${STAR(112, 62, 5)}</g></g>
+<g class="rm-art"><g class="rm-b">
+<circle cx="42" cy="28" r="12" fill="url(#ID-fur)"/><circle cx="86" cy="28" r="12" fill="url(#ID-fur)"/>
+<circle cx="42" cy="28" r="6" fill="#efcfa4"/><circle cx="86" cy="28" r="6" fill="#efcfa4"/>
+<ellipse cx="36" cy="86" rx="9" ry="15" fill="url(#ID-fur)" transform="rotate(28 36 86)"/><ellipse cx="92" cy="86" rx="9" ry="15" fill="url(#ID-fur)" transform="rotate(-28 92 86)"/>
+<ellipse cx="64" cy="92" rx="28" ry="26" fill="url(#ID-fur)"/><ellipse cx="64" cy="96" rx="16" ry="15" fill="#efcfa4"/>
+<ellipse cx="46" cy="113" rx="12" ry="8" fill="url(#ID-fur)"/><ellipse cx="82" cy="113" rx="12" ry="8" fill="url(#ID-fur)"/>
+<ellipse cx="46" cy="114" rx="6" ry="4.5" fill="#efcfa4"/><ellipse cx="82" cy="114" rx="6" ry="4.5" fill="#efcfa4"/>
+<circle cx="64" cy="48" r="25" fill="url(#ID-fur)"/>
+<ellipse cx="64" cy="57" rx="11" ry="8.5" fill="#efcfa4"/><ellipse cx="64" cy="53" rx="4.5" ry="3.2" fill="#3a2a1f"/>
+<path d="M64 56v4M59 61q5 3 10 0" stroke="#3a2a1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="54" cy="43" r="2.8" fill="#3a2a1f"/><circle cx="74" cy="43" r="2.8" fill="#3a2a1f"/>
+<circle cx="55" cy="42" r=".9" fill="#fff"/><circle cx="75" cy="42" r=".9" fill="#fff"/>
+<path d="M62 72l-12-6v13zM66 72l12-6v13z" fill="#d83a2e"/><circle cx="64" cy="72" r="4" fill="#b52d23"/>
+</g></g>`, `svg .rm-stars g{opacity:.25}
+svg.is-on .rm-stars g{animation:rm-twinkle 2.4s ease-in-out infinite}
+svg.is-on .rm-stars .t2{animation-delay:-.8s}svg.is-on .rm-stars .t3{animation-delay:-1.6s}
+svg.is-on .rm-b{animation:rm-sway 4s ease-in-out infinite}`);
+
+const ROOM_GUEST = mkRoom('Guest room', `${cSh(42)}
+<circle class="rm-glow" cx="64" cy="66" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<path d="M48 36V24a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v12" fill="none" stroke="#2b3138" stroke-width="6"/>
+<rect x="24" y="34" width="80" height="78" rx="11" fill="#2f7c8a"/>
+<rect x="24" y="34" width="80" height="78" rx="11" fill="url(#ID-gls)" opacity=".18"/>
+${[50, 64, 78, 92].map((y) => `<path d="M30 ${y}h68" stroke="#1f5a64" stroke-width="1.6"/>`).join('')}
+<rect x="40" y="34" width="8" height="78" fill="#6b4423"/><rect x="80" y="34" width="8" height="78" fill="#6b4423"/>
+<rect x="38" y="70" width="12" height="9" rx="2" fill="url(#ID-br)"/><rect x="78" y="70" width="12" height="9" rx="2" fill="url(#ID-br)"/>
+<path d="M30 40q4-4 12-4" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="34" cy="115" r="4.5" fill="#2b3138"/><circle cx="94" cy="115" r="4.5" fill="#2b3138"/>
+<g class="rm-c" style="transform-origin:76px 30px"><path d="M76 30l12 14" stroke="#c9b896" stroke-width="1.4"/>
+<rect x="82" y="42" width="18" height="12" rx="2" fill="#fff8e1" stroke="#c9b896" stroke-width="1" transform="rotate(40 91 48)"/><circle cx="86" cy="45" r="1.4" fill="#c9b896"/></g>
+</g>`, `svg.is-on .rm-c{transform-box:view-box;animation:rm-tag 2.6s ease-in-out infinite}
+@keyframes rm-tag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}`);
+
+const ROOM_OFFICE = mkRoom('Office', `${cSh(54)}
+<circle class="rm-glow" cx="64" cy="50" r="52" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="26" y="22" width="76" height="52" rx="5" fill="#2b3138"/>
+<rect x="30" y="26" width="68" height="44" rx="2" fill="#26313d"/>
+<g class="rm-scr"><rect x="30" y="26" width="68" height="44" rx="2" fill="#2f6fb5"/><rect x="30" y="26" width="68" height="44" rx="2" fill="url(#ID-gls)" opacity=".25"/>
+<svg x="30" y="26" width="68" height="44" viewBox="0 0 68 44"><g class="rm-code">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<rect x="${6 + (i % 3) * 6}" y="${5 + i * 7}" width="${[30, 22, 40, 18, 34, 26, 38, 20, 28, 36][i]}" height="3" rx="1.5" fill="#fff" opacity=".75"/>`).join('')}</g></svg></g>
+<path d="M58 74h12l3 12H55z" fill="url(#ID-mt)"/>
+<rect x="6" y="86" width="116" height="7" rx="2" fill="url(#ID-wlt)"/>
+<rect x="12" y="93" width="6" height="25" rx="1.5" fill="url(#ID-wdk)"/><rect x="110" y="93" width="6" height="25" rx="1.5" fill="url(#ID-wdk)"/>
+<rect x="40" y="80" width="46" height="6" rx="1.5" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<path d="M100 72h12v12a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#fff" stroke="#c3cad2" stroke-width="1"/><path d="M112 75a4 4 0 0 1 0 8" fill="none" stroke="#c3cad2" stroke-width="2"/>
+<path d="M14 86V72" stroke="#7a4e27" stroke-width="0"/><path d="M14 86c0-6 2-8 6-8h4c4 0 6 2 6 8z" fill="#b5473a"/><path d="M22 78c-8-6-8-14-2-18 2 6 4 10 2 18zM22 78c6-8 14-8 16-2-6 2-10 3-16 2z" fill="#5aa84a"/>
+</g>`, `svg .rm-scr{opacity:.15;transition:opacity .5s}
+svg.idle .rm-scr{opacity:.4}
+svg.is-on .rm-scr{opacity:1}
+svg.is-on .rm-code{animation:rm-code 6s linear infinite}
+@keyframes rm-code{from{transform:translateY(0)}to{transform:translateY(-35px)}}`);
+
+const ROOM_BATHROOM = mkRoom('Bathroom', `${cSh(50)}
+<circle class="rm-glow" cx="64" cy="60" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<path d="M22 58V36q0-10 10-10h8" fill="none" stroke="url(#ID-br)" stroke-width="5" stroke-linecap="round"/><rect x="38" y="22" width="6" height="10" rx="2" fill="url(#ID-br)"/>
+<g fill="#fff" stroke="#b8d4ec" stroke-width="1.2"><circle cx="46" cy="52" r="8"/><circle cx="60" cy="46" r="10"/><circle cx="76" cy="50" r="8"/><circle cx="90" cy="46" r="7"/><circle cx="102" cy="52" r="6"/></g>
+<g class="rm-bub" fill="none" stroke="#9cc3e6" stroke-width="1.6"><circle class="b1" cx="56" cy="34" r="3.5"/><circle class="b2" cx="76" cy="30" r="2.6"/><circle class="b3" cx="92" cy="34" r="3"/></g>
+<path d="M14 62h100v8c0 22-16 34-38 34H52C30 104 14 92 14 70z" fill="url(#ID-cer)" stroke="#c3cad2" stroke-width="1"/>
+<rect x="8" y="56" width="112" height="9" rx="4.5" fill="url(#ID-mtv)" stroke="#c3cad2" stroke-width="1"/>
+<path d="M26 72q4 18 22 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M30 98l-7 18h10l5-14zM98 98l7 18H95l-5-14z" fill="url(#ID-br)"/>
+</g>`, `svg .rm-bub{opacity:0}
+svg.is-on .rm-bub{opacity:1}
+svg.is-on .rm-bub circle{animation:rm-rise 3.2s ease-out infinite}
+svg.is-on .rm-bub .b2{animation-delay:-1.1s}svg.is-on .rm-bub .b3{animation-delay:-2.2s}`);
+
+const ROOM_TOILET = mkRoom('Toilet', `${cSh(38)}
+<circle class="rm-glow" cx="60" cy="60" r="54" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="34" y="14" width="52" height="40" rx="6" fill="url(#ID-cer)" stroke="#c3cad2" stroke-width="1"/>
+<rect x="30" y="10" width="60" height="9" rx="4.5" fill="url(#ID-cer)" stroke="#c3cad2" stroke-width="1"/>
+<ellipse cx="60" cy="10" rx="7" ry="2" fill="url(#ID-br)"/>
+<path d="M28 68c2 24 14 34 32 34s30-10 32-34z" fill="url(#ID-cer)" stroke="#c3cad2" stroke-width="1"/>
+<path d="M46 98l-4 18h36l-4-18z" fill="url(#ID-cer)" stroke="#c3cad2" stroke-width="1"/>
+<ellipse cx="60" cy="66" rx="34" ry="11" fill="#fff" stroke="#c3cad2" stroke-width="1"/>
+<ellipse cx="60" cy="66" rx="22" ry="6" fill="#dbe6f0"/>
+<path d="M36 74q4 14 16 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M100 58h20" stroke="url(#ID-br)" stroke-width="3" stroke-linecap="round"/>
+<rect x="102" y="60" width="16" height="20" rx="3" fill="#fff" stroke="#d5dae0" stroke-width="1"/><ellipse cx="110" cy="70" rx="3" ry="8" fill="#e6eaef"/>
+<path class="rm-c" d="M104 80h12v12l-6-2-6 2z" fill="#fff" stroke="#d5dae0" stroke-width="1"/>
+</g>
+<g class="rm-stars" fill="#9cc3e6"><g class="t1">${STAR(24, 36, 5)}</g><g class="t2">${STAR(96, 36, 4)}</g></g>`, `svg .rm-stars g{opacity:0}
+svg.is-on .rm-stars g{animation:rm-twinkle 2s ease-in-out infinite}svg.is-on .rm-stars .t2{animation-delay:-1s}
+svg .rm-c{transform-origin:50% 0}
+svg.is-on .rm-c{animation:rm-flutter 2.4s ease-in-out infinite}
+@keyframes rm-flutter{0%,100%{transform:skewX(0)}50%{transform:skewX(-8deg)}}`);
+
+const ROOM_HALLWAY = mkRoom('Hallway', `${cSh(50)}
+<circle class="rm-glow" cx="60" cy="40" r="52" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="30" y="8" width="60" height="110" rx="3" fill="url(#ID-wdk)"/>
+<rect x="35" y="13" width="50" height="105" rx="2" fill="#5f8f80"/>
+<rect x="35" y="13" width="50" height="105" rx="2" fill="url(#ID-gls)" opacity=".12"/>
+<path d="M44 50V36a16 16 0 0 1 32 0v14z" fill="url(#ID-gls)" stroke="#3f6b5e" stroke-width="2"/>${rLit('M44 50V36a16 16 0 0 1 32 0v14z')}
+<path d="M60 20v30M44 38h32" stroke="#3f6b5e" stroke-width="2"/>
+<rect x="44" y="58" width="32" height="22" rx="2" fill="none" stroke="#3f6b5e" stroke-width="2"/>
+<rect x="44" y="86" width="32" height="24" rx="2" fill="none" stroke="#3f6b5e" stroke-width="2"/>
+<circle cx="79" cy="70" r="3.4" fill="url(#ID-br)"/>
+<rect x="28" y="114" width="64" height="6" rx="2" fill="#8a6a46"/>
+<rect x="96" y="34" width="28" height="5" rx="2" fill="url(#ID-wood)"/><path d="M104 39v5M118 39v5" stroke="url(#ID-br)" stroke-width="2.4" stroke-linecap="round"/>
+<g class="rm-a" style="transform-origin:104px 44px;transform-box:view-box"><path d="M104 44c-5 0-8 3-8 8l-2 34h20l-2-34c0-5-3-8-8-8z" fill="#b5473a"/><path d="M104 46v40" stroke="#8a3324" stroke-width="1.4"/></g>
+<path d="M8 30h12v10l-2 6h-8l-2-6z" fill="#efe4cf" stroke="#c9b896" stroke-width="1"/>${rLit('M8 30h12v10l-2 6h-8l-2-6z')}<rect x="12" y="46" width="4" height="8" fill="url(#ID-br)"/>
+</g>`, `svg.is-on .rm-a{animation:rm-sway 4.5s ease-in-out infinite}`);
+
+const ROOM_UTILITY = mkRoom('Utility room', `${cSh(42)}
+<circle class="rm-glow" cx="64" cy="70" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art"><g class="rm-shake">
+<rect x="22" y="10" width="84" height="104" rx="8" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<path d="M22 34h84" stroke="#aab2bc" stroke-width="1.4"/>
+<rect x="30" y="17" width="24" height="10" rx="2" fill="#dfe4ea" stroke="#aab2bc" stroke-width="1"/>
+<circle cx="92" cy="22" r="6.5" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/><path d="M92 22l3-4" stroke="#4b5560" stroke-width="1.6" stroke-linecap="round"/>
+<circle class="rm-led" cx="76" cy="22" r="2.4" fill="#3fb860"/>
+<circle cx="64" cy="74" r="31" fill="url(#ID-mt)" stroke="#9aa3ad" stroke-width="1"/>
+<circle cx="64" cy="74" r="23" fill="#2e4a66"/>
+<svg x="41" y="51" width="46" height="46" viewBox="-23 -23 46 46"><g class="rm-drum">
+<path d="M-18 6q8-14 18-6t18-2v20h-36z" fill="#4a90e2"/>
+<path d="M-12-6q6-8 14-4 6 4 2 10-8 2-16-6z" fill="#d83a2e"/><path d="M4-14q8 2 10 10-6 2-12-2z" fill="#f2a516"/><path d="M-16-2q-2 8 4 12 4-6-4-12z" fill="#3fb860"/></g></svg>
+<circle cx="64" cy="74" r="23" fill="url(#ID-gls)" opacity=".28"/>
+<path d="M48 62a20 20 0 0 1 14-8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+<rect x="28" y="112" width="10" height="6" rx="2" fill="#4b5560"/><rect x="90" y="112" width="10" height="6" rx="2" fill="#4b5560"/>
+</g></g>`, `svg .rm-led{opacity:.25}svg.is-on .rm-led{opacity:1;animation:c-breathe 1.6s ease-in-out infinite}
+svg .rm-drum{transform-origin:0 0}
+svg.is-on .rm-drum{animation:c-spin 2.4s linear infinite}
+svg.is-on .rm-shake{animation:rm-shake .5s linear infinite}
+@keyframes rm-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(.6px,-.4px)}75%{transform:translate(-.6px,.4px)}}`);
+
+const JAR = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#ID-gls)" opacity=".35"/><rect x="${x - 1}" y="${y - 4}" width="${w + 2}" height="5" rx="1.5" fill="url(#ID-br)"/><path class="rm-glint" d="M${x + 3} ${y + 4}v${h - 8}" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>`;
+const ROOM_PANTRY = mkRoom('Pantry', `${cSh(52)}
+<circle class="rm-glow" cx="64" cy="60" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="14" y="8" width="100" height="110" rx="4" fill="url(#ID-wood)"/>
+<rect x="21" y="15" width="86" height="96" fill="#4f3219"/>
+<g opacity=".55"><rect class="rm-lit" x="21" y="15" width="86" height="96" fill="url(#ID-lit)"/></g>
+<path class="rm-lit" d="M24 17h80" style="stroke:var(--ac)" stroke-width="2.4" stroke-linecap="round"/>
+${JAR(28, 26, 18, 22, '#f2c14e')}${JAR(52, 32, 15, 16, '#d83a2e')}${JAR(73, 24, 14, 24, '#f3ead9')}<rect x="92" y="22" width="10" height="26" rx="3" fill="#3fb860"/><rect x="94" y="16" width="6" height="7" fill="#2f7a33"/>
+<rect x="21" y="48" width="86" height="5" fill="url(#ID-wlt)"/>
+<path d="M28 82V64q0-6 6-6h10q6 0 6 6v18z" fill="#e8dcc6" stroke="#c9b896" stroke-width="1"/><path d="M32 58l7-4 7 4" fill="none" stroke="#c9b896" stroke-width="1.4"/>
+${JAR(56, 62, 18, 20, '#f3d79b')}<path d="M58 68h14M58 74h14" stroke="#c9932f" stroke-width="1.4"/>
+<rect x="80" y="62" width="20" height="20" rx="3" fill="#b5473a"/><rect x="80" y="66" width="20" height="8" fill="#fff8e1"/>
+<rect x="21" y="82" width="86" height="5" fill="url(#ID-wlt)"/>
+<path d="M30 110l4-14h60l4 14z" fill="#b07a45"/><path d="M34 100h60" stroke="#7a4e27" stroke-width="1.4"/>
+<circle cx="48" cy="95" r="5" fill="#c8a06a"/><circle cx="60" cy="94" r="5.5" fill="#b98f58"/><circle cx="72" cy="95" r="5" fill="#c8a06a"/><circle cx="83" cy="94" r="4.5" fill="#b98f58"/>
+</g>`, `svg .rm-glint{opacity:.35}svg.is-on .rm-glint{animation:rm-twinkle 3s ease-in-out infinite}`);
+
+const GARMENT = (x, c, w, l, cls) => `<g class="${cls}" style="transform-box:view-box;transform-origin:${x}px 30px"><path d="M${x} 30v4" stroke="#9aa3ad" stroke-width="1.6"/><path d="M${x - w / 2} 40l${w / 2}-6 ${w / 2} 6" fill="none" stroke="#9aa3ad" stroke-width="1.6"/>
+<path d="M${x - w / 2} 40h${w}l2 ${l}h-${w + 4}z" fill="${c}"/><path d="M${x} 40v${l}" stroke="#000" stroke-opacity=".15" stroke-width="1.4"/></g>`;
+const ROOM_CLOSET = mkRoom('Walk-in closet', `${cSh(52)}
+<circle class="rm-glow" cx="64" cy="50" r="54" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="18" y="8" width="92" height="108" rx="4" fill="url(#ID-wood)"/>
+<rect x="25" y="15" width="78" height="94" fill="#4f3219"/>
+<g opacity=".5"><rect class="rm-lit" x="25" y="15" width="78" height="94" fill="url(#ID-lit)"/></g>
+<path d="M27 30h74" stroke="url(#ID-br)" stroke-width="3" stroke-linecap="round"/>
+${GARMENT(38, '#d83a2e', 16, 40, 'rm-a')}${GARMENT(56, '#4a90e2', 16, 54, 'rm-b')}${GARMENT(74, '#f3ead9', 16, 44, 'rm-a')}${GARMENT(91, '#3fb860', 14, 34, 'rm-b')}
+<rect x="30" y="96" width="14" height="8" rx="3" fill="#2b3138"/><rect x="46" y="96" width="14" height="8" rx="3" fill="#2b3138"/>
+<path d="M18 8L4 14v100l14 4z" fill="url(#ID-wlt)"/><path d="M110 8l14 6v100l-14 4z" fill="url(#ID-wlt)"/>
+<circle cx="14" cy="64" r="2" fill="url(#ID-br)"/><circle cx="114" cy="64" r="2" fill="url(#ID-br)"/>
+<rect x="22" y="116" width="6" height="4" fill="url(#ID-wdk)"/><rect x="100" y="116" width="6" height="4" fill="url(#ID-wdk)"/>
+</g>`, `svg.is-on .rm-a{animation:rm-hang 3.2s ease-in-out infinite}svg.is-on .rm-b{animation:rm-hang 3.2s ease-in-out -1.6s infinite}
+@keyframes rm-hang{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}`);
+
+const ROOM_ATTIC = mkRoom('Attic', `${cSh(52)}
+<circle class="rm-glow" cx="64" cy="66" r="50" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="88" y="22" width="12" height="28" fill="#8a3324"/><rect x="86" y="18" width="16" height="6" rx="1" fill="#6b2a1e"/>
+<path d="M20 74L64 30l44 44v44H20z" fill="url(#ID-wall)"/>
+<path d="M4 80L64 16l60 64h-12L64 28 16 80z" fill="url(#ID-tile)"/>
+<path d="M14 70L64 18M114 70L64 18" stroke="#6b2a1e" stroke-width="0"/>
+${[0, 1, 2, 3].map((i) => `<path d="M${16 + i * 10} ${68 - i * 11}h${8}" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>`).join('')}
+<circle cx="64" cy="70" r="17" fill="url(#ID-wood)"/>
+<circle cx="64" cy="70" r="12.5" fill="url(#ID-gls)"/>
+<circle class="rm-lit rm-win" cx="64" cy="70" r="12.5" style="fill:var(--ac)"/>
+<path d="M64 57.5v25M51.5 70h25" stroke="#7a4e27" stroke-width="2.4"/>
+<rect x="20" y="104" width="88" height="14" fill="#cdbb9c"/>
+<path d="M20 104h88" stroke="#b5a383" stroke-width="1.4"/>
+</g>`, `svg.is-on .rm-win{animation:rm-flick 3s ease-in-out infinite}`);
+
+const ROOM_SHED = mkRoom('Shed', `${cSh(52)}
+<circle class="rm-glow" cx="70" cy="80" r="50" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<path d="M18 118l14-74" stroke="#8a5a30" stroke-width="3" stroke-linecap="round"/><path d="M24 42l16 6M26 38l-2 10M30 40l-2 10M34 42l-2 10" stroke="#6b7683" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="30" y="52" width="84" height="66" fill="url(#ID-wood)"/>
+${[40, 50, 60, 70, 80, 90, 100].map((x) => `<path d="M${x} 52v66" stroke="#6b4423" stroke-width="1.2"/>`).join('')}
+<path d="M22 56L72 22l50 34z" fill="url(#ID-slate)"/><path d="M22 56h100" stroke="#2b3138" stroke-width="3" stroke-linecap="round"/>
+<rect x="46" y="70" width="28" height="48" fill="url(#ID-wdk)"/>
+<g opacity=".9"><path class="rm-lit" d="M74 70v48h-3V72z"/></g>
+<path d="M49 74l22 40M49 74h22M49 114h22" stroke="#3a2614" stroke-width="2.4" fill="none"/><circle cx="68" cy="94" r="2.2" fill="url(#ID-br)"/>
+<rect x="86" y="68" width="18" height="16" rx="1.5" fill="url(#ID-gls)" stroke="#4f3219" stroke-width="2.4"/>
+<rect class="rm-lit" x="87" y="69" width="16" height="14" fill="url(#ID-lit)" style="fill:var(--ac)"/>
+<path d="M95 68v16M86 76h18" stroke="#4f3219" stroke-width="1.8"/>
+</g>`);
+
+const ROOM_GARDEN = mkRoom('Garden', `${cSh(54)}
+<circle class="rm-glow" cx="64" cy="60" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<ellipse cx="64" cy="116" rx="58" ry="7" fill="#6aa84f"/>
+<path d="M60 116c2-16 2-30-2-44h12c-4 14-4 28-2 44z" fill="url(#ID-wood)"/>
+<path d="M62 84l-10-8M66 78l10-8" stroke="#7a4e27" stroke-width="3" stroke-linecap="round"/>
+<g class="rm-a" style="transform-origin:64px 80px;transform-box:view-box">
+<circle cx="64" cy="46" r="30" fill="url(#ID-leaf)"/><circle cx="40" cy="58" r="20" fill="url(#ID-leaf)"/><circle cx="88" cy="56" r="22" fill="url(#ID-leaf)"/><circle cx="68" cy="26" r="18" fill="url(#ID-leaf)"/>
+<circle cx="52" cy="38" r="3" fill="#d83a2e"/><circle cx="80" cy="46" r="3" fill="#d83a2e"/><circle cx="62" cy="62" r="3" fill="#d83a2e"/>
+</g>
+<circle cx="20" cy="106" r="13" fill="url(#ID-leaf)"/><circle cx="34" cy="108" r="10" fill="url(#ID-leaf)"/>
+<circle cx="18" cy="100" r="2.4" fill="#f2c14e"/><circle cx="28" cy="104" r="2.4" fill="#e86aa8"/><circle cx="36" cy="102" r="2.4" fill="#f2c14e"/>
+<path d="M98 116v-12M104 116v-9M110 116v-12" stroke="#3d8a3a" stroke-width="2"/><circle cx="98" cy="102" r="3.2" fill="#e86aa8"/><circle cx="110" cy="102" r="3.2" fill="#f2c14e"/>
+<g class="rm-fly"><g class="rm-wing"><ellipse cx="102" cy="84" rx="5" ry="3.4" fill="#f2a516" transform="rotate(-30 102 84)"/><ellipse cx="108" cy="84" rx="5" ry="3.4" fill="#f2a516" transform="rotate(30 108 84)"/></g><path d="M105 80v8" stroke="#3a2a1f" stroke-width="1.6" stroke-linecap="round"/></g>
+</g>`, `svg .rm-fly{opacity:0}
+svg.is-on .rm-fly{opacity:1;animation:rm-flyp 6s ease-in-out infinite}
+svg .rm-wing{transform-box:fill-box;transform-origin:50% 50%}
+svg.is-on .rm-wing{animation:rm-flap .3s ease-in-out infinite}
+svg.is-on .rm-a{animation:rm-sway 5s ease-in-out infinite}
+@keyframes rm-flyp{0%,100%{transform:translate(0,0)}25%{transform:translate(-8px,-10px)}50%{transform:translate(-2px,-18px)}75%{transform:translate(6px,-8px)}}
+@keyframes rm-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.4)}}`);
+
+const ROOM_DRIVEWAY = mkRoom('Driveway', `${cSh(56)}
+<circle class="rm-glow" cx="108" cy="36" r="34" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<path d="M24 46L60 22l36 24v40H24z" fill="url(#ID-wall)"/>
+<path d="M16 50L60 18l44 32h-8L60 28 24 50z" fill="url(#ID-tile)"/>
+<rect x="34" y="54" width="52" height="32" rx="1.5" fill="url(#ID-mtv)" stroke="#9aa3ad" stroke-width="1"/>
+${[60, 66, 72, 78].map((y) => `<path d="M35 ${y}h50" stroke="#aab2bc" stroke-width="1.2"/>`).join('')}
+<path d="M32 86h56l24 32H8z" fill="url(#ID-pave)"/>
+<path d="M42 86l-14 32M60 86v32M78 86l14 32M28 96h64M20 106h80" stroke="#8d939a" stroke-width="1.2"/>
+<ellipse class="rm-lit" cx="100" cy="112" rx="22" ry="6" fill="url(#ID-lit)" style="fill:url(#ID-lit)"/>
+<rect x="107" y="42" width="4" height="76" rx="1.5" fill="#3b434d"/><ellipse cx="109" cy="118" rx="6" ry="2" fill="#3b434d"/>
+<path d="M101 26h16l-2 16h-12z" fill="url(#ID-gls)" stroke="#2b3138" stroke-width="2"/>
+<path class="rm-lit" d="M102.5 27.5h13l-1.6 13h-9.8z" style="fill:var(--ac)"/>
+<path d="M99 26l10-6 10 6z" fill="#2b3138"/>
+</g>`);
+
+/* ---------- weather: one art per weather entity state ----------
+   `weather` follows the entity's state; `weather-<state>` always shows that state. */
+const W_DEFS = `<radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-cw" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="56"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e2"/></linearGradient>
+<linearGradient id="ID-cg" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="56"><stop offset="0" stop-color="#dfe5ec"/><stop offset="1" stop-color="#99a5b2"/></linearGradient>
+<linearGradient id="ID-cd" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="56"><stop offset="0" stop-color="#8f9aa7"/><stop offset="1" stop-color="#4b5560"/></linearGradient>
+<radialGradient id="ID-sun" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffd24a"/><stop offset="1" stop-color="#f29a16"/></radialGradient>
+<radialGradient id="ID-sgl"><stop offset="0" stop-color="#ffd24a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#e3cf8f"/></linearGradient>
+<linearGradient id="ID-drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc4f2"/><stop offset="1" stop-color="#2f7fd0"/></linearGradient>
+<linearGradient id="ID-bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#f2a516"/></linearGradient>
+<linearGradient id="ID-warn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#d83a2e"/></linearGradient>`;
+const wCloud = (x, y, s, g = 'cw') => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="url(#ID-${g})"><circle cx="30" cy="36" r="18"/><circle cx="54" cy="26" r="23"/><circle cx="78" cy="36" r="16"/><rect x="12" y="34" width="82" height="22" rx="11"/></g>
+<path d="M22 32a12 12 0 0 1 12-10M42 14a18 18 0 0 1 16-5" fill="none" stroke="#fff" stroke-opacity="${g === 'cd' ? '.25' : '.85'}" stroke-width="3.2" stroke-linecap="round"/></g>`;
+const wSun = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r * 2}" fill="url(#ID-sgl)"/>
+<g class="w-rays" style="transform-origin:${cx}px ${cy}px">${Array.from({ length: 8 }, (_, i) => `<rect x="${cx - r * .14}" y="${cy - r * 1.75}" width="${r * .28}" height="${r * .5}" rx="${r * .14}" fill="#f7b928" transform="rotate(${i * 45} ${cx} ${cy})"/>`).join('')}</g>
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#ID-sun)"/><path d="M${cx - r * .55} ${cy - r * .3}a${r * .62} ${r * .62} 0 0 1 ${r * .5}-${r * .35}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${r * .12}" stroke-linecap="round"/>`;
+const wDrops = (xs, y, cls = 'w-drop') => xs.map((x, i) => `<path class="${cls} d${i % 3}" d="M${x} ${y}q-5.5 9-5.5 13a5.5 5.5 0 0 0 11 0q0-4-5.5-13z" fill="url(#ID-drop)"/>`).join('');
+const wFlakes = (pts) => pts.map(([x, y], i) => `<g class="w-flake d${i % 3}"><path d="M${x} ${y - 8}v16M${x - 6.9} ${y - 4}l13.8 8M${x - 6.9} ${y + 4}l13.8-8" stroke="#6fa8dc" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/></g>`).join('');
+const wHail = (pts) => pts.map(([x, y], i) => `<circle class="w-hail d${i % 3}" cx="${x}" cy="${y}" r="5.5" fill="#f4f8fc" stroke="#7f9bb5" stroke-width="1.8"/>`).join('');
+const wBolt = (x, y) => `<path class="w-bolt" d="M${x + 6} ${y}l-14 24h11l-7 22 21-30H${x + 5}l7-16z" fill="url(#ID-bolt)" stroke="#c9932f" stroke-width="1.2" stroke-linejoin="round"/>`;
+const wStar = (x, y, r, i) => `<path class="w-star d${i}" d="M${x} ${y - r}q${r * .2} ${r * .8} ${r} ${r}q-${r * .8} ${r * .2}-${r} ${r}q-${r * .2}-${r * .8}-${r}-${r}q${r * .8}-${r * .2} ${r}-${r}z" fill="#fff3c4"/>`;
+const wWind = (y0) => `<g class="w-wind" fill="none" stroke="#9fb0c2" stroke-width="5" stroke-linecap="round">
+<path class="d0" d="M12 ${y0}h62a11 11 0 1 0-11-11"/><path class="d1" d="M20 ${y0 + 16}h84a11 11 0 1 1-11 11"/><path class="d2" d="M8 ${y0 + 32}h44"/></g>`;
+const W_RAIN_CLOUD = (g) => wCloud(14, 16, 1.02, g);
+const WX = {
+  'sunny': `${wSun(64, 60, 26)}`,
+  'clear-night': `<path d="M72 26a34 34 0 1 0 30 50 28 28 0 1 1-30-50z" fill="url(#ID-moon)"/><path d="M50 40a26 26 0 0 0-8 28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="78" r="3" fill="#d9c58a"/><circle cx="46" cy="58" r="2" fill="#d9c58a"/>${wStar(100, 28, 8, 0)}${wStar(110, 58, 5, 1)}${wStar(26, 24, 6, 2)}`,
+  'partlycloudy': `${wSun(44, 44, 19)}${wCloud(28, 46, .92)}`,
+  'cloudy': `<g class="w-drift2">${wCloud(36, 14, .78, 'cg')}</g><g class="w-drift">${wCloud(8, 42, 1.02)}</g>`,
+  'fog': `${wCloud(18, 6, .9, 'cg')}<g class="w-fog" fill="#b7c3cf">${[[14, 76, 70], [40, 90, 74], [20, 104, 60]].map(([x, y, w], i) => `<rect class="d${i}" x="${x}" y="${y}" width="${w}" height="7" rx="3.5"/>`).join('')}</g>`,
+  'rainy': `${wDrops([40, 62, 84], 82)}${W_RAIN_CLOUD('cg')}`,
+  'pouring': `${wDrops([32, 48, 64, 80, 96, 56, 88, 40], 82, 'w-drop w-fast')}${W_RAIN_CLOUD('cd')}`,
+  'snowy': `${wFlakes([[40, 90], [64, 98], [88, 90]])}${W_RAIN_CLOUD('cg')}`,
+  'snowy-rainy': `${wDrops([42, 86], 82)}${wFlakes([[64, 94]])}${W_RAIN_CLOUD('cg')}`,
+  'hail': `${wHail([[40, 92], [62, 100], [84, 92], [52, 110], [74, 112]])}${W_RAIN_CLOUD('cg')}`,
+  'lightning': `${wBolt(60, 70)}${W_RAIN_CLOUD('cd')}`,
+  'lightning-rainy': `${wDrops([34, 90], 82)}${wBolt(58, 70)}${W_RAIN_CLOUD('cd')}`,
+  'windy': `<g transform="translate(0 -8)">${wWind(52)}</g>`,
+  'windy-variant': `<g class="w-drift">${wCloud(52, 8, .66, 'cg')}</g>${wWind(66)}`,
+  'exceptional': `<path d="M64 14c4 0 6 2 8 5l42 76c4 7 0 13-8 13H22c-8 0-12-6-8-13l42-76c2-3 4-5 8-5z" fill="url(#ID-warn)" stroke="#a82a20" stroke-width="1.5"/>
+<path d="M30 92l32-58" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><g class="w-excl"><rect x="58" y="42" width="12" height="38" rx="6" fill="#fff"/><circle cx="64" cy="94" r="6.5" fill="#fff"/></g>`,
+};
+const WX_CSS = `svg .w-rays{animation:c-spin 24s linear infinite}
+svg .w-drop{animation:w-fall 1.4s linear infinite}svg .w-fast{animation-duration:.8s}
+svg .w-flake{animation:w-snow 3.2s linear infinite}
+svg .w-hail{animation:w-hail 1.1s cubic-bezier(.5,0,1,.6) infinite}
+svg .d1{animation-delay:-.5s!important}svg .d2{animation-delay:-1s!important}
+svg .w-bolt{animation:w-flash 3s ease-in-out infinite}
+svg .w-star{animation:rm-twinkle 2.6s ease-in-out infinite}
+svg .w-drift{animation:w-drift 7s ease-in-out infinite}svg .w-drift2{animation:w-drift 9s ease-in-out -3s infinite reverse}
+svg .w-fog rect{animation:w-drift 6s ease-in-out infinite}
+svg .w-wind path{stroke-dasharray:120 30;animation:w-wind 2.4s linear infinite}
+svg .w-excl{animation:c-breathe 1.8s ease-in-out infinite}
+@keyframes w-fall{0%{transform:translateY(-4px);opacity:0}15%,75%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+@keyframes w-snow{0%{transform:translate(0,-4px);opacity:0}15%,80%{opacity:1}50%{transform:translate(3px,8px)}100%{transform:translate(-2px,20px);opacity:0}}
+@keyframes w-hail{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}80%{transform:translateY(12px)}90%{transform:translateY(8px)}100%{transform:translateY(12px);opacity:0}}
+@keyframes w-flash{0%,60%,100%{opacity:1;filter:none}64%{opacity:.2}68%{opacity:1;filter:brightness(1.4) drop-shadow(0 0 6px #ffe680)}72%{opacity:.4}76%{opacity:1}}
+@keyframes w-drift{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes w-wind{to{stroke-dashoffset:-150}}
+@keyframes rm-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+${C_CSS}`;
+const WX_ALIAS = { 'clear': 'sunny', 'night': 'clear-night', 'partly-cloudy': 'partlycloudy', 'rain': 'rainy', 'snow': 'snowy', 'thunderstorm': 'lightning-rainy' };
+const wxKey = (st) => { if (!st) return 'partlycloudy'; const s = String(st.state).toLowerCase(); return WX[s] ? s : WX_ALIAS[s] || 'cloudy'; };
+const WEATHER = {
+  name: 'Weather',
+  viewBox: '0 0 128 128',
+  classes: (st) => ['wx-' + wxKey(st)].concat(!st || st.state === 'unavailable' ? ['na'] : []),
+  body: `<defs>${W_DEFS}</defs><ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-sh)"/>${Object.entries(WX).map(([k, a]) => `<g class="wx wx-${k}">${a}</g>`).join('')}`,
+  css: `svg .wx{display:none}${Object.keys(WX).map((k) => `svg.wx-${k} .wx-${k}`).join(',')}{display:inline}svg.na{filter:grayscale(1);opacity:.6}${WX_CSS}`,
+};
+const WX_TITLE = { 'sunny': 'Sunny', 'clear-night': 'Clear night', 'partlycloudy': 'Partly cloudy', 'cloudy': 'Cloudy', 'fog': 'Fog', 'rainy': 'Rainy', 'pouring': 'Pouring', 'snowy': 'Snowy', 'snowy-rainy': 'Sleet', 'hail': 'Hail', 'lightning': 'Lightning', 'lightning-rainy': 'Thunderstorm', 'windy': 'Windy', 'windy-variant': 'Windy and cloudy', 'exceptional': 'Exceptional weather' };
+const WX_ICONS = Object.fromEntries(Object.entries(WX).map(([k, a]) => ['weather-' + k, {
+  name: 'Weather ' + WX_TITLE[k].toLowerCase(), viewBox: '0 0 128 128', stateless: true, classes: () => [],
+  body: `<defs>${W_DEFS}</defs><ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-sh)"/>${a}`,
+  css: WX_CSS,
+}]));
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1360,7 +1774,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -1427,6 +1841,61 @@ const STATIC = {
   'start-button': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM13.5 5.5L7.5 13h4l-1 5.5 6-7.5h-4z',
   'stop-button': 'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM8.5 8.5v7h7v-7z',
 };
+// flat 24px silhouettes for rooms and weather (icon picker, settings pages)
+const s24 = {
+  c: (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`,
+  r: (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`,
+  cloud: (dx = 0, dy = 0, s = 1) => { const p = (v) => +(v * s).toFixed(2); return `M${dx + p(3.5)} ${dy + p(15.5)}a${p(3.5)} ${p(3.5)} 0 0 1 ${p(3.2)}-${p(3.5)}a${p(5.2)} ${p(5.2)} 0 0 1 ${p(9.9)}-${p(1)}a${p(3.6)} ${p(3.6)} 0 0 1 ${p(0.4)} ${p(7.2)}H${dx + p(7)}a${p(3.5)} ${p(3.5)} 0 0 1-${p(3.5)}-${p(2.7)}z`; },
+  sun: (x, y, r) => s24.c(x, y, r) + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a), r1 = r + 1.3, r2 = r + 3, w = .7;
+    const P = (rr, o) => `${(x + rr * c - o * s).toFixed(2)} ${(y + rr * s + o * c).toFixed(2)}`; return `M${P(r1, -w)}L${P(r2, -w)}L${P(r2, w)}L${P(r1, w)}z`; }).join(''),
+  drops: (xs, y) => xs.map((x) => `M${x} ${y}l-1.2 2.4a1.3 1.3 0 1 0 2.4 0z`).join(''),
+};
+const ROOM_STATIC = {
+  'room-living': 'M6 7h12a2 2 0 0 1 2 2v3H4V9a2 2 0 0 1 2-2zM1.5 12.5a1.5 1.5 0 0 1 3 0V14h15v-1.5a1.5 1.5 0 0 1 3 0V18h-21zM3 18h2v2H3zM19 18h2v2h-2z',
+  'room-kitchen': 'M10 3h4v1.6h-4zM5 6.6a7 2.2 0 0 1 14 0zM4 7.4h16v1.6H4zM5 9.6h14v5.4a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM1.5 10.5H5v1.8H1.5zM19 10.5h3.5v1.8H19zM3 19.5h18V21H3z',
+  'room-bedroom': 'M3 5h17v4H3zM4.5 9.5h6v2.5h-6zM12.5 9.5h6v2.5h-6zM2 12.5h19v5H2zM3 17.5h1.8v2H3zM18.2 17.5H20v2h-1.8zM21 13h1.5v6.5H21z',
+  'room-kids': s24.c(7.5, 5, 2.4) + s24.c(16.5, 5, 2.4) + s24.c(12, 8.5, 4.6) + s24.c(12, 16, 5) + s24.c(6.5, 14.5, 1.9) + s24.c(17.5, 14.5, 1.9) + s24.c(8.5, 20.5, 2) + s24.c(15.5, 20.5, 2),
+  'room-guest': 'M9 2.5h6a1 1 0 0 1 1 1V6h-1.6V4.1H9.6V6H8V3.5a1 1 0 0 1 1-1zM6 6.5h12a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2zM6 21.5h2V23H6zM16 21.5h2V23h-2z',
+  'room-office': 'M4 3h16a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10.5 15h3l.6 2.5h-4.2zM1.5 18h21v1.6h-21zM3 19.6h1.6V23H3zM19.4 19.6H21V23h-1.6z',
+  'room-bathroom': 'M2 10h20v1.6H2zM3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM5.2 18.4L4.2 21.5h2l1.2-2.6zM18.8 18.4l1 3.1h-2l-1.2-2.6zM3.8 9.6V5.5a2.5 2.5 0 0 1 2.5-2.5h2V4.6H6.3a.9.9 0 0 0-.9.9v4.1z',
+  'room-toilet': 'M7 2h10a1 1 0 0 1 1 1v5.5H6V3a1 1 0 0 1 1-1zM4 9.5h16V11H4zM4.8 11.8h14.4c-.5 3.8-3 6.2-7.2 6.2s-6.7-2.4-7.2-6.2zM9 18.5h6l.6 3.5H8.4z',
+  'room-hallway': 'M5 2h12v20H5zM18 6.5h5v1.4h-5zM19 8.6h3l.8 7.4h-4.6z',
+  'room-utility': 'M4 2h16v20H4zM6 6.2h8V4.8H6zM12 8.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z' + s24.c(12, 14, 3.2),
+  'room-pantry': 'M3 2h18v20h-1.6V3.6H4.6V22H3zM4.6 10.5h14.8v1.5H4.6zM4.6 18h14.8v1.5H4.6zM6 5h3v5.5H6zM10.5 6.5h3v4h-3zM15 4.5h3v6h-3zM6 13.5h4V18H6zM12 14.5h5V18h-5z',
+  'room-closet': 'M4 2h16v19H4zM5.6 3.6v15.8h12.8V3.6zM6.5 5.5h11v1h-11zM7.5 7h3l.5 9h-4zM11.5 7h2.5v7h-2.5zM15 7h2.5l.5 10H15zM5 21h2v1.5H5zM17 21h2v1.5h-2z',
+  'room-attic': 'M12 2L1 13h3v9h16v-9h3zM9 14a3 3 0 1 1 6 0a3 3 0 1 1-6 0z',
+  'room-shed': 'M12 3L1 10h2.5v12h17V10H23zM9 22v-8h5v8zM16 13h3v3h-3z',
+  'room-garden': 'M12 2a5 5 0 0 1 4.9 4A4 4 0 0 1 17 14H7a4 4 0 0 1 .1-8A5 5 0 0 1 12 2zM11 14h2v6h-2zM2 20h20v2H2z',
+  'room-driveway': 'M12 2L3 7v6.5h18V7zM7 8.5h10v4H7zM5.5 14.5h13l4 7.5h-21z',
+};
+const WX_STATIC = {
+  'sunny': s24.sun(12, 12, 4.6),
+  'clear-night': 'M13 2.5a9.5 9.5 0 1 0 8.5 13A7.5 7.5 0 0 1 13 2.5z',
+  'partlycloudy': s24.sun(8, 8, 3.2) + s24.cloud(2.5, 3, 1.05),
+  'cloudy': s24.cloud(-.5, 0, 1.15),
+  'fog': s24.cloud(0, -4, 1.05) + s24.r(3, 16, 14, 1.6) + s24.r(6, 19, 15, 1.6),
+  'rainy': s24.cloud(0, -5, 1.05) + s24.drops([7, 12, 17], 15.5),
+  'pouring': s24.cloud(0, -5, 1.05) + s24.drops([6, 10, 14, 18], 15.5) + s24.drops([8, 12, 16], 19.5),
+  'snowy': s24.cloud(0, -5, 1.05) + s24.c(7, 18, 1.3) + s24.c(12, 20, 1.3) + s24.c(17, 18, 1.3),
+  'snowy-rainy': s24.cloud(0, -5, 1.05) + s24.drops([7, 17], 15.5) + s24.c(12, 19, 1.4),
+  'hail': s24.cloud(0, -5, 1.05) + s24.c(7, 17.5, 1.5) + s24.c(12, 19.5, 1.5) + s24.c(17, 17.5, 1.5),
+  'lightning': s24.cloud(0, -5, 1.05) + 'M12.5 14l-3.5 5h2.6l-1.6 4.5 4.6-6h-2.6l1.8-3.5z',
+  'lightning-rainy': s24.cloud(0, -5, 1.05) + 'M13 14l-3.5 5h2.6l-1.6 4.5 4.6-6h-2.6l1.8-3.5z' + s24.drops([6.5, 18], 15.5),
+  'windy': 'M2 9h11a2.5 2.5 0 1 0-2.5-2.5h-1.7A4.2 4.2 0 1 1 13 10.7H2zM3 12.5h14a3 3 0 1 1-3 3h1.7a1.3 1.3 0 1 0 1.3-1.3H3zM2 16.5h8v1.7H2z',
+  'windy-variant': s24.cloud(8, -2, .7) + 'M2 13h12v1.7H2zM4 16.5h15v1.7H4zM2 20h9v1.7H2z',
+  'exceptional': 'M12 2L23 21H1zM11 8v7h2V8zM11 17v2h2v-2z',
+};
+Object.assign(STATIC, ROOM_STATIC, Object.fromEntries(Object.entries(WX_STATIC).map(([k, p]) => ['weather-' + k, p])), { 'weather': WX_STATIC['partlycloudy'] });
+Object.assign(KEYWORDS, {
+  'room-living': ['room', 'area', 'living room', 'lounge', 'sofa'], 'room-kitchen': ['room', 'area', 'kitchen', 'cooking'], 'room-bedroom': ['room', 'area', 'bedroom', 'bed', 'sleep'],
+  'room-kids': ['room', 'area', 'kids', 'children', 'nursery', 'teddy'], 'room-guest': ['room', 'area', 'guest room', 'suitcase'], 'room-office': ['room', 'area', 'office', 'study', 'desk'],
+  'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],
+  'room-utility': ['room', 'area', 'utility', 'laundry', 'washing machine'], 'room-pantry': ['room', 'area', 'pantry', 'larder', 'storage'], 'room-closet': ['room', 'area', 'closet', 'wardrobe', 'walk-in'],
+  'room-attic': ['room', 'area', 'attic', 'loft'], 'room-shed': ['room', 'area', 'shed', 'storage', 'outbuilding'], 'room-garden': ['room', 'area', 'garden', 'yard', 'outdoor'], 'room-driveway': ['room', 'area', 'driveway', 'garage', 'outdoor'],
+  'weather': ['weather', 'forecast', 'state'],
+  ...Object.fromEntries(Object.keys(WX_STATIC).map((k) => ['weather-' + k, ['weather', ...WX_TITLE[k].toLowerCase().split(' ')]])),
+});
+
 // The icon set. Older copies (2.1.0 and earlier) assign it without checking, so the property ignores plain assignments.
 const pin = (obj, key, value) => Object.defineProperty(obj, key, { get: () => value, set: () => {}, configurable: true, enumerable: true });
 window.customIconsets = window.customIconsets || {};
@@ -1623,7 +2092,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
   function apply(el, spec, id, css) {
     const root = el.shadowRoot; if (!root) return;
     let a = el.__amb;
-    if (!spec || !id) {
+    if (!spec || (!id && !(ICONS[spec.kind] && ICONS[spec.kind].stateless))) {
       if (a) { a.ov.remove(); a.style.remove(); el.__amb = null; hero(el, a.ov, false); }
       return;
     }
