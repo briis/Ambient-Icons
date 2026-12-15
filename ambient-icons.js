@@ -1492,6 +1492,51 @@ svg.is-on .rm-scr{opacity:1}
 svg.is-on .rm-code{animation:rm-code 6s linear infinite}
 @keyframes rm-code{from{transform:translateY(0)}to{transform:translateY(-35px)}}`);
 
+const LED = (x, y, c, i) => `<circle class="rm-led l${i}" cx="${x}" cy="${y}" r="2.2" fill="${c}"/>`;
+const ROOM_OFFICE_ALT = mkRoom('Office (tinkerer)', `${cSh(56)}
+<circle class="rm-glow" cx="64" cy="46" r="56" fill="url(#ID-gl)"/>
+<g class="rm-art">
+<rect x="6" y="30" width="52" height="38" rx="4" fill="#2b3138"/><rect x="9" y="33" width="46" height="32" rx="1.5" fill="#26313d"/>
+<g class="rm-scr"><rect x="9" y="33" width="46" height="32" rx="1.5" fill="#123524"/>
+${[0, 1, 2, 3].map((i) => `<rect x="13" y="${37 + i * 6}" width="${[26, 18, 32, 14][i]}" height="2.6" rx="1.3" fill="#4be08a" opacity=".85"/>`).join('')}<rect class="rm-cur" x="29" y="55" width="5" height="3" fill="#4be08a"/></g>
+<path d="M28 68h8l2 16h-12z" fill="url(#ID-mt)"/>
+<rect x="60" y="20" width="62" height="46" rx="4" fill="#2b3138"/><rect x="63" y="23" width="56" height="40" rx="1.5" fill="#26313d"/>
+<g class="rm-scr"><rect x="63" y="23" width="56" height="40" rx="1.5" fill="#1d2a3a"/>
+<path d="M66 33h50M66 43h50M66 53h50M78 25v36M92 25v36M106 25v36" stroke="#2f4560" stroke-width="1"/>
+<svg x="63" y="23" width="56" height="40" viewBox="0 0 56 40"><path class="rm-wave" d="M0 20q4-14 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#f2c14e" stroke-width="2"/></svg></g>
+<path d="M86 66h10l2 18H84z" fill="url(#ID-mt)"/>
+<rect x="4" y="84" width="120" height="7" rx="2" fill="url(#ID-wlt)"/>
+<rect x="8" y="91" width="6" height="27" rx="1.5" fill="url(#ID-wdk)"/><rect x="114" y="91" width="6" height="27" rx="1.5" fill="url(#ID-wdk)"/>
+<path d="M10 84l4-8h34l-2 8z" fill="#2f8a4a" stroke="#1f5e32" stroke-width="1"/>
+<rect x="18" y="78" width="9" height="4" rx=".8" fill="#2b3138"/><rect x="31" y="77" width="6" height="5" rx=".8" fill="#2b3138"/>
+<path d="M14 82h30M20 79h-2" stroke="#d8b75a" stroke-width=".8"/>
+${LED(41, 79.5, '#ff4d4d', 0)}${LED(45, 81, '#3fb860', 1)}${LED(16, 81, '#4a90e2', 2)}
+<path d="M44 84c4 10-8 14-4 24" fill="none" stroke="#d83a2e" stroke-width="2" stroke-linecap="round"/>
+<path d="M40 84c6 12 6 16 16 22" fill="none" stroke="#4a90e2" stroke-width="2" stroke-linecap="round"/>
+<path d="M36 84c-2 8 2 12 0 18" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/>
+<rect x="50" y="79" width="20" height="5" rx="1.5" fill="url(#ID-mtv)" stroke="#aab2bc" stroke-width="1"/>
+<path d="M104 84l2-4h14l2 4z" fill="#4b5560"/><path d="M110 80c2-4 6-4 8 0" fill="none" stroke="url(#ID-mt)" stroke-width="2"/>
+<path d="M104 77.5l18-3" stroke="#2b3138" stroke-width="4.5" stroke-linecap="round"/><path d="M95 79l9-1.5" stroke="url(#ID-mt)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M122 74.5q6 2 2 14" fill="none" stroke="#2b3138" stroke-width="1.6"/>
+<rect x="66" y="74" width="8" height="5" rx="1" fill="#2b3138" transform="rotate(-12 70 76)"/><path d="M66 79l-1 2M69 79.5l-.5 2M72 80l0 2" stroke="#aab2bc" stroke-width=".8"/>
+<g class="rm-steam" fill="none" stroke="#b8c2cc" stroke-width="2.2" stroke-linecap="round"><path class="s1" d="M94 74q-4-5 0-9t0-9"/><path class="s2" d="M98 72q-4-5 0-9t0-9"/></g>
+<rect x="88" y="94" width="20" height="24" rx="2" fill="#3b434d"/><rect x="90" y="96" width="16" height="3" rx="1" fill="#2b3138"/>
+${LED(93, 104, '#3fb860', 3)}${LED(98, 104, '#4a90e2', 4)}${LED(103, 104, '#3fb860', 5)}
+<path d="M90 110h16M90 113h16" stroke="#2b3138" stroke-width="1.2"/>
+</g>`, `svg .rm-scr{opacity:.15;transition:opacity .5s}
+svg.idle .rm-scr{opacity:.4}
+svg.is-on .rm-scr{opacity:1}
+svg .rm-led{opacity:.3}
+svg.is-on .rm-led{animation:rm-blink 1.3s steps(1) infinite}
+svg.is-on .l1,svg.is-on .l4{animation-delay:-.4s}svg.is-on .l2,svg.is-on .l5{animation-delay:-.9s}
+svg.is-on .rm-cur{animation:rm-blink 1s steps(1) infinite}
+svg.is-on .rm-wave{animation:rm-wave 2s linear infinite}
+svg .rm-steam{opacity:0}
+svg.is-on .rm-steam{opacity:1}
+svg.is-on .rm-steam path{animation:rm-rise 2.6s ease-out infinite}svg.is-on .rm-steam .s2{animation-delay:-1.3s}
+@keyframes rm-blink{0%{opacity:1}50%{opacity:.25}}
+@keyframes rm-wave{from{transform:translateX(0)}to{transform:translateX(-16px)}}`);
+
 const ROOM_BATHROOM = mkRoom('Bathroom', `${cSh(50)}
 <circle class="rm-glow" cx="64" cy="60" r="56" fill="url(#ID-gl)"/>
 <g class="rm-art">
@@ -1750,7 +1795,7 @@ const WX_ICONS = Object.fromEntries(Object.entries(WX).map(([k, a]) => ['weather
   css: WX_CSS,
 }]));
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS };
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1857,6 +1902,7 @@ const ROOM_STATIC = {
   'room-kids': s24.c(7.5, 5, 2.4) + s24.c(16.5, 5, 2.4) + s24.c(12, 8.5, 4.6) + s24.c(12, 16, 5) + s24.c(6.5, 14.5, 1.9) + s24.c(17.5, 14.5, 1.9) + s24.c(8.5, 20.5, 2) + s24.c(15.5, 20.5, 2),
   'room-guest': 'M9 2.5h6a1 1 0 0 1 1 1V6h-1.6V4.1H9.6V6H8V3.5a1 1 0 0 1 1-1zM6 6.5h12a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2zM6 21.5h2V23H6zM16 21.5h2V23h-2z',
   'room-office': 'M4 3h16a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10.5 15h3l.6 2.5h-4.2zM1.5 18h21v1.6h-21zM3 19.6h1.6V23H3zM19.4 19.6H21V23h-1.6z',
+  'room-office-alt': 'M1.5 5h10v8h-10zM12.5 3h10v10h-10zM5.5 13h2v3h-2zM16.5 13h2v3h-2zM1 16.5h22V18H1zM2 18h1.6v5H2zM20.4 18H22v5h-1.6zM14 19h3.5v4H14z',
   'room-bathroom': 'M2 10h20v1.6H2zM3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM5.2 18.4L4.2 21.5h2l1.2-2.6zM18.8 18.4l1 3.1h-2l-1.2-2.6zM3.8 9.6V5.5a2.5 2.5 0 0 1 2.5-2.5h2V4.6H6.3a.9.9 0 0 0-.9.9v4.1z',
   'room-toilet': 'M7 2h10a1 1 0 0 1 1 1v5.5H6V3a1 1 0 0 1 1-1zM4 9.5h16V11H4zM4.8 11.8h14.4c-.5 3.8-3 6.2-7.2 6.2s-6.7-2.4-7.2-6.2zM9 18.5h6l.6 3.5H8.4z',
   'room-hallway': 'M5 2h12v20H5zM18 6.5h5v1.4h-5zM19 8.6h3l.8 7.4h-4.6z',
@@ -1889,7 +1935,7 @@ Object.assign(STATIC, ROOM_STATIC, Object.fromEntries(Object.entries(WX_STATIC).
 Object.assign(KEYWORDS, {
   'room-living': ['room', 'area', 'living room', 'lounge', 'sofa'], 'room-kitchen': ['room', 'area', 'kitchen', 'cooking'], 'room-bedroom': ['room', 'area', 'bedroom', 'bed', 'sleep'],
   'room-kids': ['room', 'area', 'kids', 'children', 'nursery', 'teddy'], 'room-guest': ['room', 'area', 'guest room', 'suitcase'], 'room-office': ['room', 'area', 'office', 'study', 'desk'],
-  'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],
+  'room-office-alt': ['room', 'area', 'office', 'workshop', 'electronics', 'nerd', 'maker'], 'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],
   'room-utility': ['room', 'area', 'utility', 'laundry', 'washing machine'], 'room-pantry': ['room', 'area', 'pantry', 'larder', 'storage'], 'room-closet': ['room', 'area', 'closet', 'wardrobe', 'walk-in'],
   'room-attic': ['room', 'area', 'attic', 'loft'], 'room-shed': ['room', 'area', 'shed', 'storage', 'outbuilding'], 'room-garden': ['room', 'area', 'garden', 'yard', 'outdoor'], 'room-driveway': ['room', 'area', 'driveway', 'garage', 'outdoor'],
   'weather': ['weather', 'forecast', 'state'],

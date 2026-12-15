@@ -110,7 +110,7 @@ charging_entity: binary_sensor.my_car_charging
 | Battery | `battery-power`, `battery-charge`, `battery-discharge`, `battery-cycles`, `battery-capacity` |
 | Vehicles and charging | `ev-battery`, `ev-charger`, `price-tag`, `schedule`, `schedule-cancel`, `start-button`, `stop-button` |
 | Christmas | `christmas-wreath`, `string-lights` |
-| Rooms and areas | `room-living`, `room-kitchen`, `room-bedroom`, `room-kids`, `room-guest`, `room-office`, `room-bathroom`, `room-toilet`, `room-hallway`, `room-utility`, `room-pantry`, `room-closet`, `room-attic`, `room-shed`, `room-garden`, `room-driveway` |
+| Rooms and areas | `room-living`, `room-kitchen`, `room-bedroom`, `room-kids`, `room-guest`, `room-office`, `room-office-alt`, `room-bathroom`, `room-toilet`, `room-hallway`, `room-utility`, `room-pantry`, `room-closet`, `room-attic`, `room-shed`, `room-garden`, `room-driveway` |
 | Weather | `weather` (follows the state), `weather-sunny`, `weather-clear-night`, `weather-partlycloudy`, `weather-cloudy`, `weather-fog`, `weather-rainy`, `weather-pouring`, `weather-snowy`, `weather-snowy-rainy`, `weather-hail`, `weather-lightning`, `weather-lightning-rainy`, `weather-windy`, `weather-windy-variant`, `weather-exceptional` |
 
 ## How states are read
