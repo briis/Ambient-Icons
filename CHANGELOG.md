@@ -4,6 +4,18 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-15
+
+### Added
+- 17 room and area icons, all named `room-…`: `room-living`, `room-kitchen`, `room-bedroom`, `room-kids`, `room-guest`, `room-office`, `room-office-alt` (a tinkerer's office with two screens, a circuit board, a soldering iron and a blinking computer), `room-bathroom`, `room-toilet`, `room-hallway`, `room-utility`, `room-pantry`, `room-closet`, `room-attic`, `room-shed`, `room-garden` and `room-driveway`.
+  - Without an entity, for example as an area icon, a room rests with a faint breathing glow.
+  - On an entity, `on`, `occupied`, `home`, `playing` and similar states light the room and start its own detail animation; `off` dims it.
+- 16 weather icons: `weather` follows a weather entity's state, and `weather-<state>` shows one state, for all 15 Home Assistant weather conditions. Rain and snow fall, lightning flashes, clouds and fog drift and the sun's rays turn.
+- All new icons have flat silhouettes for the icon picker and search keywords.
+
+### Changed
+- Icons that make sense without a state (rooms and weather) are now animated where no entity is known, such as area icons on dashboards.
+
 ## [2.4.0] - 2026-12-14
 
 ### Added
