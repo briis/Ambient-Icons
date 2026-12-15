@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.4.0 ships 48 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.5.0 ships 81 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
@@ -29,7 +29,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.4.0`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.5.0`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -47,7 +47,7 @@ frontend:
 
 Use the `/hacsfiles/` path, not `/local/community/`. Both point to the same file, but browsers may keep a `/local/` file in their cache for up to a month, so the icon picker can go on showing the old icon list after an update. Files under `/hacsfiles/` are checked for a newer version on each load. Leave out `?v=`, so you never have to edit this line or restart after an update.
 
-For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.4.0` and raise the `?v=` number after each update.
+For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.5.0` and raise the `?v=` number after each update.
 
 Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
