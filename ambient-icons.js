@@ -1795,7 +1795,94 @@ const WX_ICONS = Object.fromEntries(Object.entries(WX).map(([k, a]) => ['weather
   css: WX_CSS,
 }]));
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS };
+// Wall spot: matt black fluted cylinder on a round wall plate with brass screws and a brass arm; it lights down when on. Original design.
+const WALL_SPOT = {
+  name: 'Wall spot',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs><radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-cyl" x1="0" x2="1"><stop offset="0" stop-color="#0c0e11"/><stop offset=".3" stop-color="#3c4450"/><stop offset=".45" stop-color="#262c34"/><stop offset="1" stop-color="#0a0c0e"/></linearGradient>
+<radialGradient id="ID-plate" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#3a414b"/><stop offset="1" stop-color="#101317"/></radialGradient>
+<linearGradient id="ID-rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2b6"/><stop offset=".5" stop-color="#c9a865"/><stop offset="1" stop-color="#8f6f36"/></linearGradient>
+<radialGradient id="ID-brass" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e2b84e"/><stop offset="1" stop-color="#93681f"/></radialGradient>
+<linearGradient id="ID-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".75"/><stop offset=".6" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></linearGradient>
+<radialGradient id="ID-wg" cx=".5" cy=".25" r=".7"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="64" cy="120" rx="30" ry="3.4" fill="url(#ID-sh)"/><g>
+<ellipse class="wl-wall" cx="74" cy="93.52" rx="42.6" ry="36.92" fill="url(#ID-wg)"/>
+<path class="wl-beam" d="M62.64 85L39.92 115H108.08L85.36 85z" fill="url(#ID-beam)"/>
+<ellipse cx="39.92" cy="42.4" rx="16.61" ry="21.3" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="1.14"/>
+<ellipse cx="37.79" cy="40.98" rx="13.21" ry="17.47" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.7"/>
+<circle cx="42.76" cy="52.34" r="3.41" fill="url(#ID-brass)"/>
+<circle cx="27.85" cy="42.4" r="1.99" fill="url(#ID-brass)"/><circle cx="41.34" cy="21.67" r="1.99" fill="url(#ID-brass)"/>
+<path d="M42.76 33.17h9.94v7.1h-9.94z" fill="#14171b"/>
+<rect x="52.7" y="33.6" width="7.81" height="6.25" rx="1.7" fill="url(#ID-rod)"/>
+<rect x="59.8" y="14" width="28.4" height="71" rx="3.55" fill="url(#ID-cyl)"/>
+<path d="M62.96 16.84V82.16M66.11 16.84V82.16M69.27 16.84V82.16M72.42 16.84V82.16M75.58 16.84V82.16M78.73 16.84V82.16M81.89 16.84V82.16M85.04 16.84V82.16" stroke="#000" stroke-opacity=".55" stroke-width="1.28"/>
+<path d="M64.23 16.84V82.16M67.39 16.84V82.16M70.54 16.84V82.16M73.7 16.84V82.16M76.86 16.84V82.16M80.01 16.84V82.16M83.17 16.84V82.16M86.32 16.84V82.16" stroke="#fff" stroke-opacity=".09" stroke-width="0.99"/>
+<ellipse cx="74" cy="14.85" rx="13.63" ry="3.69" fill="#2a3038" stroke="#0e1114" stroke-width="0.85"/>
+<ellipse cx="74" cy="85" rx="14.2" ry="3.98" fill="#0b0d10"/>
+<ellipse class="wl-lens" cx="74" cy="85" rx="10.65" ry="2.7" fill="#3a4350"/>
+</g>`,
+  css: `
+svg .wl-beam,svg .wl-wall{opacity:0;transition:opacity .6s ease}
+svg.is-on .wl-beam{opacity:1;animation:wl-br 4s ease-in-out infinite}svg.is-on .wl-wall{opacity:1}
+svg .wl-lens{transition:fill .4s ease}svg.is-on .wl-lens{fill:#fff8e6;filter:drop-shadow(0 0 2px var(--mh-color,#ffc35a))}
+@keyframes wl-br{0%,100%{opacity:1}50%{opacity:.82}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+// Two wall spots as a group, either side of an upholstered headboard. Original design.
+const WALL_SPOTS = {
+  name: 'Wall spots',
+  viewBox: '0 0 128 128',
+  classes: (st) => (st && ON_STATES.has(st.state) ? ['is-on'] : []),
+  body: `<defs><radialGradient id="ID-sh"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-cyl" x1="0" x2="1"><stop offset="0" stop-color="#0c0e11"/><stop offset=".3" stop-color="#3c4450"/><stop offset=".45" stop-color="#262c34"/><stop offset="1" stop-color="#0a0c0e"/></linearGradient>
+<radialGradient id="ID-plate" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#3a414b"/><stop offset="1" stop-color="#101317"/></radialGradient>
+<linearGradient id="ID-rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2b6"/><stop offset=".5" stop-color="#c9a865"/><stop offset="1" stop-color="#8f6f36"/></linearGradient>
+<radialGradient id="ID-brass" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e2b84e"/><stop offset="1" stop-color="#93681f"/></radialGradient>
+<linearGradient id="ID-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".75"/><stop offset=".6" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></linearGradient>
+<radialGradient id="ID-wg" cx=".5" cy=".25" r=".7"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></radialGradient>
+<linearGradient id="ID-hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset="1" stop-color="#2a2e34"/></linearGradient></defs><ellipse cx="64" cy="120" rx="54" ry="3.6" fill="url(#ID-sh)"/><rect x="26" y="80" width="76" height="38" rx="5" fill="url(#ID-hb)"/><path d="M29 94H99M29 106H99M29 118H99" stroke="#14171b" stroke-width="1.6" stroke-linecap="round"/><path d="M30 83H98" stroke="#fff" stroke-opacity=".14" stroke-width="1.4" stroke-linecap="round"/><g>
+<ellipse class="wl-wall" cx="40" cy="72.4" rx="27" ry="23.4" fill="url(#ID-wg)"/>
+<path class="wl-beam" d="M32.8 67L18.4 103H61.6L47.2 67z" fill="url(#ID-beam)"/>
+<ellipse cx="18.4" cy="40" rx="10.53" ry="13.5" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="0.72"/>
+<ellipse cx="17.05" cy="39.1" rx="8.37" ry="11.07" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.08"/>
+<circle cx="20.2" cy="46.3" r="2.16" fill="url(#ID-brass)"/>
+<circle cx="10.75" cy="40" r="1.26" fill="url(#ID-brass)"/><circle cx="19.3" cy="26.86" r="1.26" fill="url(#ID-brass)"/>
+<path d="M20.2 34.15h6.3v4.5h-6.3z" fill="#14171b"/>
+<rect x="26.5" y="34.42" width="4.95" height="3.96" rx="1.08" fill="url(#ID-rod)"/>
+<rect x="31" y="22" width="18" height="45" rx="2.25" fill="url(#ID-cyl)"/>
+<path d="M33 23.8V65.2M35 23.8V65.2M37 23.8V65.2M39 23.8V65.2M41 23.8V65.2M43 23.8V65.2M45 23.8V65.2M47 23.8V65.2" stroke="#000" stroke-opacity=".55" stroke-width="0.81"/>
+<path d="M33.81 23.8V65.2M35.81 23.8V65.2M37.81 23.8V65.2M39.81 23.8V65.2M41.81 23.8V65.2M43.81 23.8V65.2M45.81 23.8V65.2M47.81 23.8V65.2" stroke="#fff" stroke-opacity=".09" stroke-width="0.63"/>
+<ellipse cx="40" cy="22.54" rx="8.64" ry="2.34" fill="#2a3038" stroke="#0e1114" stroke-width="0.54"/>
+<ellipse cx="40" cy="67" rx="9" ry="2.52" fill="#0b0d10"/>
+<ellipse class="wl-lens" cx="40" cy="67" rx="6.75" ry="1.71" fill="#3a4350"/>
+</g><g transform="matrix(-1 0 0 1 128 0)"><g>
+<ellipse class="wl-wall" cx="40" cy="72.4" rx="27" ry="23.4" fill="url(#ID-wg)"/>
+<path class="wl-beam" d="M32.8 67L18.4 103H61.6L47.2 67z" fill="url(#ID-beam)"/>
+<ellipse cx="18.4" cy="40" rx="10.53" ry="13.5" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="0.72"/>
+<ellipse cx="17.05" cy="39.1" rx="8.37" ry="11.07" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.08"/>
+<circle cx="20.2" cy="46.3" r="2.16" fill="url(#ID-brass)"/>
+<circle cx="10.75" cy="40" r="1.26" fill="url(#ID-brass)"/><circle cx="19.3" cy="26.86" r="1.26" fill="url(#ID-brass)"/>
+<path d="M20.2 34.15h6.3v4.5h-6.3z" fill="#14171b"/>
+<rect x="26.5" y="34.42" width="4.95" height="3.96" rx="1.08" fill="url(#ID-rod)"/>
+<rect x="31" y="22" width="18" height="45" rx="2.25" fill="url(#ID-cyl)"/>
+<path d="M33 23.8V65.2M35 23.8V65.2M37 23.8V65.2M39 23.8V65.2M41 23.8V65.2M43 23.8V65.2M45 23.8V65.2M47 23.8V65.2" stroke="#000" stroke-opacity=".55" stroke-width="0.81"/>
+<path d="M33.81 23.8V65.2M35.81 23.8V65.2M37.81 23.8V65.2M39.81 23.8V65.2M41.81 23.8V65.2M43.81 23.8V65.2M45.81 23.8V65.2M47.81 23.8V65.2" stroke="#fff" stroke-opacity=".09" stroke-width="0.63"/>
+<ellipse cx="40" cy="22.54" rx="8.64" ry="2.34" fill="#2a3038" stroke="#0e1114" stroke-width="0.54"/>
+<ellipse cx="40" cy="67" rx="9" ry="2.52" fill="#0b0d10"/>
+<ellipse class="wl-lens" cx="40" cy="67" rx="6.75" ry="1.71" fill="#3a4350"/>
+</g></g>`,
+  css: `
+svg .wl-beam,svg .wl-wall{opacity:0;transition:opacity .6s ease}
+svg.is-on .wl-beam{opacity:1;animation:wl-br 4s ease-in-out infinite}svg.is-on .wl-wall{opacity:1}
+svg .wl-lens{transition:fill .4s ease}svg.is-on .wl-lens{fill:#fff8e6;filter:drop-shadow(0 0 2px var(--mh-color,#ffc35a))}
+@keyframes wl-br{0%,100%{opacity:1}50%{opacity:.82}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
+};
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS, 'wall-spot': WALL_SPOT, 'wall-spots': WALL_SPOTS };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1819,7 +1906,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -1834,7 +1921,7 @@ const adopt = (tag, Cls) => {
   for (const k of Object.getOwnPropertyNames(Cls)) if (!['length', 'name', 'prototype'].includes(k)) Object.defineProperty(Old, k, Object.getOwnPropertyDescriptor(Cls, k));
 };
 // Static 24x24 silhouettes for the icon set (entity icons cannot animate in HA).
-const KEYWORDS = {"candle": ["candle", "light", "flame"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "ev-battery": ["ev", "car", "battery", "soc", "charging", "electric vehicle"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "ev-charger": ["ev", "charger", "wallbox", "charge point", "charging"], "price-tag": ["price", "cost", "tag", "coins", "charge session"], "schedule": ["schedule", "timer", "clock", "delayed start"], "schedule-cancel": ["schedule", "cancel", "timer", "clock"], "start-button": ["start", "button", "charge", "go"], "stop-button": ["stop", "button", "halt"], "candle-off": ["candle", "off"]};
+const KEYWORDS = {"candle": ["candle", "light", "flame"], "wall-spot": ["wall lamp", "spot", "reading light", "bedside", "sconce"], "wall-spots": ["wall lamps", "spots", "group", "bedside", "headboard", "sconce"], "lux-sensor": ["lux", "illuminance", "sensor"], "alarm-clock": ["alarm", "clock", "wake"], "sunrise": ["sunrise", "morning", "sun"], "morning-coffee": ["coffee", "morning", "mug"], "power-price": ["price", "electricity", "tariff"], "power-price-min": ["price", "min", "cheap"], "power-price-max": ["price", "max", "expensive"], "security": ["alarm", "security", "shield"], "attention": ["warning", "attention", "alert"], "solar-power": ["solar", "pv", "power"], "solar-energy": ["solar", "pv", "kwh"], "power": ["power", "watt"], "voltage": ["voltage", "volt"], "load": ["load", "percent"], "current": ["current", "ampere"], "frequency": ["frequency", "hz"], "grid": ["grid", "power"], "grid-import": ["grid", "import", "kwh"], "grid-export": ["grid", "export", "kwh"], "consumption": ["load", "consumption", "house"], "consumption-energy": ["load", "consumption", "kwh"], "battery-power": ["battery", "power"], "battery-charge": ["battery", "charge", "kwh"], "battery-discharge": ["battery", "discharge", "kwh"], "battery-cycles": ["battery", "cycles"], "battery-capacity": ["battery", "capacity", "ah"], "money-in": ["money", "income"], "money-out": ["money", "cost"], "inverter": ["inverter", "mode"], "cloud-cover": ["cloud", "sky", "weather"], "energy": ["energy", "kwh", "meter"], "doorbell": ["doorbell", "door"], "co-alarm": ["co", "carbon monoxide", "alarm"], "alarm-light": ["beacon", "siren", "light"], "gateway": ["gateway", "hub", "connectivity"], "signal": ["signal", "rssi", "dbm"], "restart": ["restart", "power cycle"], "tamper": ["tamper", "sabotage"], "christmas-wreath": ["christmas", "wreath", "xmas", "lights"], "ev-battery": ["ev", "car", "battery", "soc", "charging", "electric vehicle"], "string-lights": ["christmas", "string lights", "fairy lights", "xmas", "house"], "ev-charger": ["ev", "charger", "wallbox", "charge point", "charging"], "price-tag": ["price", "cost", "tag", "coins", "charge session"], "schedule": ["schedule", "timer", "clock", "delayed start"], "schedule-cancel": ["schedule", "cancel", "timer", "clock"], "start-button": ["start", "button", "charge", "go"], "stop-button": ["stop", "button", "halt"], "candle-off": ["candle", "off"]};
 const STATIC = {
   'candle': 'M12 1.6c.9 1.7 2.7 3 2.7 5.1A2.7 2.7 0 0 1 12 9.4a2.7 2.7 0 0 1-2.7-2.7c0-2 1.8-3.3 2.7-5.1M11.55 9.6h.9V11h-.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'lux-sensor': 'M12 1.4a.8.8 0 0 1 .8.8v.9a.8.8 0 0 1-1.6 0v-.9a.8.8 0 0 1 .8-.8zM12 4.4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM7.4 4.5l.7.7a.8.8 0 0 1-1.1 1.1l-.7-.7a.8.8 0 0 1 1.1-1.1zM16.6 4.5a.8.8 0 0 1 1.1 1.1l-.7.7a.8.8 0 0 1-1.1-1.1zM7 10.6h10a3 3 0 0 1 3 3v5.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5.4a3 3 0 0 1 3-3zm5 2.4a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
@@ -1878,6 +1965,8 @@ const STATIC = {
   'christmas-wreath': 'M12 1.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17zM12 5.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9zM12 17.6l-3.6 4.9-.6-3.4-2.2-.4 4.4-3.4zM12 17.6l3.6 4.9.6-3.4 2.2-.4-4.4-3.4z',
   'string-lights': 'M12 2l11 8.6-1.2 1.6L12 4.5 2.2 12.2 1 10.6zM3.4 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM7.3 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM11.2 4.6h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM15.1 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM19 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6z',
   'ev-battery': 'M5 2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM19.8 4.2h1.4v2.6h-1.4zM5 4v3h6V4zM8.4 11h7c1.3 0 2 .4 2.9 1.2l2 2c1.5.2 2.5.7 2.9 1.4l.3 1.4v2.4c0 .4-.3.6-.7.6h-1.2a2.6 2.6 0 0 0-5.2 0H8a2.6 2.6 0 0 0-5.2 0H1.9c-.4 0-.6-.3-.6-.6V17c0-1.2.4-1.8 1.6-2.1l3.2-.8 1.6-2.1c.6-.7 1.3-1 2.1-1zM5.4 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2zM18.6 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2z',
+  'wall-spot': 'M5.5 6a3.2 4 0 1 1 0 8a3.2 4 0 1 1 0-8zM8.4 8.6h4.6v1.4H8.4zM13 2.5h6v14.2a.8.8 0 0 1-.8.8h-4.4a.8.8 0 0 1-.8-.8zM12.6 18.6h6.8L22 23H10z',
+  'wall-spots': 'M3 5.2a2.2 2.8 0 1 1 0 5.6a2.2 2.8 0 1 1 0-5.6zM4.9 7.1h2.3v1H4.9zM7.2 3h3.6v8.8a.6.6 0 0 1-.6.6H7.8a.6.6 0 0 1-.6-.6zM21 5.2a2.2 2.8 0 1 0 0 5.6a2.2 2.8 0 1 0 0-5.6zM19.1 7.1h-2.3v1h2.3zM16.8 3h-3.6v8.8a.6.6 0 0 0 .6.6h2.4a.6.6 0 0 0 .6-.6zM4.6 14h14.8a1 1 0 0 1 1 1v7H3.6v-7a1 1 0 0 1 1-1z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'ev-charger': 'M8 2h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM11 6a3 3 0 0 0 0 6a3 3 0 0 0 0-6zM18.5 9h1.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1.5z',
   'price-tag': 'M9 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9zM8 6.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3z',

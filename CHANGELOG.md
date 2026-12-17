@@ -4,6 +4,13 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-17
+
+### Added
+- `wall-spot`: a matt black fluted wall spot on a round plate with brass screws and a brass arm. When on, the lens glows and a soft cone of light falls down the wall, in the light's own colour.
+- `wall-spots`: two wall spots as a group, either side of an upholstered headboard, for a light group of bedside lamps.
+- Both have flat silhouettes for the icon picker and search keywords.
+
 ## [2.5.0] - 2026-12-15
 
 ### Added
@@ -76,6 +83,9 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.6.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.0
+[2.5.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.5.0
+[2.4.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.4.0
 [2.3.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.3.0
 [2.2.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.2.0
 [2.1.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.1.1
