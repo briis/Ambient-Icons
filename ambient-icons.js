@@ -2199,7 +2199,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
     for (let i = 0; n && i < 120; i++) {
       const t = n.localName;
       if (NO_ART.has(t)) break;
-      if (ART.has(t)) { ok = true; break; }
+      if (ART.has(t) || (t && t.startsWith('browser-mod-popup-'))) { ok = true; break; }
       n = n.parentNode || n.host;
     }
     return (el.__ambPanel = ok);
