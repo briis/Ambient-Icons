@@ -4,6 +4,11 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-19
+
+### Changed
+- Icons are now animated in the more-info dialog too, for example in a light group's list of members, and in browser_mod pop-ups. Card editors, entity settings and the icon picker still show the flat silhouette.
+
 ## [2.6.1] - 2026-12-17
 
 ### Changed
@@ -88,6 +93,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.7.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.0
 [2.6.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.1
 [2.6.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.0
 [2.5.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.5.0
