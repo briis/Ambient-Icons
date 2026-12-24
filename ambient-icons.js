@@ -1906,7 +1906,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.7.0';
+const VERSION = '2.7.1';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -2189,10 +2189,10 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
   };
   const up = (el, test, depth) => { let n = el; for (let i = 0; n && i < depth; i++) { if (test(n)) return n; n = n.parentNode || n.host; } return null; };
   // only on dashboards: never in the icon picker, card editor or dialogs
-  // Animated on dashboards and in the dialogs opened from them (more-info, including a group's member list,
+  // Animated on dashboards, on the device and area pages under Settings, and in the dialogs opened from them (more-info, including a group's member list,
   // and browser_mod pop-ups). Never in editors, the icon picker or entity settings, which keep the flat silhouette.
   const NO_ART = new Set(['hui-dialog-edit-card', 'hui-card-picker', 'hui-card-element-editor', 'ha-icon-picker', 'ha-more-info-settings', 'entity-registry-settings', 'entity-registry-settings-editor', 'dialog-entity-editor']);
-  const ART = new Set(['ha-panel-lovelace', 'ha-panel-home', 'ha-more-info-dialog', 'browser-mod-popup']);
+  const ART = new Set(['ha-panel-lovelace', 'ha-panel-home', 'ha-more-info-dialog', 'browser-mod-popup', 'ha-config-device-page', 'ha-config-area-page']);
   const inPanel = (el) => {
     if (el.__ambPanel !== undefined) return el.__ambPanel;
     let n = el, ok = false;
