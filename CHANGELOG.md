@@ -4,6 +4,11 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-24
+
+### Changed
+- Icons are also animated on the device and area pages under Settings, for example in a device's controls and sensors.
+
 ## [2.7.0] - 2026-12-19
 
 ### Changed
@@ -93,6 +98,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.7.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.1
 [2.7.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.0
 [2.6.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.1
 [2.6.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.0
