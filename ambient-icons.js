@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.3.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.8.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -2151,7 +2151,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.8.0';
+const VERSION = '2.8.1';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -2557,3 +2557,26 @@ if (AMB_LEAD)
   window.customCards.push({ type: 'ambient-icon-card', name: 'Ambient Icons', preview: true, description: 'Animated, state-aware icons: ' + Object.values(ICONS).map((i) => i.name).join(', ') });
 if (!AMB_LEAD) console.info('Ambient Icons v' + VERSION + ': v' + AMB_PREV.version + ' is already loaded, so this copy steps aside.');
 else console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS).length + ' icons ', 'background:#c98a2b;color:#fff;border-radius:3px 0 0 3px;padding:1px 4px', 'background:#f3ead9;color:#14171b;border-radius:0 3px 3px 0;padding:1px 4px');
+
+// Self-update: browsers keep a cached copy of a URL without ?v= (such as extra_module_url), so after an update the
+// old copy can keep running. Ask the server for the file once per page load (a cheap revalidation, usually 304),
+// read the version in its header, and if it is newer, import it with ?v=<version>. The newer copy then takes over.
+// The revalidation also refreshes the browser cache, so the next page load gets the new file directly.
+(async () => {
+  try {
+    if (window.__ambientIconsChecked) return;
+    window.__ambientIconsChecked = true;
+    const url = new URL(import.meta.url); url.search = ''; url.hash = '';
+    if (!/^https?:$/.test(url.protocol)) return;
+    const res = await fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' });
+    if (!res.ok || !res.body) return;
+    const reader = res.body.getReader(); const { value } = await reader.read(); reader.cancel().catch(() => {});
+    const m = /Ambient Icons v(\d+\.\d+\.\d+)/.exec(new TextDecoder().decode((value || new Uint8Array()).slice(0, 400)));
+    const cur = window.__ambientIcons ? window.__ambientIcons.version : VERSION;
+    if (m && cmpVer(m[1], cur) > 0) {
+      console.info('Ambient Icons: v' + m[1] + ' is on the server, loading it in place of v' + cur + '.');
+      url.searchParams.set('v', m[1]);
+      await import(url.href);
+    }
+  } catch (e) { /* offline or blocked: keep the copy we have */ }
+})();
