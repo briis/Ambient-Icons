@@ -4,6 +4,15 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-27
+
+### Added
+- New icon `visibility` (binoculars; the view fades into fog as visibility drops). The visibility row in the weather dialog uses it.
+- The theme variable `ambient-weather-cards: "off"` turns the weather card art off and keeps Home Assistant's own pictures there, while the icons keep working everywhere else.
+
+### Fixed
+- The pressure, humidity and wind rows in the weather dialog keep the same indent as Home Assistant's own icons.
+
 ## [2.9.0] - 2026-12-27
 
 ### Added
@@ -116,6 +125,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.9.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.1
 [2.9.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.0
 [2.8.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.1
 [2.8.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.0
