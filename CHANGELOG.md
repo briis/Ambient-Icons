@@ -4,6 +4,11 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-27
+
+### Added
+- 15 weather station icons: `barometer`, `pressure-trend`, `anemometer`, `wind-gust`, `wind-direction`, `windsock`, `uv-index`, `solar-radiation`, `rain-gauge`, `rain-rate`, `rain-chance`, `lightning`, `lightning-distance`, `particulate` and `air-quality`. Each follows its sensor's value: the barometer needle and wind vane turn, the anemometer spins with the wind, the rain gauge fills, and UV, lightning distance, particulates and air quality change colour by band.
+
 ## [2.7.1] - 2026-12-24
 
 ### Changed
@@ -98,6 +103,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.8.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.0
 [2.7.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.1
 [2.7.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.0
 [2.6.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.6.1
