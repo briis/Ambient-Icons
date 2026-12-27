@@ -8,8 +8,9 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ### Added
 - The weather entity's more-info dialog and the built-in weather forecast card show the animated weather art in place of Home Assistant's own pictures, for the current weather and for every forecast day or hour. Night forecasts show the moon.
-- In that dialog, the pressure, humidity and wind rows get the animated `barometer`, `humidity` and `anemometer`, which follow the values.
-- New icons: `humidity` (a drop that fills with the relative humidity) and `weather-partlycloudy-night`.
+- In that dialog, the pressure, humidity, wind and visibility rows get the animated `barometer`, `humidity`, `anemometer` and `visibility`, which follow the values.
+- The theme variable `ambient-weather-cards: "off"` turns this off and keeps Home Assistant's own pictures on weather cards.
+- New icons: `humidity` (a drop that fills with the relative humidity), `visibility` (binoculars; the view fades into fog as visibility drops) and `weather-partlycloudy-night`.
 
 ## [2.8.1] - 2026-12-27
 

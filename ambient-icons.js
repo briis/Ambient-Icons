@@ -2146,11 +2146,28 @@ svg .ws-cond{display:none}svg.hm-wet .ws-cond{display:inline}svg.hm-wet .ws-cond
 @keyframes ws-bub{0%{transform:translateY(30px);opacity:0}20%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
 @keyframes ws-bead{0%,40%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}`,
   (st) => { const v = wsNum(st); if (v === null) return []; const p = Math.max(0, Math.min(100, v)); return ['hm' + Math.round(p / 10)].concat(p < 30 ? ['hm-dry'] : p > 70 ? ['hm-wet'] : []); });
+
+// ---- visibility: binoculars looking at distant hills that fade into fog when the visibility drops (km, mi or m) ----
+const VISIBILITY = wsIcon('Visibility', `${wsSh(34)}
+<clipPath id="ID-vv"><rect x="8" y="10" width="112" height="72" rx="14"/></clipPath>
+<g clip-path="url(#ID-vv)"><rect x="8" y="10" width="112" height="72" fill="#cfe6f7"/>
+<path d="M8 62q20-22 40-10t40-14t32 8v40H8z" fill="#8fb5d0"/><path d="M8 72q26-16 52-6t60-8v24H8z" fill="#5f8fae"/>
+<g class="ws-vsun">${wSun(96, 28, 8)}</g>
+<g class="ws-fogv" fill="#eef1f4"><rect class="d0" x="-20" y="10" width="170" height="72"/><g class="ws-fogb" fill="#fff"><rect class="d1" x="0" y="40" width="70" height="8" rx="4"/><rect class="d2" x="50" y="56" width="80" height="8" rx="4"/></g></g></g>
+<rect x="8" y="10" width="112" height="72" rx="14" fill="none" stroke="#9aa3ad" stroke-width="2"/>
+<g transform="translate(0 6)"><rect x="30" y="76" width="26" height="34" rx="9" fill="#2b3138"/><rect x="72" y="76" width="26" height="34" rx="9" fill="#2b3138"/>
+<rect x="52" y="82" width="24" height="14" rx="4" fill="#4b5560"/><circle cx="43" cy="110" r="11" fill="#3a4350" stroke="#c99a45" stroke-width="2.5"/><circle cx="85" cy="110" r="11" fill="#3a4350" stroke="#c99a45" stroke-width="2.5"/>
+<circle cx="43" cy="110" r="6.5" fill="#6fa8dc"/><circle cx="85" cy="110" r="6.5" fill="#6fa8dc"/><path d="M39 106a5 5 0 0 1 5-2M81 106a5 5 0 0 1 5-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  `svg .ws-fogv{opacity:0;transition:opacity 1s}svg.vis0 .ws-fogv{opacity:.92}svg.vis1 .ws-fogv{opacity:.66}svg.vis2 .ws-fogv{opacity:.33}
+svg .ws-vsun{opacity:1}svg:is(.vis0,.vis1) .ws-vsun{opacity:0}svg .w-rays{animation:c-spin 24s linear infinite}
+svg .ws-fogb rect{animation:w-drift 6s ease-in-out infinite}svg .ws-fogb .d2{animation-duration:8s}
+@keyframes w-drift{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}`,
+  (st) => { const v = wsNum(st); if (v === null) return []; const u = eUnit(st).toLowerCase(); const km = u === 'mi' ? v * 1.609 : u === 'm' ? v / 1000 : v; return [km < 1 ? 'vis0' : km < 4 ? 'vis1' : km < 10 ? 'vis2' : 'vis3']; });
 const WS_ICONS = {
   'barometer': BAROMETER, 'pressure-trend': PRESSURE_TREND, 'anemometer': ANEMOMETER, 'wind-gust': WIND_GUST,
   'wind-direction': WIND_DIRECTION, 'windsock': WINDSOCK, 'uv-index': UV_INDEX, 'solar-radiation': SOLAR_RADIATION,
   'rain-gauge': RAIN_GAUGE, 'rain-rate': RAIN_RATE, 'rain-chance': RAIN_CHANCE, 'lightning': LIGHTNING,
-  'lightning-distance': LIGHTNING_DISTANCE, 'particulate': PARTICULATE, 'air-quality': AIR_QUALITY, 'humidity': HUMIDITY,
+  'lightning-distance': LIGHTNING_DISTANCE, 'particulate': PARTICULATE, 'air-quality': AIR_QUALITY, 'humidity': HUMIDITY, 'visibility': VISIBILITY,
 };
 
 const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS, ...WS_ICONS, 'wall-spot': WALL_SPOT, 'wall-spots': WALL_SPOTS };
@@ -2308,6 +2325,7 @@ const WS_STATIC = {
   'lightning': s24.cloud(0, -5, 1.05) + 'M11 13h4l-2 4h3l-6 6 1.5-4.5H9z',
   'lightning-distance': 'M2 15l6-5 6 5v7H2z' + s24.cloud(9, -6, .85) + 'M16 8.5h3l-1.5 3h2.3l-4.3 5 1-3.5h-2z',
   'particulate': s24.c(10, 10, 8.5) + s24h(10, 10, 6.5) + 'M15.5 16.6l1.4-1.4 6 6-1.4 1.4z' + s24.c(8, 8, 1.3) + s24.c(12, 9, .9) + s24.c(9.5, 12.5, 1.1) + s24.c(13, 12.6, .7),
+  'visibility': 'M2 2h20v13H2zM3.5 3.5v6.5q4-3 8-1t9-2V3.5zM5 15h5v5.5a2.5 2.5 0 0 1-5 0zM14 15h5v5.5a2.5 2.5 0 0 1-5 0zM9.5 16h5v2.5h-5z',
   'humidity': 'M12 1.5C9.5 5.5 5 9.5 5 14.5a7 7 0 0 0 14 0c0-5-4.5-9-7-13zM9.3 11.2a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM14.7 16a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM14.4 11l1 1-5.8 6.6-1-1z',
   'air-quality': s24.c(12, 12, 11) + s24h(12, 12, 9) + 'M7.5 16.5C6.7 11 10 7 17 7c.4 6-3.4 10-9.5 9.5z',
 };
@@ -2319,7 +2337,7 @@ Object.assign(KEYWORDS, {
   'solar-radiation': ['solar radiation', 'irradiance', 'w/m2', 'pyranometer', 'sun'], 'rain-gauge': ['rain', 'precipitation', 'mm', 'rain gauge'],
   'rain-rate': ['rain', 'rain rate', 'intensity', 'mm/h'], 'rain-chance': ['rain', 'chance', 'probability', 'umbrella'],
   'lightning': ['lightning', 'thunder', 'storm', 'strikes'], 'lightning-distance': ['lightning', 'distance', 'thunder', 'storm'],
-  'particulate': ['pm2.5', 'pm10', 'particulate', 'dust', 'air'], 'air-quality': ['air quality', 'aqi', 'caqi', 'pollution', 'air'], 'humidity': ['humidity', 'moisture', 'relative humidity', 'drop', 'percent'],
+  'particulate': ['pm2.5', 'pm10', 'particulate', 'dust', 'air'], 'air-quality': ['air quality', 'aqi', 'caqi', 'pollution', 'air'], 'visibility': ['visibility', 'fog', 'distance', 'binoculars'], 'humidity': ['humidity', 'moisture', 'relative humidity', 'drop', 'percent'],
   'room-living': ['room', 'area', 'living room', 'lounge', 'sofa'], 'room-kitchen': ['room', 'area', 'kitchen', 'cooking'], 'room-bedroom': ['room', 'area', 'bedroom', 'bed', 'sleep'],
   'room-kids': ['room', 'area', 'kids', 'children', 'nursery', 'teddy'], 'room-guest': ['room', 'area', 'guest room', 'suitcase'], 'room-office': ['room', 'area', 'office', 'study', 'desk'],
   'room-office-alt': ['room', 'area', 'office', 'workshop', 'electronics', 'nerd', 'maker'], 'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],
@@ -2556,7 +2574,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
   // never reaches them. Lay the animated weather art over the big icon and every forecast icon (night versions where the
   // forecast says night), and the barometer, humidity and anemometer over the pressure, humidity and wind rows.
   const WX_HOSTS = new Set(['more-info-weather', 'hui-weather-forecast-card']);
-  const WX_ROW = { 'M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22': ['barometer', 'pressure', 'pressure_unit'], 'M12,3.25C12,3.25 6,10 6,14': ['humidity', 'humidity', '%'], 'M4,10A1,1 0 0,1 3,9A1,1 0 0,1 4,8H12': ['anemometer', 'wind_speed', 'wind_speed_unit'] };
+  const WX_ROW = { 'M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22': ['barometer', 'pressure', 'pressure_unit'], 'M12,3.25C12,3.25 6,10 6,14': ['humidity', 'humidity', '%'], 'M4,10A1,1 0 0,1 3,9A1,1 0 0,1 4,8H12': ['anemometer', 'wind_speed', 'wind_speed_unit'], 'M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15': ['visibility', 'visibility', 'visibility_unit'] };
   const WX_CSS_HOST = '.amb-wx{position:relative}.amb-wx>:not(ambient-auto-icon){visibility:hidden!important}.amb-slot{position:relative;display:inline-block;flex:none;width:24px;height:24px}';
   const shown = (v) => v !== undefined && v !== null;
   const wxArt = (cond, night) => { let k = WX[cond] ? cond : WX_ALIAS[cond] || 'cloudy'; if (night && WX_NIGHT[k]) k = WX_NIGHT[k]; return 'weather-' + k; };
@@ -2579,7 +2597,8 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
   }
   function wxSync(el) {
     const root = el.shadowRoot; if (!root) return;
-    if (!inPanel(el)) { wxUndo(root); return; }
+    // Opt out with the theme variable `ambient-weather-cards: off` (or `none`/`false`/`0`); the cards then keep Home Assistant's own pictures.
+    if (!inPanel(el) || /^(off|none|false|0)$/i.test(getComputedStyle(el).getPropertyValue('--ambient-weather-cards').trim())) { wxUndo(root); return; }
     const h = AmbHub.hass() || el.hass;
     const st = el.stateObj || (h && el._config && h.states[el._config.entity]);
     if (!st) return;
@@ -2598,7 +2617,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
       const key = Object.keys(WX_ROW).find((k) => String(ic.path || '').startsWith(k)); if (!key) continue;
       const [kind, attr, unit] = WX_ROW[key];
       let slot = ic.previousElementSibling;
-      if (!slot || !slot.classList.contains('amb-slot')) { slot = document.createElement('span'); slot.className = 'amb-slot'; ic.before(slot); ic.style.display = 'none'; }
+      if (!slot || !slot.classList.contains('amb-slot')) { slot = document.createElement('span'); slot.className = 'amb-slot'; const cs = getComputedStyle(ic); slot.style.margin = cs.margin; ic.before(slot); ic.style.display = 'none'; }
       const fake = { entity_id: st.entity_id, state: String(attrs[attr]), attributes: { unit_of_measurement: unit === '%' ? '%' : attrs[unit] } };
       let ov = slot.__ambWx;
       if (!ov) { ov = slot.__ambWx = document.createElement('ambient-auto-icon'); ov.style.setProperty('--ambient-hero-size', '34px'); slot.append(ov); }
