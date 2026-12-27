@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.8.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.9.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -1779,6 +1779,9 @@ svg .w-excl{animation:c-breathe 1.8s ease-in-out infinite}
 @keyframes w-wind{to{stroke-dashoffset:-150}}
 @keyframes rm-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
 ${C_CSS}`;
+// Night versions for weather cards' forecasts (HA marks forecast items as night); not separate icons.
+const WX_NIGHT = { 'sunny': 'clear-night', 'partlycloudy': 'partlycloudy-night' };
+WX['partlycloudy-night'] = `<g transform="translate(4 0) scale(.62)"><path d="M72 26a34 34 0 1 0 30 50 28 28 0 1 1-30-50z" fill="url(#ID-moon)"/></g>${wStar(94, 22, 5, 0)}${wStar(108, 40, 3.5, 1)}${wCloud(28, 46, .92)}`;
 const WX_ALIAS = { 'clear': 'sunny', 'night': 'clear-night', 'partly-cloudy': 'partlycloudy', 'rain': 'rainy', 'snow': 'snowy', 'thunderstorm': 'lightning-rainy' };
 const wxKey = (st) => { if (!st) return 'partlycloudy'; const s = String(st.state).toLowerCase(); return WX[s] ? s : WX_ALIAS[s] || 'cloudy'; };
 const WEATHER = {
@@ -1788,7 +1791,7 @@ const WEATHER = {
   body: `<defs>${W_DEFS}</defs><ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-sh)"/>${Object.entries(WX).map(([k, a]) => `<g class="wx wx-${k}">${a}</g>`).join('')}`,
   css: `svg .wx{display:none}${Object.keys(WX).map((k) => `svg.wx-${k} .wx-${k}`).join(',')}{display:inline}svg.na{filter:grayscale(1);opacity:.6}${WX_CSS}`,
 };
-const WX_TITLE = { 'sunny': 'Sunny', 'clear-night': 'Clear night', 'partlycloudy': 'Partly cloudy', 'cloudy': 'Cloudy', 'fog': 'Fog', 'rainy': 'Rainy', 'pouring': 'Pouring', 'snowy': 'Snowy', 'snowy-rainy': 'Sleet', 'hail': 'Hail', 'lightning': 'Lightning', 'lightning-rainy': 'Thunderstorm', 'windy': 'Windy', 'windy-variant': 'Windy and cloudy', 'exceptional': 'Exceptional weather' };
+const WX_TITLE = { 'sunny': 'Sunny', 'clear-night': 'Clear night', 'partlycloudy': 'Partly cloudy', 'cloudy': 'Cloudy', 'fog': 'Fog', 'rainy': 'Rainy', 'pouring': 'Pouring', 'snowy': 'Snowy', 'snowy-rainy': 'Sleet', 'hail': 'Hail', 'lightning': 'Lightning', 'lightning-rainy': 'Thunderstorm', 'windy': 'Windy', 'windy-variant': 'Windy and cloudy', 'exceptional': 'Exceptional weather', 'partlycloudy-night': 'Partly cloudy night' };
 const WX_ICONS = Object.fromEntries(Object.entries(WX).map(([k, a]) => ['weather-' + k, {
   name: 'Weather ' + WX_TITLE[k].toLowerCase(), viewBox: '0 0 128 128', stateless: true, classes: () => [],
   body: `<defs>${W_DEFS}</defs><ellipse cx="64" cy="121" rx="38" ry="3.6" fill="url(#ID-sh)"/>${a}`,
@@ -2120,11 +2123,34 @@ svg:is(.lv-4,.lv-5,.lv-6) .ws-leaf{animation:ws-wilt 4s ease-in-out infinite}
 @keyframes ws-wilt{0%,100%{transform:rotate(8deg)}50%{transform:rotate(12deg)}}
 @keyframes w-wind{to{stroke-dashoffset:-80}}`, wsAqi);
 
+
+// ---- humidity: a glass drop that fills with the relative humidity; dry air shows an amber rim, humid air beads with condensation ----
+const HUMIDITY = wsIcon('Humidity', `${wsSh(26)}
+<clipPath id="ID-hd"><path d="M64 14C52 34 30 56 30 80a34 34 0 0 0 68 0c0-24-22-46-34-66z"/></clipPath>
+<path d="M64 16C52 36 30 58 30 82a34 34 0 0 0 68 0c0-24-22-46-34-66z" fill="#5c6672" opacity=".35"/>
+<path d="M64 14C52 34 30 56 30 80a34 34 0 0 0 68 0c0-24-22-46-34-66z" fill="#eef4fa"/>
+<g clip-path="url(#ID-hd)"><g class="ws-hlv"><rect x="20" y="0" width="90" height="130" fill="url(#ID-water)"/><path class="ws-wave" d="M6 0q6-3 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0v5H6z" fill="#a9d4f7"/>
+<g class="ws-bub" fill="#fff" fill-opacity=".7"><circle class="d0" cx="52" cy="40" r="2.6"/><circle class="d1" cx="72" cy="52" r="2"/><circle class="d2" cx="62" cy="64" r="1.6"/></g></g></g>
+<path class="ws-rim" d="M64 14C52 34 30 56 30 80a34 34 0 0 0 68 0c0-24-22-46-34-66z" fill="none" stroke="#7d8792" stroke-width="2"/>
+<path d="M46 66c-4 8-5 14-4 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+${wsTxt(64, 92, '%', 20, '#fff', 800).replace('<text', '<text class="ws-pc"')}
+<g class="ws-cond" fill="#7fbdf2"><path d="M104 40q-4 6-4 9a4 4 0 0 0 8 0q0-3-4-9z"/><path class="d1" d="M22 50q-3 5-3 7a3 3 0 0 0 6 0q0-2-3-7z"/><path class="d2" d="M108 70q-2.5 4-2.5 6a2.5 2.5 0 0 0 5 0q0-2-2.5-6z"/></g>`,
+  `svg .ws-hlv{transform:translateY(116px);transition:transform 1s ease}
+${Array.from({ length: 11 }, (_, i) => `svg.hm${i} .ws-hlv{transform:translateY(${(116 - i * 9.6).toFixed(1)}px)}`).join('')}
+svg .ws-wave{animation:ws-wave 2.6s linear infinite}
+svg .ws-bub circle{animation:ws-bub 3s ease-in infinite}svg .ws-bub .d1{animation-delay:-1s}svg .ws-bub .d2{animation-delay:-2s}
+svg .ws-pc{opacity:.9}svg:is(.hm0,.hm1,.hm2,.hm3) .ws-pc{fill:#4b5560}
+svg.hm-dry .ws-rim{stroke:#e0a030;stroke-width:3}
+svg .ws-cond{display:none}svg.hm-wet .ws-cond{display:inline}svg.hm-wet .ws-cond path{animation:ws-bead 3s ease-in infinite}
+@keyframes ws-wave{to{transform:translateX(-24px)}}
+@keyframes ws-bub{0%{transform:translateY(30px);opacity:0}20%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+@keyframes ws-bead{0%,40%{transform:translateY(0);opacity:1}100%{transform:translateY(14px);opacity:0}}`,
+  (st) => { const v = wsNum(st); if (v === null) return []; const p = Math.max(0, Math.min(100, v)); return ['hm' + Math.round(p / 10)].concat(p < 30 ? ['hm-dry'] : p > 70 ? ['hm-wet'] : []); });
 const WS_ICONS = {
   'barometer': BAROMETER, 'pressure-trend': PRESSURE_TREND, 'anemometer': ANEMOMETER, 'wind-gust': WIND_GUST,
   'wind-direction': WIND_DIRECTION, 'windsock': WINDSOCK, 'uv-index': UV_INDEX, 'solar-radiation': SOLAR_RADIATION,
   'rain-gauge': RAIN_GAUGE, 'rain-rate': RAIN_RATE, 'rain-chance': RAIN_CHANCE, 'lightning': LIGHTNING,
-  'lightning-distance': LIGHTNING_DISTANCE, 'particulate': PARTICULATE, 'air-quality': AIR_QUALITY,
+  'lightning-distance': LIGHTNING_DISTANCE, 'particulate': PARTICULATE, 'air-quality': AIR_QUALITY, 'humidity': HUMIDITY,
 };
 
 const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS, ...WS_ICONS, 'wall-spot': WALL_SPOT, 'wall-spots': WALL_SPOTS };
@@ -2151,7 +2177,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.8.1';
+const VERSION = '2.9.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -2252,6 +2278,7 @@ const WX_STATIC = {
   'sunny': s24.sun(12, 12, 4.6),
   'clear-night': 'M13 2.5a9.5 9.5 0 1 0 8.5 13A7.5 7.5 0 0 1 13 2.5z',
   'partlycloudy': s24.sun(8, 8, 3.2) + s24.cloud(2.5, 3, 1.05),
+  'partlycloudy-night': 'M8.5 2.5a5.5 5.5 0 1 0 5 7.6A4.6 4.6 0 0 1 8.5 2.5z' + s24.cloud(2.5, 3, 1.05),
   'cloudy': s24.cloud(-.5, 0, 1.15),
   'fog': s24.cloud(0, -4, 1.05) + s24.r(3, 16, 14, 1.6) + s24.r(6, 19, 15, 1.6),
   'rainy': s24.cloud(0, -5, 1.05) + s24.drops([7, 12, 17], 15.5),
@@ -2281,6 +2308,7 @@ const WS_STATIC = {
   'lightning': s24.cloud(0, -5, 1.05) + 'M11 13h4l-2 4h3l-6 6 1.5-4.5H9z',
   'lightning-distance': 'M2 15l6-5 6 5v7H2z' + s24.cloud(9, -6, .85) + 'M16 8.5h3l-1.5 3h2.3l-4.3 5 1-3.5h-2z',
   'particulate': s24.c(10, 10, 8.5) + s24h(10, 10, 6.5) + 'M15.5 16.6l1.4-1.4 6 6-1.4 1.4z' + s24.c(8, 8, 1.3) + s24.c(12, 9, .9) + s24.c(9.5, 12.5, 1.1) + s24.c(13, 12.6, .7),
+  'humidity': 'M12 1.5C9.5 5.5 5 9.5 5 14.5a7 7 0 0 0 14 0c0-5-4.5-9-7-13zM9.3 11.2a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM14.7 16a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM14.4 11l1 1-5.8 6.6-1-1z',
   'air-quality': s24.c(12, 12, 11) + s24h(12, 12, 9) + 'M7.5 16.5C6.7 11 10 7 17 7c.4 6-3.4 10-9.5 9.5z',
 };
 Object.assign(STATIC, WS_STATIC, ROOM_STATIC, Object.fromEntries(Object.entries(WX_STATIC).map(([k, p]) => ['weather-' + k, p])), { 'weather': WX_STATIC['partlycloudy'] });
@@ -2291,7 +2319,7 @@ Object.assign(KEYWORDS, {
   'solar-radiation': ['solar radiation', 'irradiance', 'w/m2', 'pyranometer', 'sun'], 'rain-gauge': ['rain', 'precipitation', 'mm', 'rain gauge'],
   'rain-rate': ['rain', 'rain rate', 'intensity', 'mm/h'], 'rain-chance': ['rain', 'chance', 'probability', 'umbrella'],
   'lightning': ['lightning', 'thunder', 'storm', 'strikes'], 'lightning-distance': ['lightning', 'distance', 'thunder', 'storm'],
-  'particulate': ['pm2.5', 'pm10', 'particulate', 'dust', 'air'], 'air-quality': ['air quality', 'aqi', 'caqi', 'pollution', 'air'],
+  'particulate': ['pm2.5', 'pm10', 'particulate', 'dust', 'air'], 'air-quality': ['air quality', 'aqi', 'caqi', 'pollution', 'air'], 'humidity': ['humidity', 'moisture', 'relative humidity', 'drop', 'percent'],
   'room-living': ['room', 'area', 'living room', 'lounge', 'sofa'], 'room-kitchen': ['room', 'area', 'kitchen', 'cooking'], 'room-bedroom': ['room', 'area', 'bedroom', 'bed', 'sleep'],
   'room-kids': ['room', 'area', 'kids', 'children', 'nursery', 'teddy'], 'room-guest': ['room', 'area', 'guest room', 'suitcase'], 'room-office': ['room', 'area', 'office', 'study', 'desk'],
   'room-office-alt': ['room', 'area', 'office', 'workshop', 'electronics', 'nerd', 'maker'], 'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],
@@ -2511,6 +2539,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
     hero(el, a.ov, true);
   }
   function sync(el) {
+    if (WX_HOSTS.has(el.localName)) { wxSync(el); return; }
     if (el.localName === 'ha-state-icon') {
       const st = el.stateObj, h = AmbHub.hass();
       const reg = st && h && h.entities && h.entities[st.entity_id];
@@ -2523,9 +2552,62 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
       apply(el, spec, spec && (spec.entity || cfgEntity(el)), HIDE_ICON);
     }
   }
+  // Weather dialog and weather forecast card: Home Assistant draws its own weather pictures there, so the entity's icon
+  // never reaches them. Lay the animated weather art over the big icon and every forecast icon (night versions where the
+  // forecast says night), and the barometer, humidity and anemometer over the pressure, humidity and wind rows.
+  const WX_HOSTS = new Set(['more-info-weather', 'hui-weather-forecast-card']);
+  const WX_ROW = { 'M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22': ['barometer', 'pressure', 'pressure_unit'], 'M12,3.25C12,3.25 6,10 6,14': ['humidity', 'humidity', '%'], 'M4,10A1,1 0 0,1 3,9A1,1 0 0,1 4,8H12': ['anemometer', 'wind_speed', 'wind_speed_unit'] };
+  const WX_CSS_HOST = '.amb-wx{position:relative}.amb-wx>:not(ambient-auto-icon){visibility:hidden!important}.amb-slot{position:relative;display:inline-block;flex:none;width:24px;height:24px}';
+  const shown = (v) => v !== undefined && v !== null;
+  const wxArt = (cond, night) => { let k = WX[cond] ? cond : WX_ALIAS[cond] || 'cloudy'; if (night && WX_NIGHT[k]) k = WX_NIGHT[k]; return 'weather-' + k; };
+  function wxOverlay(box, kind, st, scale) {
+    let ov = box.__ambWx;
+    if (!ov) {
+      ov = box.__ambWx = document.createElement('ambient-auto-icon');
+      const orig = [...box.children].find((c) => c.localName !== 'ambient-auto-icon');
+      const r = orig ? orig.getBoundingClientRect() : box.getBoundingClientRect();
+      const px = Math.max(r.width, r.height) || 40;
+      ov.style.setProperty('--ambient-hero-size', Math.round(px * scale) + 'px');
+      box.classList.add('amb-wx'); box.append(ov);
+    }
+    ov.bind(null, kind);
+    if (st) ov.setState(st);
+  }
+  function wxUndo(root) {
+    for (const b of root.querySelectorAll('.amb-wx')) { b.classList.remove('amb-wx'); if (b.__ambWx) { b.__ambWx.remove(); b.__ambWx = null; } }
+    for (const sl of root.querySelectorAll('.amb-slot')) { const ic = sl.nextElementSibling; if (ic) ic.style.removeProperty('display'); sl.remove(); }
+  }
+  function wxSync(el) {
+    const root = el.shadowRoot; if (!root) return;
+    if (!inPanel(el)) { wxUndo(root); return; }
+    const h = AmbHub.hass() || el.hass;
+    const st = el.stateObj || (h && el._config && h.states[el._config.entity]);
+    if (!st) return;
+    if (!root.__ambWxCss) { const css = document.createElement('style'); css.textContent = WX_CSS_HOST; root.append(css); root.__ambWxCss = css; }
+    const main = root.querySelector('.icon-image');
+    if (main) wxOverlay(main, wxArt(String(st.state).toLowerCase(), st.state === 'clear-night'), null, 1.1);
+    const ev = el._forecastEvent, attrs = st.attributes || {};
+    const list = ((ev && ev.forecast && ev.forecast.length > 2) ? ev.forecast : attrs.forecast || []).filter((i) => shown(i.temperature) || shown(i.templow));
+    const items = root.querySelectorAll('.forecast-item:not(.label-only)');
+    if (items.length <= list.length)
+      items.forEach((node, i) => {
+        const box = node.querySelector('.forecast-image-icon'), f = list[i];
+        if (box && f && f.condition) wxOverlay(box, wxArt(f.condition, !(f.is_daytime || f.is_daytime === undefined)), null, 1.25);
+      });
+    for (const ic of root.querySelectorAll('.flex > ha-svg-icon, .flex > .amb-slot + ha-svg-icon')) {
+      const key = Object.keys(WX_ROW).find((k) => String(ic.path || '').startsWith(k)); if (!key) continue;
+      const [kind, attr, unit] = WX_ROW[key];
+      let slot = ic.previousElementSibling;
+      if (!slot || !slot.classList.contains('amb-slot')) { slot = document.createElement('span'); slot.className = 'amb-slot'; ic.before(slot); ic.style.display = 'none'; }
+      const fake = { entity_id: st.entity_id, state: String(attrs[attr]), attributes: { unit_of_measurement: unit === '%' ? '%' : attrs[unit] } };
+      let ov = slot.__ambWx;
+      if (!ov) { ov = slot.__ambWx = document.createElement('ambient-auto-icon'); ov.style.setProperty('--ambient-hero-size', '34px'); slot.append(ov); }
+      ov.bind(null, kind); ov.setState(fake);
+    }
+  }
   function walk(node) {
     for (const el of node.querySelectorAll('*')) {
-      try { if (el.localName === 'ha-state-icon' || el.localName === 'ha-icon') ((window.__ambientIcons && window.__ambientIcons.sync) || sync)(el); } catch (e) { /* never break the host card */ }
+      try { if (el.localName === 'ha-state-icon' || el.localName === 'ha-icon' || WX_HOSTS.has(el.localName)) ((window.__ambientIcons && window.__ambientIcons.sync) || sync)(el); } catch (e) { /* never break the host card */ }
       if (el.shadowRoot) walk(el.shadowRoot);
     }
   }
@@ -2548,6 +2630,7 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
     const kick = () => { AmbHub.connect(); walk(document); };
     kick(); setTimeout(kick, 1500); setTimeout(kick, 5000);
   });
+  for (const t of WX_HOSTS) customElements.whenDefined(t).then(() => { patch(t); walk(document); });
 })();
 
 adopt('ambient-icon-card', AmbientIconCard);
