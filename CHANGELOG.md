@@ -4,6 +4,12 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-27
+
+### Fixed
+- After an update, a browser could keep running the old cached copy when the file is loaded without `?v=` (for example through `extra_module_url`), so new icons did not show. The file now checks the server once per page load and loads the newer version itself when there is one.
+- The version in the file's header comment is correct again.
+
 ## [2.8.0] - 2026-12-27
 
 ### Added
@@ -103,6 +109,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.8.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.1
 [2.8.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.0
 [2.7.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.1
 [2.7.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.0
