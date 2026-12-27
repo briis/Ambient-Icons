@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.9.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.9.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -2194,7 +2194,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.9.0';
+const VERSION = '2.9.1';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };

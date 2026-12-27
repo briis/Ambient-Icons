@@ -4,13 +4,21 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-27
+
+### Added
+- New icon `visibility` (binoculars; the view fades into fog as visibility drops). The visibility row in the weather dialog uses it.
+- The theme variable `ambient-weather-cards: "off"` turns the weather card art off and keeps Home Assistant's own pictures there, while the icons keep working everywhere else.
+
+### Fixed
+- The pressure, humidity and wind rows in the weather dialog keep the same indent as Home Assistant's own icons.
+
 ## [2.9.0] - 2026-12-27
 
 ### Added
 - The weather entity's more-info dialog and the built-in weather forecast card show the animated weather art in place of Home Assistant's own pictures, for the current weather and for every forecast day or hour. Night forecasts show the moon.
-- In that dialog, the pressure, humidity, wind and visibility rows get the animated `barometer`, `humidity`, `anemometer` and `visibility`, which follow the values.
-- The theme variable `ambient-weather-cards: "off"` turns this off and keeps Home Assistant's own pictures on weather cards.
-- New icons: `humidity` (a drop that fills with the relative humidity), `visibility` (binoculars; the view fades into fog as visibility drops) and `weather-partlycloudy-night`.
+- In that dialog, the pressure, humidity and wind rows get the animated `barometer`, `humidity` and `anemometer`, which follow the values.
+- New icons: `humidity` (a drop that fills with the relative humidity) and `weather-partlycloudy-night`.
 
 ## [2.8.1] - 2026-12-27
 
@@ -117,6 +125,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.9.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.1
 [2.9.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.0
 [2.8.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.1
 [2.8.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.0
