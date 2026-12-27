@@ -1882,7 +1882,252 @@ svg .wl-lens{transition:fill .4s ease}svg.is-on .wl-lens{fill:#fff8e6;filter:dro
 @media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
 };
 
-const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS, 'wall-spot': WALL_SPOT, 'wall-spots': WALL_SPOTS };
+/* ---------- weather station sensors ----------
+   Pressure, trend, wind speed, gusts, wind direction, Beaufort, UV, solar radiation, rain, rain rate,
+   rain chance, lightning, distance to lightning, particulates and air quality. Original designs. */
+const WS_DEFS = `${W_DEFS}
+<linearGradient id="ID-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".45" stop-color="#c99a45"/><stop offset="1" stop-color="#8a6326"/></linearGradient>
+<radialGradient id="ID-face" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#eee6d2"/></radialGradient>
+<linearGradient id="ID-steel" x1="0" x2="1"><stop offset="0" stop-color="#8f98a3"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#7d8792"/></linearGradient>
+<linearGradient id="ID-glass" x1="0" x2="1"><stop offset="0" stop-color="#e8f2fb" stop-opacity=".9"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#c7d9ea" stop-opacity=".85"/></linearGradient>
+<linearGradient id="ID-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbdf2"/><stop offset="1" stop-color="#2a74c4"/></linearGradient>
+<linearGradient id="ID-bsc" x1="0" x2="1"><stop offset="0" stop-color="#4a8fdc"/><stop offset=".5" stop-color="#9aa5b2"/><stop offset="1" stop-color="#f2b33a"/></linearGradient>
+<radialGradient id="ID-lv"><stop offset="0" style="stop-color:var(--lv)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--lv)" stop-opacity="0"/></radialGradient>`;
+const wsSh = (rx) => `<ellipse cx="64" cy="121" rx="${rx}" ry="3.6" fill="url(#ID-sh)"/>`;
+const wsPol = (cx, cy, r, a) => `${(cx + r * Math.sin(a * Math.PI / 180)).toFixed(1)} ${(cy - r * Math.cos(a * Math.PI / 180)).toFixed(1)}`;
+const wsTxt = (x, y, t, s, c = '#3a4350', w = 700) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="${w}" font-size="${s}" fill="${c}">${t}</text>`;
+// badge, bottom right, coloured by --lv
+const wsBadge = (inner) => `<g class="ws-badge"><circle cx="100" cy="102" r="18" fill="#7d8792"/><circle cx="100" cy="100" r="18" fill="#fff" stroke="#aab2bc"/><circle cx="100" cy="100" r="14.5" style="fill:var(--lv)"/><path d="M90 93a12 12 0 0 1 14-5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>${inner}</g>`;
+const WS_LV = `svg{--lv:#8f98a3}svg.lv-1{--lv:#3fb860}svg.lv-2{--lv:#e8c22a}svg.lv-3{--lv:#f28c1e}svg.lv-4{--lv:#e0423a}svg.lv-5{--lv:#9b4dca}svg.lv-6{--lv:#7a1f2b}`;
+const wsBand = (v, t) => { if (v === null) return []; let i = 0; while (i < t.length && v >= t[i]) i++; return ['lv-' + (i + 1)]; };
+const wsSteps = (v, lo, hi, n, p) => (v === null ? [] : [p + Math.max(0, Math.min(n, Math.round((v - lo) / (hi - lo) * n)))]);
+const wsRot = (p, n, a0, a1, origin) => `svg .${p}{transform-box:view-box;transform-origin:${origin};transition:transform 1s cubic-bezier(.3,1.3,.6,1)}` +
+  Array.from({ length: n + 1 }, (_, i) => `svg.${p}${i} .${p}{transform:rotate(${(a0 + (a1 - a0) * i / n).toFixed(1)}deg)}`).join('');
+const wsIcon = (name, body, css, classes) => ({ name, viewBox: '0 0 128 128', classes, body: `<defs>${WS_DEFS}</defs>${body}`, css: css + C_CSS });
+const wsNum = eNum;
+const wsTextState = (st) => String((st && st.state) || '').toLowerCase();
+
+// ---- barometer: brass aneroid barometer, needle at the pressure (960–1050 hPa) ----
+const wsHpa = (st) => { const v = wsNum(st); if (v === null) return null; const u = eUnit(st).toLowerCase(); return u === 'inhg' ? v * 33.8639 : u === 'mmhg' ? v * 1.33322 : u === 'kpa' ? v * 10 : u === 'pa' ? v / 100 : v; };
+const BARO_ART = (badge) => `${wsSh(34)}
+<path d="M58 6h12v8H58z" fill="url(#ID-brass)"/><circle cx="64" cy="8" r="5" fill="none" stroke="#a87c34" stroke-width="2.4"/>
+<circle cx="64" cy="66" r="50" fill="#7a5a22"/><circle cx="64" cy="63" r="50" fill="url(#ID-brass)"/>
+<circle cx="64" cy="63" r="42" fill="url(#ID-face)" stroke="#8a6326" stroke-width="1.5"/>
+<path d="M${wsPol(64, 63, 34, -120)}A34 34 0 1 1 ${wsPol(64, 63, 34, 120)}" fill="none" stroke="url(#ID-bsc)" stroke-width="6"/>
+${Array.from({ length: 19 }, (_, i) => -120 + i * 240 / 18).map((a, i) => `<path d="M${wsPol(64, 63, 30, a)}L${wsPol(64, 63, i % 3 ? 27.5 : 25.5, a)}" stroke="#4b5560" stroke-width="${i % 3 ? 1 : 1.8}"/>`).join('')}
+<path d="M26 66q-3 5-3 7a3 3 0 0 0 6 0q0-2-3-7z" fill="#4a8fdc"/>
+<circle cx="102" cy="70" r="4" fill="#f2b33a"/><path d="M102 62.5v2M102 75.5v2M94.5 70h2M107.5 70h2" stroke="#f2b33a" stroke-width="1.6" stroke-linecap="round"/>
+${wsTxt(64, 90, 'hPa', 10)}
+<g class="ws-bn"><g class="ws-jit"><path d="M64 28l3.2 35h-6.4z" fill="#2b3138"/><path d="M64 63l2.4 14h-4.8z" fill="#2b3138"/></g></g>
+<circle cx="64" cy="63" r="5.5" fill="url(#ID-brass)" stroke="#8a6326" stroke-width=".8"/>
+<path d="M30 40a40 40 0 0 1 22-17" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>${badge || ''}`;
+const BARO_CSS = wsRot('ws-bn', 18, -120, 120, '64px 63px') + `
+svg .ws-jit{transform-box:view-box;transform-origin:64px 63px;animation:ws-jit 5s ease-in-out infinite}
+@keyframes ws-jit{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}`;
+const wsBaroCls = (st) => wsSteps(wsHpa(st), 960, 1050, 18, 'ws-bn');
+const BAROMETER = wsIcon('Barometer', BARO_ART(), BARO_CSS, wsBaroCls);
+// pressure trend: rising, falling or steady, from text (rising, falling, steady, stiger, falder, ...) or a numeric change
+const wsTrend = (st) => {
+  const s = wsTextState(st), v = wsNum(st);
+  if (v !== null) return v > 0.5 ? 'up' : v < -0.5 ? 'down' : 'flat';
+  if (/(ris|stig|up|increas|øg|op)/.test(s)) return 'up';
+  if (/(fall|fald|down|decreas|sink|ned)/.test(s)) return 'down';
+  return s && s !== 'unknown' && s !== 'unavailable' ? 'flat' : null;
+};
+const PRESSURE_TREND = wsIcon('Pressure trend', BARO_ART(wsBadge(`<g class="ws-tr"><path class="ws-up" d="M100 90l8 9h-5v9h-6v-9h-5z" fill="#fff"/><path class="ws-dn" d="M100 110l8-9h-5v-9h-6v9h-5z" fill="#fff"/><path class="ws-fl" d="M89 97h14v-5l8 8-8 8v-5H89z" fill="#fff"/></g>`)),
+  BARO_CSS + WS_LV + `svg .ws-up,svg .ws-dn,svg .ws-fl{display:none}svg.tr-up .ws-up,svg.tr-down .ws-dn,svg.tr-flat .ws-fl{display:inline}
+svg.tr-up .ws-tr{animation:ws-bobu 1.8s ease-in-out infinite}svg.tr-down .ws-tr{animation:ws-bobd 1.8s ease-in-out infinite}
+@keyframes ws-bobu{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}@keyframes ws-bobd{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}`,
+  (st) => { const t = wsTrend(st); const h = wsHpa(st); return (h !== null && h > 900 ? wsBaroCls(st) : ['ws-bn9']).concat(t ? ['tr-' + t, t === 'up' ? 'lv-1' : t === 'down' ? 'lv-4' : 'lv-0'] : []); });
+
+// ---- anemometer: three cups on a mast, spinning with the wind speed ----
+const wsMs = (st) => { const v = wsNum(st); if (v === null) return null; const u = eUnit(st).toLowerCase().replace(/\s/g, ''); return u === 'km/h' ? v / 3.6 : u === 'mph' ? v * 0.44704 : u === 'kn' || u === 'kt' || u === 'knots' ? v * 0.514444 : u === 'ft/s' ? v * 0.3048 : v; };
+const wsWindCls = (st) => { const v = wsMs(st); return v === null ? [] : [v < 0.5 ? 'wd0' : v < 3.4 ? 'wd1' : v < 8 ? 'wd2' : v < 13.9 ? 'wd3' : 'wd4']; };
+const CUP = (a) => { const [x, y] = wsPol(64, 40, 36, a).split(' ').map(Number); return `<path d="M64 40L${x} ${y}" stroke="#7d8792" stroke-width="4"/><g transform="rotate(${a} ${x} ${y})"><circle cx="${x}" cy="${y}" r="13" fill="#e9edf1" stroke="#5c6672" stroke-width="1.6"/><path d="M${x - 13} ${y}a13 13 0 0 1 26 0z" fill="#3a4350"/><path d="M${x - 8} ${y + 5}a9 9 0 0 0 10 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`; };
+const ANEMO_ART = (extra) => `${wsSh(26)}
+${extra || ''}
+<path d="M61 44h6l3 70h-12z" fill="url(#ID-steel)"/><path d="M52 112h24l4 8H48z" fill="#7d8792"/>
+<g transform="translate(0 40) scale(1 .55) translate(0 -40)"><g class="ws-rot">${CUP(0)}${CUP(120)}${CUP(240)}</g></g>
+<circle cx="64" cy="40" r="5" fill="url(#ID-steel)" stroke="#7d8792"/><path d="M60 30h8v8h-8z" fill="#3a4350"/>`;
+const ANEMO_CSS = `svg .ws-rot{transform-box:view-box;transform-origin:64px 40px}
+svg.wd1 .ws-rot{animation:c-spin 2.4s linear infinite}svg.wd2 .ws-rot{animation:c-spin 1.1s linear infinite}
+svg.wd3 .ws-rot{animation:c-spin .55s linear infinite}svg.wd4 .ws-rot{animation:c-spin .3s linear infinite}
+svg .ws-gust{opacity:0}svg:is(.wd2,.wd3,.wd4) .ws-gust{opacity:1}
+svg .ws-gust path{stroke-dasharray:60 40;animation:w-wind 1.6s linear infinite}svg.wd3 .ws-gust path,svg.wd4 .ws-gust path{animation-duration:.8s}
+svg .ws-gust .d1{animation-delay:-.5s}
+@keyframes w-wind{to{stroke-dashoffset:-100}}`;
+const ANEMOMETER = wsIcon('Anemometer', ANEMO_ART(), ANEMO_CSS, wsWindCls);
+const WIND_GUST = wsIcon('Wind gust', ANEMO_ART(`<g class="ws-gust" fill="none" stroke="#9fb0c2" stroke-width="4" stroke-linecap="round"><path d="M4 76h38a8 8 0 1 0-8-8"/><path class="d1" d="M10 92h48a8 8 0 1 1-8 8"/><path d="M86 82h36"/></g>`),
+  ANEMO_CSS + 'svg.wd0 .ws-gust,svg.wd1 .ws-gust{opacity:.35}', wsWindCls);
+
+// ---- wind direction: compass rose with a vane arrow pointing to where the wind comes from ----
+const WS_DIRS = ['n', 'nne', 'ne', 'ene', 'e', 'ese', 'se', 'sse', 's', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw'];
+const WS_DIRS_DA = { 'n': 0, 'nø': 2, 'ø': 4, 'sø': 6, 's': 8, 'sv': 10, 'v': 12, 'nv': 14 };
+const wsDirCls = (st) => { const v = wsNum(st); let i; if (v !== null) i = Math.round((((v % 360) + 360) % 360) / 22.5) % 16; else { const s = wsTextState(st).replace(/[^a-zæøå]/g, ''); i = WS_DIRS.indexOf(s); if (i < 0 && s in WS_DIRS_DA) i = WS_DIRS_DA[s]; } return i === undefined || i < 0 ? [] : ['ws-dir' + i]; };
+const WIND_DIRECTION = wsIcon('Wind direction', `${wsSh(36)}
+<circle cx="64" cy="66" r="50" fill="#5c6672"/><circle cx="64" cy="63" r="50" fill="url(#ID-steel)"/>
+<circle cx="64" cy="63" r="43" fill="url(#ID-face)" stroke="#9aa3ad"/>
+${Array.from({ length: 16 }, (_, i) => i * 22.5).map((a, i) => `<path d="M${wsPol(64, 63, 40, a)}L${wsPol(64, 63, i % 4 ? 37 : 34, a)}" stroke="#7d8792" stroke-width="${i % 4 ? 1 : 2}"/>`).join('')}
+<path d="M64 31l5 27-5 5-5-5zM64 95l-5-27 5-5 5 5zM32 63l27-5 5 5-5 5zM96 63l-27 5-5-5 5-5z" fill="#d6dbe1"/>
+${wsTxt(64, 28, 'N', 9, '#d83a2e')}${wsTxt(64, 105, 'S', 8)}${wsTxt(101, 66, 'E', 8)}${wsTxt(27, 66, 'W', 8)}
+<g class="ws-vane"><g class="ws-sway"><path d="M64 26l9 14h-6v40h-6V40h-6z" fill="#d83a2e" stroke="#9e2a20" stroke-width=".8"/><path d="M58 92l6-10 6 10-6-3z" fill="#4b5560"/><path d="M61 40v40" stroke="#fff" stroke-opacity=".4" stroke-width="1.4"/></g></g>
+<circle cx="64" cy="63" r="5" fill="url(#ID-brass)" stroke="#8a6326" stroke-width=".8"/>
+<path d="M28 42a40 40 0 0 1 22-18" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>`,
+  wsRot('ws-vane', 15, 0, 337.5, '64px 63px').replace(/ws-vane(\d+)/g, 'ws-dir$1').replace(/svg\.ws-dir(\d+) \.ws-vane/g, 'svg.ws-dir$1 .ws-vane') + `
+svg .ws-sway{transform-box:view-box;transform-origin:64px 63px;animation:ws-sway 3s ease-in-out infinite}
+@keyframes ws-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}`, wsDirCls);
+
+// ---- windsock: Beaufort 0–12, the sock lifts and flutters with the force ----
+const wsBft = (st) => { const v = wsNum(st); return v === null ? [] : ['bf' + Math.max(0, Math.min(6, Math.round(v / 2)))].concat(v >= 8 ? ['bf-storm'] : []); };
+const WINDSOCK = wsIcon('Windsock', `${wsSh(20)}
+<path d="M30 16h6v104h-6z" fill="url(#ID-steel)"/><circle cx="33" cy="15" r="4" fill="#d83a2e"/>
+<g class="ws-sock"><g class="ws-flut">
+<path d="M37 26l70 10v16l-70 10z" fill="#fff" stroke="#c4cbd3"/>
+<path d="M37 26l14 2v32l-14 2zM65 30l14 2v24l-14 2zM93 34l14 2v16l-14 2z" fill="#f28c1e"/>
+<ellipse cx="37" cy="44" rx="4" ry="18" fill="#d6dbe1" stroke="#9aa3ad"/>
+<path d="M44 31l56 8" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g></g>`,
+  WS_LV + `svg .ws-sock{transform-box:view-box;transform-origin:37px 44px;transition:transform 1s ease}
+${[78, 62, 46, 30, 16, 6, 0].map((a, i) => `svg.bf${i} .ws-sock{transform:rotate(${a}deg) scaleX(${(0.55 + i * 0.075).toFixed(2)})}`).join('')}
+svg .ws-flut{transform-box:view-box;transform-origin:37px 44px}
+svg:is(.bf1,.bf2) .ws-flut{animation:ws-flut 2.6s ease-in-out infinite}svg:is(.bf3,.bf4) .ws-flut{animation:ws-flut 1.3s ease-in-out infinite}
+svg:is(.bf5,.bf6) .ws-flut{animation:ws-flut .6s ease-in-out infinite}
+svg .ws-hide{display:none}
+@keyframes ws-flut{0%,100%{transform:rotate(-2.5deg) skewY(-1deg)}50%{transform:rotate(2.5deg) skewY(1.5deg)}}`, wsBft);
+
+// ---- UV index: sun with a UV badge in the WHO colours (low, moderate, high, very high, extreme) ----
+const UV_INDEX = wsIcon('UV index', `${wsSh(30)}
+<g class="ws-sun">${wSun(56, 54, 26)}</g>
+${wsBadge(wsTxt(100, 104.5, 'UV', 12, '#fff', 800))}`,
+  WS_LV + `svg .w-rays{animation:c-spin 24s linear infinite}svg.lv-0 .ws-sun{filter:grayscale(1);opacity:.5}svg.lv-0 .w-rays{animation:none}
+svg:is(.lv-4,.lv-5) .w-rays{animation-duration:8s}svg:is(.lv-3,.lv-4,.lv-5) .ws-badge{animation:c-breathe 1.6s ease-in-out infinite}`,
+  (st) => { const v = wsNum(st); return v === null ? [] : v < 0.5 ? ['lv-0'] : wsBand(v, [3, 6, 8, 11]); });
+
+// ---- solar radiation: a glass-domed pyranometer under the sun, its rays brighten with W/m² ----
+const SOLAR_RADIATION = wsIcon('Solar radiation', `${wsSh(32)}
+<g class="ws-sun">${wSun(96, 30, 15)}</g>
+<g class="ws-beam" stroke="#ffd24a" stroke-width="3.5" stroke-linecap="round"><path class="d0" d="M84 44L70 64"/><path class="d1" d="M90 50L80 70"/><path class="d2" d="M78 38L60 60"/></g>
+<rect x="30" y="98" width="68" height="14" rx="4" fill="url(#ID-steel)" stroke="#7d8792"/>
+<rect x="36" y="88" width="56" height="12" rx="3" fill="#e9edf1" stroke="#9aa3ad"/>
+<path d="M42 88a22 22 0 0 1 44 0z" fill="#2b3138"/><path d="M40 88a24 24 0 0 1 48 0z" fill="url(#ID-glass)" stroke="#9aa3ad"/>
+<path d="M46 80a18 18 0 0 1 14-12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<circle class="ws-cell" cx="64" cy="86" r="6" fill="#3a4350"/>`,
+  `svg .w-rays{animation:c-spin 24s linear infinite}svg.sr0 .ws-sun{filter:grayscale(1);opacity:.45}svg.sr0 .w-rays{animation:none}
+svg .ws-beam{opacity:0}svg.sr1 .ws-beam{opacity:.35}svg.sr2 .ws-beam{opacity:.7}svg.sr3 .ws-beam{opacity:1}
+svg:is(.sr1,.sr2,.sr3) .ws-beam path{stroke-dasharray:8 10;animation:ws-beam 1.2s linear infinite}
+svg .ws-cell{transition:fill .6s}svg.sr1 .ws-cell{fill:#7a6a3a}svg.sr2 .ws-cell{fill:#d9a52a}svg.sr3 .ws-cell{fill:#ffd24a}
+@keyframes ws-beam{to{stroke-dashoffset:-18}}`,
+  (st) => { const v = wsNum(st); return v === null ? [] : [v < 1 ? 'sr0' : v < 150 ? 'sr1' : v < 500 ? 'sr2' : 'sr3']; });
+
+// ---- rain gauge: funnel and glass tube that fills with the amount of rain (0–20 mm) ----
+const wsMm = (st) => { const v = wsNum(st); if (v === null) return null; const u = eUnit(st).toLowerCase(); return u === 'in' ? v * 25.4 : u === 'cm' ? v * 10 : v; };
+const RAIN_GAUGE = wsIcon('Rain gauge', `${wsSh(26)}
+<g class="ws-in">${wDrops([56, 72], 2)}</g>
+<path d="M34 28h60l-18 22H52z" fill="url(#ID-steel)" stroke="#7d8792"/><ellipse cx="64" cy="28" rx="30" ry="5" fill="#d6dbe1" stroke="#7d8792"/>
+<rect x="46" y="48" width="36" height="66" rx="6" fill="#dfe8f1" stroke="#9aa3ad"/>
+<clipPath id="ID-rg"><rect x="48" y="50" width="32" height="62" rx="5"/></clipPath>
+<g clip-path="url(#ID-rg)"><g class="ws-lvl"><rect x="46" y="50" width="36" height="70" fill="url(#ID-water)"/><path class="ws-wave" d="M30 50q6-3 12 0t12 0t12 0t12 0t12 0t12 0v4H30z" fill="#a9d4f7"/></g></g>
+${[60, 72, 84, 96].map((y, i) => `<path d="M48 ${y}h${i % 2 ? 6 : 10}" stroke="#4b5560" stroke-width="1.4"/>`).join('')}
+<rect x="46" y="48" width="36" height="66" rx="6" fill="url(#ID-glass)" opacity=".55"/>
+<path d="M52 56v50" stroke="#fff" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M42 112h44l3 8H39z" fill="#7d8792"/>`,
+  `svg .ws-lvl{transform:translateY(62px);transition:transform 1s ease}
+${Array.from({ length: 11 }, (_, i) => `svg.rg${i} .ws-lvl{transform:translateY(${(62 - i * 5.4).toFixed(1)}px)}`).join('')}
+svg .ws-wave{animation:ws-wave 2.4s linear infinite}svg .ws-in{opacity:0}svg.rg-act .ws-in{opacity:1}
+svg .w-drop{animation:ws-drip 1.4s linear infinite}svg .d1{animation-delay:-.7s}
+@keyframes ws-wave{to{transform:translateX(-24px)}}
+@keyframes ws-drip{0%{transform:translateY(-4px);opacity:0}20%,70%{opacity:1}100%{transform:translateY(22px);opacity:0}}`,
+  (st) => { const v = wsMm(st); if (v === null) return []; const i = v <= 0 ? 0 : Math.max(1, Math.min(10, Math.round(v / 2))); return ['rg' + i].concat(v > 0 ? ['rg-act'] : []); });
+
+// ---- rain rate: cloud with rain that falls faster and denser with mm/h ----
+const RAIN_RATE = wsIcon('Rain rate', `${wsSh(38)}
+<g class="ws-r1">${wDrops([44, 84], 80)}</g><g class="ws-r2">${wDrops([64], 86)}</g><g class="ws-r3">${wDrops([34, 54, 74, 94], 84, 'w-drop w-fast')}</g>
+<g class="ws-cl">${wCloud(14, 14, 1.02, 'cg')}</g>`,
+  WX_CSS.replace(C_CSS, '') + `svg .ws-r1,svg .ws-r2,svg .ws-r3{display:none}svg:is(.rr1,.rr2,.rr3) .ws-r1{display:inline}svg:is(.rr2,.rr3) .ws-r2{display:inline}svg.rr3 .ws-r3{display:inline}
+svg.rr1 .w-drop{animation-duration:2s}svg.rr3 .ws-cl{filter:brightness(.75)}svg.rr0 .ws-cl{opacity:.7}svg .ws-hide{display:none}`,
+  (st) => { const v = wsMm(st); return v === null ? [] : [v <= 0 ? 'rr0' : v < 2.5 ? 'rr1' : v < 8 ? 'rr2' : 'rr3']; });
+
+// ---- rain chance: an umbrella that opens as the chance of rain rises, with rain on it above 60 % ----
+const RAIN_CHANCE = wsIcon('Chance of rain', `${wsSh(30)}
+<g class="ws-rain">${wDrops([36, 92], 6)}${wDrops([64], 0)}</g>
+<g class="ws-umb">
+<path d="M64 26v70a9 9 0 0 1-18 0" fill="none" stroke="#4b5560" stroke-width="4.5" stroke-linecap="round"/>
+<g class="ws-canopy"><path d="M18 62a46 40 0 0 1 92 0q-7.7-7-15.3 0q-7.7-7-15.3 0q-7.7-7-15.4 0q-7.7-7-15.3 0q-7.7-7-15.4 0q-7.6-7-15.3 0z" fill="#3b7fd0"/>
+<path d="M33.3 62Q36 36 64 22Q46 38 48.6 62M79.4 62Q82 38 64 22Q92 36 94.7 62" fill="#2a63a8"/>
+<path d="M30 46a40 34 0 0 1 22-18" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="64" cy="22" r="3" fill="#4b5560"/></g>
+${wsBadge('<text class="ws-pct" x="100" y="104" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="11" fill="#fff">%</text>')}`,
+  WX_CSS.replace(C_CSS, '') + `svg{--lv:#8f98a3}svg.rc1{--lv:#9fc3e6}svg.rc2{--lv:#4a8fdc}svg.rc3{--lv:#2a63a8}
+svg .ws-canopy{transform-box:view-box;transform-origin:64px 24px;transition:transform 1s ease}
+svg.rc0 .ws-canopy{transform:scaleX(.28) scaleY(1.15)}svg.rc1 .ws-canopy{transform:scaleX(.6)}svg.rc2 .ws-canopy,svg.rc3 .ws-canopy{transform:none}
+svg .ws-rain{display:none}svg.rc3 .ws-rain{display:inline}`,
+  (st) => { const v = wsNum(st); return v === null ? [] : [v < 15 ? 'rc0' : v < 40 ? 'rc1' : v < 65 ? 'rc2' : 'rc3']; });
+
+// ---- lightning: a storm cloud; the bolt flashes while strikes are counted (or one was seen in the last hour) ----
+const wsLightCls = (st) => {
+  if (!st || st.state === 'unknown' || st.state === 'unavailable') return ['lt0'];
+  const v = wsNum(st); if (v !== null) return [v > 0 ? 'lt1' : 'lt0'];
+  const t = Date.parse(st.state); return [isFinite(t) && Date.now() - t < 3600e3 ? 'lt1' : 'lt0'];
+};
+const LIGHTNING = wsIcon('Lightning', `${wsSh(36)}
+<g class="ws-bolt">${wBolt(60, 70)}</g>${wCloud(14, 16, 1.02, 'cd')}`,
+  WX_CSS.replace(C_CSS, '') + `svg.lt0 .ws-bolt{filter:grayscale(1);opacity:.45}svg.lt0 .w-bolt{animation:none}`, wsLightCls);
+// distance to lightning: a house with rings and a bolt; red when close (< 10 km), amber (< 25 km), green further away
+const wsKm = (st) => { const v = wsNum(st); if (v === null) return null; const u = eUnit(st).toLowerCase(); return u === 'mi' ? v * 1.609 : u === 'm' ? v / 1000 : v; };
+const LIGHTNING_DISTANCE = wsIcon('Lightning distance', `${wsSh(40)}
+<g class="ws-ring" fill="none" style="stroke:var(--lv)" stroke-width="3" clip-path="url(#ID-ldc)"><clipPath id="ID-ldc"><rect x="0" y="0" width="128" height="119"/></clipPath><circle class="d0" cx="44" cy="96" r="30"/><circle class="d1" cx="44" cy="96" r="38"/><circle class="d2" cx="44" cy="96" r="46"/></g>
+<path d="M20 94l24-20 24 20v24H20z" fill="#eef1f4" stroke="#7d8792" stroke-width="1.2"/><path d="M14 97l30-26 30 26" fill="none" stroke="#3a4350" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="38" y="102" width="12" height="16" fill="#7d4a3a"/><rect x="25" y="98" width="9" height="8" fill="#ffd77a" stroke="#7d8792"/>
+<g class="ws-far" transform="translate(40 -14) scale(.9)">${wBolt(60, 24)}</g>${wCloud(48, -6, .78, 'cd')}`,
+  WS_LV + WX_CSS.replace(C_CSS, '') + `svg .ws-ring circle{opacity:0}svg:is(.lv-1,.lv-2,.lv-4) .ws-ring .d0{opacity:.85}svg:is(.lv-1,.lv-2,.lv-4) .ws-ring .d1{opacity:.55}svg:is(.lv-1,.lv-2,.lv-4) .ws-ring .d2{opacity:.3}
+svg:is(.lv-1,.lv-2,.lv-4) .ws-ring circle{animation:ws-ring 2.4s ease-out infinite}svg .ws-ring .d1{animation-delay:.6s}svg .ws-ring .d2{animation-delay:1.2s}
+svg.lv-0 .ws-far{filter:grayscale(1);opacity:.45}svg.lv-0 .w-bolt{animation:none}
+@keyframes ws-ring{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}`,
+  (st) => { const v = wsKm(st); return v === null ? ['lv-0'] : v < 10 ? ['lv-4'] : v < 25 ? ['lv-2'] : ['lv-1']; });
+
+// ---- particulates: dust specks in the air inside a lens, coloured by µg/m³ (WHO bands, PM10 or PM2.5) ----
+const wsPm = (st) => { const v = wsNum(st); if (v === null) return []; const pm10 = /pm_?10|pm10/.test(((st.attributes || {}).device_class || '') + ' ' + (st.entity_id || '')); return wsBand(v, pm10 ? [20, 45, 100, 150] : [10, 25, 50, 75]); };
+const PARTICULATE = wsIcon('Particulate matter', `${wsSh(34)}
+<circle cx="64" cy="58" r="52" fill="url(#ID-lv)"/>
+<circle cx="64" cy="60" r="40" fill="#5c6672"/><circle cx="64" cy="58" r="40" fill="url(#ID-steel)"/>
+<circle cx="64" cy="58" r="33" fill="#f4f7fa" stroke="#9aa3ad"/>
+<clipPath id="ID-pm"><circle cx="64" cy="58" r="32"/></clipPath>
+<g clip-path="url(#ID-pm)"><g class="ws-dust" style="fill:var(--lv)">${[[48, 44, 4], [72, 40, 2.6], [84, 58, 3.4], [58, 64, 2.2], [44, 72, 3], [70, 76, 4.2], [62, 48, 1.8], [80, 74, 2], [52, 56, 2.6], [36, 56, 1.8]].map(([x, y, r], i) => `<circle class="d${i % 3}" cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></g>
+<path d="M40 40a30 30 0 0 1 18-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M90 86l18 18" stroke="#4b5560" stroke-width="9" stroke-linecap="round"/><path d="M90 86l18 18" stroke="#7d8792" stroke-width="4" stroke-linecap="round"/>`,
+  WS_LV + `svg .ws-dust circle{animation:ws-float 5s ease-in-out infinite}svg .ws-dust .d1{animation-duration:6.5s;animation-delay:-2s}svg .ws-dust .d2{animation-duration:4.2s;animation-delay:-1s}
+svg.lv-1 .ws-dust circle{opacity:.55}
+@keyframes ws-float{0%,100%{transform:translate(0,0)}33%{transform:translate(3px,-4px)}66%{transform:translate(-3px,2px)}}`, wsPm);
+
+// ---- air quality: a leaf on a round index badge; US AQI bands for device class aqi, otherwise a 1–6 level ----
+const wsAqi = (st) => {
+  const v = wsNum(st); if (v === null) return [];
+  const dc = (st.attributes || {}).device_class;
+  if (dc !== 'aqi' && v <= 6 && Number.isInteger(v)) return ['lv-' + [1, 1, 1, 2, 3, 4, 5][v]];
+  if (/caqi/.test(st.entity_id || '')) return wsBand(v, [25, 50, 75, 100]);
+  return wsBand(v, [51, 101, 151, 201, 301]);
+};
+const AIR_QUALITY = wsIcon('Air quality', `${wsSh(36)}
+<circle cx="64" cy="60" r="54" fill="url(#ID-lv)"/>
+<circle cx="64" cy="63" r="44" fill="#5c6672"/><circle cx="64" cy="60" r="44" fill="url(#ID-steel)"/>
+<circle cx="64" cy="60" r="37" style="fill:var(--lv)" class="ws-aq"/>
+<path d="M44 42a28 28 0 0 1 18-10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+<g class="ws-leaf"><path d="M44 82C40 56 58 36 88 36c2 30-16 50-44 46z" fill="#fff" fill-opacity=".92"/>
+<path d="M44 82Q60 62 80 46" fill="none" style="stroke:var(--lv)" stroke-width="3" stroke-linecap="round"/>
+<path d="M56 68l-2-10M64 60l-1-10M70 66l10 1M62 72l10 2" style="stroke:var(--lv)" stroke-width="2" stroke-linecap="round"/></g>`,
+  WS_LV + `svg .ws-aq{transition:fill .6s}
+svg .ws-leaf{transform-box:view-box;transform-origin:44px 82px;animation:ws-leaf 4s ease-in-out infinite}
+svg:is(.lv-4,.lv-5,.lv-6) .ws-leaf{animation:ws-wilt 4s ease-in-out infinite}
+@keyframes ws-leaf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ws-wilt{0%,100%{transform:rotate(8deg)}50%{transform:rotate(12deg)}}
+@keyframes w-wind{to{stroke-dashoffset:-80}}`, wsAqi);
+
+const WS_ICONS = {
+  'barometer': BAROMETER, 'pressure-trend': PRESSURE_TREND, 'anemometer': ANEMOMETER, 'wind-gust': WIND_GUST,
+  'wind-direction': WIND_DIRECTION, 'windsock': WINDSOCK, 'uv-index': UV_INDEX, 'solar-radiation': SOLAR_RADIATION,
+  'rain-gauge': RAIN_GAUGE, 'rain-rate': RAIN_RATE, 'rain-chance': RAIN_CHANCE, 'lightning': LIGHTNING,
+  'lightning-distance': LIGHTNING_DISTANCE, 'particulate': PARTICULATE, 'air-quality': AIR_QUALITY,
+};
+
+const ICONS = { 'candle': CANDLE, 'lux-sensor': LUX, 'alarm-clock': ALARM, 'sunrise': SUNRISE, 'morning-coffee': COFFEE, 'power-price': PRICE_NOW, 'power-price-min': PRICE_MIN, 'power-price-max': PRICE_MAX, 'security': SECURITY, 'attention': ATTENTION, 'solar-power': SOL_EFFEKT, 'solar-energy': SOL_ENERGI, 'power': EFFEKT, 'voltage': SPAENDING, 'load': BELASTNING, 'current': STROM, 'frequency': FREKVENS, 'grid': ELNET, 'grid-import': ELNET_IND, 'grid-export': ELNET_UD, 'consumption': FORBRUG, 'consumption-energy': FORBRUG_ENERGI, 'battery-power': BATTERI_EFFEKT, 'battery-charge': BATTERI_IND, 'battery-discharge': BATTERI_UD, 'battery-cycles': BATTERI_CYKLUS, 'battery-capacity': BATTERI_KAPACITET, 'money-in': KRONER_IND, 'money-out': KRONER_UD, 'inverter': INVERTER, 'cloud-cover': SKYDAEKKE, 'energy': ENERGI, 'doorbell': DOERKLOKKE, 'co-alarm': CO_ALARM, 'alarm-light': ALARMLYS, 'gateway': GATEWAY, 'signal': SIGNAL, 'restart': GENSTART, 'tamper': SABOTAGE, 'christmas-wreath': WREATH, 'string-lights': STRING_LIGHTS, 'ev-battery': EV_BATTERY, 'ev-charger': EV_CHARGER, 'price-tag': PRICE_TAG, 'schedule': SCHEDULE, 'schedule-cancel': SCHEDULE_CANCEL, 'start-button': START_BUTTON, 'stop-button': STOP_BUTTON, 'room-living': ROOM_LIVING, 'room-kitchen': ROOM_KITCHEN, 'room-bedroom': ROOM_BEDROOM, 'room-kids': ROOM_KIDS, 'room-guest': ROOM_GUEST, 'room-office': ROOM_OFFICE, 'room-office-alt': ROOM_OFFICE_ALT, 'room-bathroom': ROOM_BATHROOM, 'room-toilet': ROOM_TOILET, 'room-hallway': ROOM_HALLWAY, 'room-utility': ROOM_UTILITY, 'room-pantry': ROOM_PANTRY, 'room-closet': ROOM_CLOSET, 'room-attic': ROOM_ATTIC, 'room-shed': ROOM_SHED, 'room-garden': ROOM_GARDEN, 'room-driveway': ROOM_DRIVEWAY, 'weather': { ...WEATHER, stateless: true }, ...WX_ICONS, ...WS_ICONS, 'wall-spot': WALL_SPOT, 'wall-spots': WALL_SPOTS };
 const ON_STATES = new Set(['on', 'open', 'opening', 'playing', 'home', 'heat', 'active', 'unlocked', 'cleaning']);
 
 // sets the artwork's state classes; plays the icon's turn-off animation when is-on goes away
@@ -1906,7 +2151,7 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.7.1';
+const VERSION = '2.8.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
@@ -2020,8 +2265,33 @@ const WX_STATIC = {
   'windy-variant': s24.cloud(8, -2, .7) + 'M2 13h12v1.7H2zM4 16.5h15v1.7H4zM2 20h9v1.7H2z',
   'exceptional': 'M12 2L23 21H1zM11 8v7h2V8zM11 17v2h2v-2z',
 };
-Object.assign(STATIC, ROOM_STATIC, Object.fromEntries(Object.entries(WX_STATIC).map(([k, p]) => ['weather-' + k, p])), { 'weather': WX_STATIC['partlycloudy'] });
+const s24h = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+const WS_STATIC = {
+  'barometer': s24.c(12, 13, 10) + s24h(12, 13, 8) + 'M11.2 4.5h1.6v8.5h-1.6zM12 11.4l5.2 4.6-1 1-5-4z' + s24.c(12, 13, 1.6) + 'M10.5 1h3v2h-3z',
+  'pressure-trend': s24.c(10, 12, 9) + s24h(10, 12, 7) + 'M9.3 5h1.4v7H9.3z' + s24.c(10, 12, 1.4) + 'M18.5 12l5 5.5h-3V23h-4v-5.5h-3z',
+  'anemometer': 'M11 8h2l1 13h-4zM7.5 21h9v2h-9zM11.5 6h1v2h-1z' + s24.c(4.5, 6, 3) + s24.c(19.5, 6, 3) + s24.c(12, 3.5, 2.5) + 'M7 5.4h10v1.2H7z',
+  'wind-gust': 'M11 8h2l1 13h-4zM7.5 21h9v2h-9z' + s24.c(5.5, 6, 2.6) + s24.c(18.5, 6, 2.6) + s24.c(12, 3.5, 2.2) + 'M7.5 5.4h9v1.2h-9zM1 12h6.5v1.6H1zM1 16h7v1.6H1zM16.5 14h6.5v1.6h-6.5z',
+  'wind-direction': s24.c(12, 12, 11) + s24h(12, 12, 9) + 'M12 3.5l3 6h-2v9.5h-2V9.5H9z',
+  'windsock': 'M3 2h1.8v21H3zM5 4l17 2.5v7L5 16z',
+  'uv-index': s24.sun(10, 10, 4.6) + s24.c(18.5, 18.5, 5),
+  'solar-radiation': s24.sun(18, 5.5, 2.6) + 'M4 21h16v2H4zM5.5 17h13v3.5h-13zM6.5 16.5a5.5 5.5 0 0 1 11 0zM14 9l1.2.8-2.5 3.8-1.2-.8z',
+  'rain-gauge': 'M5 2h14l-4.5 5h-5zM8.5 7.5h7v12h-7zM6 20h12v3H6z',
+  'rain-rate': s24.cloud(0, -5, 1.05) + s24.drops([6, 10, 14, 18], 14) + s24.drops([8, 12, 16], 19),
+  'rain-chance': 'M12 1.5a10.5 9 0 0 1 10.5 9h-21A10.5 9 0 0 1 12 1.5zM11.2 10.5h1.6V19a3 3 0 0 1-6 0h1.6a1.4 1.4 0 0 0 2.8 0z',
+  'lightning': s24.cloud(0, -5, 1.05) + 'M11 13h4l-2 4h3l-6 6 1.5-4.5H9z',
+  'lightning-distance': 'M2 15l6-5 6 5v7H2z' + s24.cloud(9, -6, .85) + 'M16 8.5h3l-1.5 3h2.3l-4.3 5 1-3.5h-2z',
+  'particulate': s24.c(10, 10, 8.5) + s24h(10, 10, 6.5) + 'M15.5 16.6l1.4-1.4 6 6-1.4 1.4z' + s24.c(8, 8, 1.3) + s24.c(12, 9, .9) + s24.c(9.5, 12.5, 1.1) + s24.c(13, 12.6, .7),
+  'air-quality': s24.c(12, 12, 11) + s24h(12, 12, 9) + 'M7.5 16.5C6.7 11 10 7 17 7c.4 6-3.4 10-9.5 9.5z',
+};
+Object.assign(STATIC, WS_STATIC, ROOM_STATIC, Object.fromEntries(Object.entries(WX_STATIC).map(([k, p]) => ['weather-' + k, p])), { 'weather': WX_STATIC['partlycloudy'] });
 Object.assign(KEYWORDS, {
+  'barometer': ['barometer', 'pressure', 'air pressure', 'hpa', 'weather station'], 'pressure-trend': ['pressure', 'trend', 'rising', 'falling', 'barometer'],
+  'anemometer': ['wind', 'wind speed', 'anemometer', 'weather station'], 'wind-gust': ['wind', 'gust', 'wind speed', 'anemometer'],
+  'wind-direction': ['wind', 'direction', 'bearing', 'compass'], 'windsock': ['wind', 'beaufort', 'windsock'], 'uv-index': ['uv', 'uv index', 'sun'],
+  'solar-radiation': ['solar radiation', 'irradiance', 'w/m2', 'pyranometer', 'sun'], 'rain-gauge': ['rain', 'precipitation', 'mm', 'rain gauge'],
+  'rain-rate': ['rain', 'rain rate', 'intensity', 'mm/h'], 'rain-chance': ['rain', 'chance', 'probability', 'umbrella'],
+  'lightning': ['lightning', 'thunder', 'storm', 'strikes'], 'lightning-distance': ['lightning', 'distance', 'thunder', 'storm'],
+  'particulate': ['pm2.5', 'pm10', 'particulate', 'dust', 'air'], 'air-quality': ['air quality', 'aqi', 'caqi', 'pollution', 'air'],
   'room-living': ['room', 'area', 'living room', 'lounge', 'sofa'], 'room-kitchen': ['room', 'area', 'kitchen', 'cooking'], 'room-bedroom': ['room', 'area', 'bedroom', 'bed', 'sleep'],
   'room-kids': ['room', 'area', 'kids', 'children', 'nursery', 'teddy'], 'room-guest': ['room', 'area', 'guest room', 'suitcase'], 'room-office': ['room', 'area', 'office', 'study', 'desk'],
   'room-office-alt': ['room', 'area', 'office', 'workshop', 'electronics', 'nerd', 'maker'], 'room-bathroom': ['room', 'area', 'bathroom', 'bath', 'tub'], 'room-toilet': ['room', 'area', 'toilet', 'wc', 'guest bathroom'], 'room-hallway': ['room', 'area', 'hallway', 'entrance', 'door'],

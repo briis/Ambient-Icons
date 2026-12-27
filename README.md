@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.7.1 ships 83 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.8.0 ships 98 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
@@ -29,7 +29,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.7.1`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.8.0`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -47,7 +47,7 @@ frontend:
 
 Use the `/hacsfiles/` path, not `/local/community/`. Both point to the same file, but browsers may keep a `/local/` file in their cache for up to a month, so the icon picker can go on showing the old icon list after an update. Files under `/hacsfiles/` are checked for a newer version on each load. Leave out `?v=`, so you never have to edit this line or restart after an update.
 
-For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.7.1` and raise the `?v=` number after each update.
+For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.8.0` and raise the `?v=` number after each update.
 
 Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
@@ -112,6 +112,7 @@ charging_entity: binary_sensor.my_car_charging
 | Christmas | `christmas-wreath`, `string-lights` |
 | Rooms and areas | `room-living`, `room-kitchen`, `room-bedroom`, `room-kids`, `room-guest`, `room-office`, `room-office-alt`, `room-bathroom`, `room-toilet`, `room-hallway`, `room-utility`, `room-pantry`, `room-closet`, `room-attic`, `room-shed`, `room-garden`, `room-driveway` |
 | Weather | `weather` (follows the state), `weather-sunny`, `weather-clear-night`, `weather-partlycloudy`, `weather-cloudy`, `weather-fog`, `weather-rainy`, `weather-pouring`, `weather-snowy`, `weather-snowy-rainy`, `weather-hail`, `weather-lightning`, `weather-lightning-rainy`, `weather-windy`, `weather-windy-variant`, `weather-exceptional` |
+| Weather station | `barometer` (needle at the pressure, 960–1050 hPa), `pressure-trend` (rising, falling or steady, from text such as rising or stiger, or a numeric change), `anemometer` and `wind-gust` (cups spin with the wind speed in m/s, km/h, mph or kn), `wind-direction` (vane turns to the degrees or N, NE …), `windsock` (Beaufort 0–12), `uv-index` (WHO colours), `solar-radiation` (W/m²), `rain-gauge` (fills with mm), `rain-rate` (mm/h), `rain-chance` (umbrella opens with the %), `lightning` (flashes while strikes are counted or one was seen in the last hour), `lightning-distance` (red under 10 km, amber under 25 km), `particulate` (PM2.5 or PM10 in µg/m³, WHO bands), `air-quality` (US AQI bands for device class `aqi`; a whole number 1–6 without a device class is read as a level, such as CAQI 1–5) |
 
 ## How states are read
 
