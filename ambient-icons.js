@@ -1,4 +1,4 @@
-/*! Ambient Icons v2.9.1 | Animated, state-aware icons for Home Assistant. Original artwork. */
+/*! Ambient Icons v2.10.0 | Animated, state-aware icons for Home Assistant. Original artwork. */
 // Candle artwork. Original design.
 // ID is replaced by a unique prefix per rendered icon so gradients never collide.
 const CANDLE = {
@@ -2194,10 +2194,15 @@ function setArt(svg, icon, st) {
    - custom:ambient-icon-card  animated icon card (layouts: tile, big, bare)
    - ambient:<name>            icon set for entity icons, animated on dashboards
    ===================================================================================== */
-const VERSION = '2.9.1';
+const VERSION = '2.10.0';
 // Newest version wins. The file can be loaded twice (dashboard resource plus `frontend: extra_module_url`),
 // and one copy can be an older one from the browser cache. The newest copy takes over; older or equal ones step aside.
 const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; };
+// Options from the file's own URL, such as `/hacsfiles/Ambient-Icons/ambient-icons.js?weather-cards=off`. Every copy
+// adds its options to one shared object, so an option given on any loaded copy counts.
+const AMB_OPTS = window.__ambientIconsOpts = window.__ambientIconsOpts || {};
+try { for (const [k, v] of new URL(import.meta.url).searchParams) if (k !== 'v' && k !== 'hacstag') AMB_OPTS[k] = v; } catch (e) { /* no URL */ }
+const ambOff = (k) => /^(off|false|no|0|none)$/i.test(String(AMB_OPTS[k] || ''));
 const AMB_PREV = window.__ambientIcons;
 const AMB_LEAD = !AMB_PREV || cmpVer(VERSION, AMB_PREV.version) > 0;
 // Define a custom element, or move an older copy's element onto this version's code.
@@ -2597,8 +2602,8 @@ adopt('ambient-auto-icon', AmbientAutoIcon);
   }
   function wxSync(el) {
     const root = el.shadowRoot; if (!root) return;
-    // Opt out with the theme variable `ambient-weather-cards: off` (or `none`/`false`/`0`); the cards then keep Home Assistant's own pictures.
-    if (!inPanel(el) || /^(off|none|false|0)$/i.test(getComputedStyle(el).getPropertyValue('--ambient-weather-cards').trim())) { wxUndo(root); return; }
+    // Opt out with `?weather-cards=off` on the file's URL, or the theme variable `ambient-weather-cards: off` (or `none`/`false`/`0`); the cards then keep Home Assistant's own pictures.
+    if (!inPanel(el) || ambOff('weather-cards') || /^(off|none|false|0)$/i.test(getComputedStyle(el).getPropertyValue('--ambient-weather-cards').trim())) { wxUndo(root); return; }
     const h = AmbHub.hass() || el.hass;
     const st = el.stateObj || (h && el._config && h.states[el._config.entity]);
     if (!st) return;
@@ -2668,7 +2673,7 @@ else console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS
   try {
     if (window.__ambientIconsChecked) return;
     window.__ambientIconsChecked = true;
-    const url = new URL(import.meta.url); url.search = ''; url.hash = '';
+    const own = new URL(import.meta.url), url = new URL(own.href); url.search = ''; url.hash = '';
     if (!/^https?:$/.test(url.protocol)) return;
     const res = await fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' });
     if (!res.ok || !res.body) return;
@@ -2677,8 +2682,8 @@ else console.info('%c AMBIENT ICONS %c v' + VERSION + ' · ' + Object.keys(ICONS
     const cur = window.__ambientIcons ? window.__ambientIcons.version : VERSION;
     if (m && cmpVer(m[1], cur) > 0) {
       console.info('Ambient Icons: v' + m[1] + ' is on the server, loading it in place of v' + cur + '.');
-      url.searchParams.set('v', m[1]);
-      await import(url.href);
+      own.hash = ''; own.searchParams.set('v', m[1]);   // keep the copy's options, such as weather-cards=off
+      await import(own.href);
     }
   } catch (e) { /* offline or blocked: keep the copy we have */ }
 })();
