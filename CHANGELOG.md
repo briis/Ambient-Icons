@@ -4,6 +4,13 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-27
+
+### Added
+- The weather entity's more-info dialog and the built-in weather forecast card show the animated weather art in place of Home Assistant's own pictures, for the current weather and for every forecast day or hour. Night forecasts show the moon.
+- In that dialog, the pressure, humidity and wind rows get the animated `barometer`, `humidity` and `anemometer`, which follow the values.
+- New icons: `humidity` (a drop that fills with the relative humidity) and `weather-partlycloudy-night`.
+
 ## [2.8.1] - 2026-12-27
 
 ### Fixed
@@ -109,6 +116,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.9.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.0
 [2.8.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.1
 [2.8.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.0
 [2.7.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.7.1
