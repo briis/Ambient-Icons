@@ -2,7 +2,7 @@
 
 Animated, state-aware icons for Home Assistant. A candle flickers when the light is on, an alarm clock rings while it is active, a power gauge moves with the wattage and a battery shows whether it is charging or discharging.
 
-Version 2.9.1 ships 101 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
+Version 2.10.0 ships 101 icons in one JavaScript file with no dependencies. See the [CHANGELOG](CHANGELOG.md) for what changed.
 
 ![All Ambient Icons](images/overview.png)
 
@@ -29,7 +29,7 @@ The Marketplace registers the dashboard resource for you and offers updates when
 
 1. Copy `ambient-icons.js` to `/config/www/ambient-icons/` on your Home Assistant server.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**:
-   - URL: `/local/ambient-icons/ambient-icons.js?v=2.9.1`
+   - URL: `/local/ambient-icons/ambient-icons.js?v=2.10.0`
    - Type: **JavaScript module**
 3. Reload the browser with Ctrl+Shift+R.
 
@@ -47,7 +47,7 @@ frontend:
 
 Use the `/hacsfiles/` path, not `/local/community/`. Both point to the same file, but browsers may keep a `/local/` file in their cache for up to a month, so the icon picker can go on showing the old icon list after an update. Files under `/hacsfiles/` are checked for a newer version on each load. Leave out `?v=`, so you never have to edit this line or restart after an update. From version 2.8.1 the file also checks itself: once per page load it asks the server for the current file (usually a cheap "not modified" answer), and if the server has a newer version than the copy that is running, it loads that version and lets it take over. So an old copy in the browser cache no longer keeps the new icons away after an update.
 
-For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.9.1` and raise the `?v=` number after each update.
+For a manual install, use `/local/ambient-icons/ambient-icons.js?v=2.10.0` and raise the `?v=` number after each update.
 
 Keep the dashboard resource as well. When the file is loaded twice, the newest copy takes over and older copies step aside, so a copy the browser still has cached from before an update does no harm. The icon picker builds its list once per page load, so reload the browser (Ctrl+Shift+R) after the restart.
 
@@ -67,11 +67,15 @@ On dashboards the icon is animated in tile cards, Mushroom cards, entity rows an
 
 Weather entities get the animated art too, with no setup. In a weather entity's more-info dialog and in the built-in weather forecast card, the big condition picture and every forecast picture are replaced by the `weather-*` art (night forecasts show the moon), and the pressure, humidity, wind and visibility rows of the dialog get `barometer`, `humidity`, `anemometer` and `visibility`, which follow the values.
 
-To keep Home Assistant's own pictures on weather cards while using the icons everywhere else, set this variable in your theme (Settings > Profile picks the theme), and reload the browser:
+To keep Home Assistant's own pictures on weather cards while using the icons everywhere else, add `?weather-cards=off` to the file's address in `extra_module_url`, restart Home Assistant and reload the browser:
 
 ```yaml
-ambient-weather-cards: "off"
+frontend:
+  extra_module_url:
+    - /hacsfiles/Ambient-Icons/ambient-icons.js?weather-cards=off
 ```
+
+The same option works on a dashboard resource's URL. A theme can also turn it off with the variable `ambient-weather-cards: "off"`.
 
 To drive an icon from another entity's state, add `@entity_id`, for example `ambient:candle@light.dining_candles`.
 

@@ -4,6 +4,14 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-27
+
+### Added
+- Options on the file's address. `?weather-cards=off` on the `extra_module_url` line (or a dashboard resource) keeps Home Assistant's own pictures on weather cards, with no theme needed. The self-update in 2.8.1 keeps the options when it loads a newer version.
+
+### Changed
+- `wall-spots` now shows the two lamps one behind the other, offset like a pair on a wall, in place of the mirrored pair. The silhouette in the icon picker matches.
+
 ## [2.9.1] - 2026-12-27
 
 ### Added
@@ -125,6 +133,7 @@ Renamed and prepared for public release (not published separately).
 - `hacs.json` for installation through the Home Assistant Marketplace.
 - MIT license.
 
+[2.10.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.10.0
 [2.9.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.1
 [2.9.0]: https://github.com/briis/Ambient-Icons/releases/tag/v2.9.0
 [2.8.1]: https://github.com/briis/Ambient-Icons/releases/tag/v2.8.1
