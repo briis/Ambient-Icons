@@ -4,7 +4,7 @@ All notable changes to Ambient Icons are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
-## [2.10.0] - 2026-12-27
+## [2.10.0] - 2026-12-30
 
 ### Added
 - Options on the file's address. `?weather-cards=off` on the `extra_module_url` line (or a dashboard resource) keeps Home Assistant's own pictures on weather cards, with no theme needed. The self-update in 2.8.1 keeps the options when it loads a newer version.
