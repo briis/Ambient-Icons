@@ -1834,7 +1834,7 @@ svg .wl-lens{transition:fill .4s ease}svg.is-on .wl-lens{fill:#fff8e6;filter:dro
 @media (prefers-reduced-motion:reduce){svg *{animation:none!important}}`,
 };
 
-// Two wall spots as a group, mirrored. Original design.
+// Two wall spots as a group, one behind the other, offset like a pair on a wall. Original design.
 const WALL_SPOTS = {
   name: 'Wall spots',
   viewBox: '0 0 128 128',
@@ -1846,38 +1846,39 @@ const WALL_SPOTS = {
 <radialGradient id="ID-brass" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#e2b84e"/><stop offset="1" stop-color="#93681f"/></radialGradient>
 <linearGradient id="ID-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".75"/><stop offset=".6" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></linearGradient>
 <radialGradient id="ID-wg" cx=".5" cy=".25" r=".7"><stop offset="0" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--mh-color,#ffc35a)" stop-opacity="0"/></radialGradient>
-</defs><ellipse cx="64" cy="120" rx="46" ry="3.6" fill="url(#ID-sh)"/><g>
-<ellipse class="wl-wall" cx="46" cy="86.72" rx="33.6" ry="29.12" fill="url(#ID-wg)"/>
-<path class="wl-beam" d="M37.04 80L19.12 114H72.88L54.96 80z" fill="url(#ID-beam)"/>
-<ellipse cx="19.12" cy="46.4" rx="13.1" ry="16.8" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="0.9"/>
-<ellipse cx="17.44" cy="45.28" rx="10.42" ry="13.78" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.34"/>
-<circle cx="21.36" cy="54.24" r="2.69" fill="url(#ID-brass)"/>
-<circle cx="9.6" cy="46.4" r="1.57" fill="url(#ID-brass)"/><circle cx="20.24" cy="30.05" r="1.57" fill="url(#ID-brass)"/>
-<path d="M21.36 39.12h7.84v5.6h-7.84z" fill="#14171b"/>
-<rect x="29.2" y="39.46" width="6.16" height="4.93" rx="1.34" fill="url(#ID-rod)"/>
-<rect x="34.8" y="24" width="22.4" height="56" rx="2.8" fill="url(#ID-cyl)"/>
-<path d="M37.29 26.24V77.76M39.78 26.24V77.76M42.27 26.24V77.76M44.76 26.24V77.76M47.24 26.24V77.76M49.73 26.24V77.76M52.22 26.24V77.76M54.71 26.24V77.76" stroke="#000" stroke-opacity=".55" stroke-width="1.01"/>
-<path d="M38.3 26.24V77.76M40.79 26.24V77.76M43.27 26.24V77.76M45.76 26.24V77.76M48.25 26.24V77.76M50.74 26.24V77.76M53.23 26.24V77.76M55.72 26.24V77.76" stroke="#fff" stroke-opacity=".09" stroke-width="0.78"/>
-<ellipse cx="46" cy="24.67" rx="10.75" ry="2.91" fill="#2a3038" stroke="#0e1114" stroke-width="0.67"/>
-<ellipse cx="46" cy="80" rx="11.2" ry="3.14" fill="#0b0d10"/>
-<ellipse class="wl-lens" cx="46" cy="80" rx="8.4" ry="2.13" fill="#3a4350"/>
-</g><g transform="matrix(-1 0 0 1 128 0)"><g>
-<ellipse class="wl-wall" cx="46" cy="86.72" rx="33.6" ry="29.12" fill="url(#ID-wg)"/>
-<path class="wl-beam" d="M37.04 80L19.12 114H72.88L54.96 80z" fill="url(#ID-beam)"/>
-<ellipse cx="19.12" cy="46.4" rx="13.1" ry="16.8" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="0.9"/>
-<ellipse cx="17.44" cy="45.28" rx="10.42" ry="13.78" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.34"/>
-<circle cx="21.36" cy="54.24" r="2.69" fill="url(#ID-brass)"/>
-<circle cx="9.6" cy="46.4" r="1.57" fill="url(#ID-brass)"/><circle cx="20.24" cy="30.05" r="1.57" fill="url(#ID-brass)"/>
-<path d="M21.36 39.12h7.84v5.6h-7.84z" fill="#14171b"/>
-<rect x="29.2" y="39.46" width="6.16" height="4.93" rx="1.34" fill="url(#ID-rod)"/>
-<rect x="34.8" y="24" width="22.4" height="56" rx="2.8" fill="url(#ID-cyl)"/>
-<path d="M37.29 26.24V77.76M39.78 26.24V77.76M42.27 26.24V77.76M44.76 26.24V77.76M47.24 26.24V77.76M49.73 26.24V77.76M52.22 26.24V77.76M54.71 26.24V77.76" stroke="#000" stroke-opacity=".55" stroke-width="1.01"/>
-<path d="M38.3 26.24V77.76M40.79 26.24V77.76M43.27 26.24V77.76M45.76 26.24V77.76M48.25 26.24V77.76M50.74 26.24V77.76M53.23 26.24V77.76M55.72 26.24V77.76" stroke="#fff" stroke-opacity=".09" stroke-width="0.78"/>
-<ellipse cx="46" cy="24.67" rx="10.75" ry="2.91" fill="#2a3038" stroke="#0e1114" stroke-width="0.67"/>
-<ellipse cx="46" cy="80" rx="11.2" ry="3.14" fill="#0b0d10"/>
-<ellipse class="wl-lens" cx="46" cy="80" rx="8.4" ry="2.13" fill="#3a4350"/>
+</defs><ellipse cx="68" cy="120" rx="48" ry="3.6" fill="url(#ID-sh)"/><g class="wl-back" transform="translate(36 -4) scale(.82)"><g>
+<ellipse class="wl-wall" cx="74" cy="93.52" rx="42.6" ry="36.92" fill="url(#ID-wg)"/>
+<path class="wl-beam" d="M62.64 85L39.92 115H108.08L85.36 85z" fill="url(#ID-beam)"/>
+<ellipse cx="39.92" cy="42.4" rx="16.61" ry="21.3" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="1.14"/>
+<ellipse cx="37.79" cy="40.98" rx="13.21" ry="17.47" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.7"/>
+<circle cx="42.76" cy="52.34" r="3.41" fill="url(#ID-brass)"/>
+<circle cx="27.85" cy="42.4" r="1.99" fill="url(#ID-brass)"/><circle cx="41.34" cy="21.67" r="1.99" fill="url(#ID-brass)"/>
+<path d="M42.76 33.17h9.94v7.1h-9.94z" fill="#14171b"/>
+<rect x="52.7" y="33.6" width="7.81" height="6.25" rx="1.7" fill="url(#ID-rod)"/>
+<rect x="59.8" y="14" width="28.4" height="71" rx="3.55" fill="url(#ID-cyl)"/>
+<path d="M62.96 16.84V82.16M66.11 16.84V82.16M69.27 16.84V82.16M72.42 16.84V82.16M75.58 16.84V82.16M78.73 16.84V82.16M81.89 16.84V82.16M85.04 16.84V82.16" stroke="#000" stroke-opacity=".55" stroke-width="1.28"/>
+<path d="M64.23 16.84V82.16M67.39 16.84V82.16M70.54 16.84V82.16M73.7 16.84V82.16M76.86 16.84V82.16M80.01 16.84V82.16M83.17 16.84V82.16M86.32 16.84V82.16" stroke="#fff" stroke-opacity=".09" stroke-width="0.99"/>
+<ellipse cx="74" cy="14.85" rx="13.63" ry="3.69" fill="#2a3038" stroke="#0e1114" stroke-width="0.85"/>
+<ellipse cx="74" cy="85" rx="14.2" ry="3.98" fill="#0b0d10"/>
+<ellipse class="wl-lens" cx="74" cy="85" rx="10.65" ry="2.7" fill="#3a4350"/>
+</g></g><g transform="translate(-20 4) scale(1)"><g>
+<ellipse class="wl-wall" cx="74" cy="93.52" rx="42.6" ry="36.92" fill="url(#ID-wg)"/>
+<path class="wl-beam" d="M62.64 85L39.92 115H108.08L85.36 85z" fill="url(#ID-beam)"/>
+<ellipse cx="39.92" cy="42.4" rx="16.61" ry="21.3" fill="url(#ID-plate)" stroke="#0e1114" stroke-width="1.14"/>
+<ellipse cx="37.79" cy="40.98" rx="13.21" ry="17.47" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.7"/>
+<circle cx="42.76" cy="52.34" r="3.41" fill="url(#ID-brass)"/>
+<circle cx="27.85" cy="42.4" r="1.99" fill="url(#ID-brass)"/><circle cx="41.34" cy="21.67" r="1.99" fill="url(#ID-brass)"/>
+<path d="M42.76 33.17h9.94v7.1h-9.94z" fill="#14171b"/>
+<rect x="52.7" y="33.6" width="7.81" height="6.25" rx="1.7" fill="url(#ID-rod)"/>
+<rect x="59.8" y="14" width="28.4" height="71" rx="3.55" fill="url(#ID-cyl)"/>
+<path d="M62.96 16.84V82.16M66.11 16.84V82.16M69.27 16.84V82.16M72.42 16.84V82.16M75.58 16.84V82.16M78.73 16.84V82.16M81.89 16.84V82.16M85.04 16.84V82.16" stroke="#000" stroke-opacity=".55" stroke-width="1.28"/>
+<path d="M64.23 16.84V82.16M67.39 16.84V82.16M70.54 16.84V82.16M73.7 16.84V82.16M76.86 16.84V82.16M80.01 16.84V82.16M83.17 16.84V82.16M86.32 16.84V82.16" stroke="#fff" stroke-opacity=".09" stroke-width="0.99"/>
+<ellipse cx="74" cy="14.85" rx="13.63" ry="3.69" fill="#2a3038" stroke="#0e1114" stroke-width="0.85"/>
+<ellipse cx="74" cy="85" rx="14.2" ry="3.98" fill="#0b0d10"/>
+<ellipse class="wl-lens" cx="74" cy="85" rx="10.65" ry="2.7" fill="#3a4350"/>
 </g></g>`,
   css: `
+svg .wl-back{filter:brightness(.85)}
 svg .wl-beam,svg .wl-wall{opacity:0;transition:opacity .6s ease}
 svg.is-on .wl-beam{opacity:1;animation:wl-br 4s ease-in-out infinite}svg.is-on .wl-wall{opacity:1}
 svg .wl-lens{transition:fill .4s ease}svg.is-on .wl-lens{fill:#fff8e6;filter:drop-shadow(0 0 2px var(--mh-color,#ffc35a))}
@@ -2259,7 +2260,7 @@ const STATIC = {
   'string-lights': 'M12 2l11 8.6-1.2 1.6L12 4.5 2.2 12.2 1 10.6zM3.4 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM7.3 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM11.2 4.6h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM15.1 7.66h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6zM19 10.73h1.6v1.3h.6c.4 2-.2 3.9-1.4 5-1.2-1.1-1.8-3-1.4-5h.6z',
   'ev-battery': 'M5 2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM19.8 4.2h1.4v2.6h-1.4zM5 4v3h6V4zM8.4 11h7c1.3 0 2 .4 2.9 1.2l2 2c1.5.2 2.5.7 2.9 1.4l.3 1.4v2.4c0 .4-.3.6-.7.6h-1.2a2.6 2.6 0 0 0-5.2 0H8a2.6 2.6 0 0 0-5.2 0H1.9c-.4 0-.6-.3-.6-.6V17c0-1.2.4-1.8 1.6-2.1l3.2-.8 1.6-2.1c.6-.7 1.3-1 2.1-1zM5.4 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2zM18.6 18.4a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 1 1 0-3.2z',
   'wall-spot': 'M5.5 6a3.2 4 0 1 1 0 8a3.2 4 0 1 1 0-8zM8.4 8.6h4.6v1.4H8.4zM13 2.5h6v14.2a.8.8 0 0 1-.8.8h-4.4a.8.8 0 0 1-.8-.8zM12.6 18.6h6.8L22 23H10z',
-  'wall-spots': 'M3.2 3.6a2.6 3.3 0 1 1 0 6.6a2.6 3.3 0 1 1 0-6.6zM5.4 6h2v1.2h-2zM7.4 1.5h4v12.4a.7.7 0 0 1-.7.7H8.1a.7.7 0 0 1-.7-.7zM7.2 16h4.4l2 6H5.2zM20.8 3.6a2.6 3.3 0 1 0 0 6.6a2.6 3.3 0 1 0 0-6.6zM18.6 6h-2v1.2h2zM16.6 1.5h-4v12.4a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7zM16.8 16h-4.4l-2 6h8.4z',
+  'wall-spots': 'M4 6.5h3v9H4zM7 2.5h7.5v17H7zM7.6 19.5h6.3l-.6 2.6H8.2zM15.3 4.5h1.6v7.5h-1.6zM16.9 1.5h5.6v13.5h-5.6zM17.3 15h4.8l-.5 2H17.8z',
   'candle-off': 'M11.55 6.4h.9V11h-.9zM12.45 6.4c0-.8.4-1.3 1-1.6l.4.7c-.4.2-.5.5-.5.9zM8.2 11.2c0-.3 1.7-.6 3.8-.6s3.8.3 3.8.6V19H8.2zM4.5 19.6h15c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8z',
   'ev-charger': 'M8 2h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM11 6a3 3 0 0 0 0 6a3 3 0 0 0 0-6zM18.5 9h1.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1.5z',
   'price-tag': 'M9 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9zM8 6.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3z',
